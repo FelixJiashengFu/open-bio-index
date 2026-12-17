@@ -1,0 +1,63 @@
+name: Submit a Biology Tool / Repository
+description: Recommend an open-source biology or bioinformatics tool from any of the 12 supported platforms (GitHub, GitLab/Codeberg, Bioconductor/CRAN, Bioconda/PyPI, bio.tools, Galaxy/nf-core/WorkflowHub, Julia/MATLAB, Zenodo, Hugging Face, journals, SourceForge, lab websites).
+title: "[Submit] <platform/name>"
+labels: ["submission", "enhancement"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Source Platform
+      options:
+        - GitHub (github.com/owner/repo)
+        - GitLab / Codeberg / Institutional Forge (gitlab.pasteur.fr, git.embl.de, ...)
+        - Bioconductor / CRAN
+        - Bioconda / PyPI / Spack / Debian Med
+        - bio.tools / Research Software Directory
+        - Galaxy ToolShed / nf-core / WorkflowHub
+        - JuliaHub / MATLAB File Exchange
+        - Zenodo Archive
+        - Hugging Face (Model / Dataset / Space)
+        - Software Paper (Bioinformatics / NAR / Genome Biology / JOSS ...)
+        - SourceForge
+        - Lab / Institute Website / Standalone Code
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Canonical URL or Repository Slug
+      description: "Example: scverse/scanpy, https://gitlab.com/ezlab/busco, or https://bioconductor.org/packages/DESeq2"
+      placeholder: owner/repo or https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Primary Biology Domain
+      options:
+        - Genomics & Sequence Analysis
+        - Transcriptomics & Gene Regulation
+        - Single-Cell & Spatial Omics
+        - Proteomics, Metabolomics & Protein Function
+        - Structural Biology & Biomolecular Simulation
+        - Evolution, Phylogenetics & Population Genetics
+        - Microbiome, Metagenomics & Virology
+        - Ecology & Biodiversity
+        - Systems & Synthetic Biology
+        - Biomedical Genetics, Cancer & Epidemiology
+        - Bioimaging, Medical Imaging & Neuroscience
+        - Machine Learning & AI for Biology
+        - Bioinformatics Infrastructure & Workflows
+        - General Biology, Education & Curated Lists
+    validations:
+      required: true
+  - type: input
+    id: zh_summary
+    attributes:
+      label: Optional Chinese Summary (中文简介，可选)
+      placeholder: 一句话概括该工具的核心功能与适用场景
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes (Optional)
+      placeholder: Key methods, data types or file formats supported, the paper it accompanies, or why it belongs in OpenBioIndex

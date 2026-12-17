@@ -1,0 +1,907 @@
+[
+  {
+    "id": "academic:blast",
+    "full_name": "academic:BLAST+",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://blast.ncbi.nlm.nih.gov/doc/blast-help/downloadblastdata.html",
+    "github_url": "",
+    "description": "Basic Local Alignment Search Tool suite from NCBI for nucleotide and protein similarity search.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "Public-Domain",
+    "topics": [
+      "blast",
+      "sequence-search",
+      "alignment"
+    ],
+    "homepage": "https://blast.ncbi.nlm.nih.gov/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "sequence-search"
+    ]
+  },
+  {
+    "id": "academic:clustal-omega",
+    "full_name": "academic:Clustal Omega",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "http://www.clustal.org/omega/",
+    "github_url": "",
+    "description": "Scalable multiple sequence alignment of protein and nucleotide sequences using seeded guide trees and HMM profile-profile alignment.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C",
+    "license": "GPL-2.0",
+    "topics": [
+      "msa",
+      "alignment",
+      "protein"
+    ],
+    "homepage": "http://www.clustal.org/omega/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "sequence-search"
+    ]
+  },
+  {
+    "id": "academic:mafft",
+    "full_name": "academic:MAFFT",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://mafft.cbrc.jp/alignment/software/",
+    "github_url": "",
+    "description": "Multiple sequence alignment program with FFT-based progressive and iterative refinement methods.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "msa",
+      "alignment"
+    ],
+    "homepage": "https://mafft.cbrc.jp/alignment/software/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "sequence-search"
+    ]
+  },
+  {
+    "id": "academic:meme-suite",
+    "full_name": "academic:MEME Suite",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://meme-suite.org/meme/",
+    "github_url": "",
+    "description": "Motif discovery and enrichment analysis for DNA, RNA and protein sequences.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C",
+    "license": "Academic-Free",
+    "topics": [
+      "motif",
+      "regulatory",
+      "chip-seq"
+    ],
+    "homepage": "https://meme-suite.org/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "regulatory-networks"
+    ]
+  },
+  {
+    "id": "academic:mega",
+    "full_name": "academic:MEGA",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.megasoftware.net/",
+    "github_url": "",
+    "description": "Molecular Evolutionary Genetics Analysis: alignment, phylogenetic inference and evolutionary rate estimation.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "Academic-Free",
+    "topics": [
+      "phylogenetics",
+      "evolution"
+    ],
+    "homepage": "https://www.megasoftware.net/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylogenetic-inference"
+    ]
+  },
+  {
+    "id": "academic:phylip",
+    "full_name": "academic:PHYLIP",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://phylipweb.github.io/phylip/",
+    "github_url": "",
+    "description": "Phylogeny Inference Package with parsimony, distance and likelihood methods.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C",
+    "license": "BSD-2-Clause",
+    "topics": [
+      "phylogenetics"
+    ],
+    "homepage": "https://phylipweb.github.io/phylip/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylogenetic-inference"
+    ]
+  },
+  {
+    "id": "academic:plink-1-9",
+    "full_name": "academic:PLINK 1.9",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.cog-genomics.org/plink/",
+    "github_url": "",
+    "description": "Whole-genome association and population-based linkage analysis toolset.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "GPL-3.0",
+    "topics": [
+      "gwas",
+      "population-genetics"
+    ],
+    "homepage": "https://www.cog-genomics.org/plink/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "gwas-statistical-genetics"
+    ]
+  },
+  {
+    "id": "academic:admixture",
+    "full_name": "academic:ADMIXTURE",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://dalexander.github.io/admixture/",
+    "github_url": "",
+    "description": "Fast maximum-likelihood estimation of individual ancestries from SNP genotype data.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "Academic-Free",
+    "topics": [
+      "population-genetics",
+      "ancestry"
+    ],
+    "homepage": "https://dalexander.github.io/admixture/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "population-genetics"
+    ]
+  },
+  {
+    "id": "academic:structure",
+    "full_name": "academic:STRUCTURE",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://web.stanford.edu/group/pritchardlab/structure.html",
+    "github_url": "",
+    "description": "Bayesian clustering of multilocus genotype data to infer population structure.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C",
+    "license": "Academic-Free",
+    "topics": [
+      "population-genetics"
+    ],
+    "homepage": "https://web.stanford.edu/group/pritchardlab/structure.html",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "population-genetics"
+    ]
+  },
+  {
+    "id": "academic:gsea",
+    "full_name": "academic:GSEA",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.gsea-msigdb.org/gsea/",
+    "github_url": "",
+    "description": "Gene Set Enrichment Analysis with the Molecular Signatures Database.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "enrichment",
+      "gene-sets",
+      "transcriptomics"
+    ],
+    "homepage": "https://www.gsea-msigdb.org/gsea/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "differential-expression"
+    ]
+  },
+  {
+    "id": "academic:modeller",
+    "full_name": "academic:MODELLER",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://salilab.org/modeller/",
+    "github_url": "",
+    "description": "Comparative protein structure modelling by satisfaction of spatial restraints.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Fortran",
+    "license": "Academic-Free",
+    "topics": [
+      "protein-structure",
+      "homology-modelling"
+    ],
+    "homepage": "https://salilab.org/modeller/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-prediction"
+    ]
+  },
+  {
+    "id": "academic:ucsf-chimerax",
+    "full_name": "academic:UCSF ChimeraX",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.cgl.ucsf.edu/chimerax/",
+    "github_url": "",
+    "description": "Visualization and analysis of molecular structures, density maps and sequence alignments.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "Academic-Free",
+    "topics": [
+      "molecular-visualization",
+      "cryo-em"
+    ],
+    "homepage": "https://www.cgl.ucsf.edu/chimerax/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-analysis-viz"
+    ]
+  },
+  {
+    "id": "academic:vmd",
+    "full_name": "academic:VMD",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.ks.uiuc.edu/Research/vmd/",
+    "github_url": "",
+    "description": "Visual Molecular Dynamics for displaying, animating and analysing biomolecular systems.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "Academic-Free",
+    "topics": [
+      "molecular-visualization",
+      "molecular-dynamics"
+    ],
+    "homepage": "https://www.ks.uiuc.edu/Research/vmd/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-analysis-viz"
+    ]
+  },
+  {
+    "id": "academic:namd",
+    "full_name": "academic:NAMD",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.ks.uiuc.edu/Research/namd/",
+    "github_url": "",
+    "description": "Parallel molecular dynamics code designed for simulation of large biomolecular systems.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "Academic-Free",
+    "topics": [
+      "molecular-dynamics",
+      "biomolecular-simulation"
+    ],
+    "homepage": "https://www.ks.uiuc.edu/Research/namd/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "biomolecular-simulation"
+    ]
+  },
+  {
+    "id": "academic:ambertools",
+    "full_name": "academic:AmberTools",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://ambermd.org/AmberTools.php",
+    "github_url": "",
+    "description": "Biomolecular simulation tools for system preparation, force fields and trajectory analysis.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Fortran",
+    "license": "GPL-3.0",
+    "topics": [
+      "molecular-dynamics",
+      "force-field"
+    ],
+    "homepage": "https://ambermd.org/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "biomolecular-simulation"
+    ]
+  },
+  {
+    "id": "academic:ccp4",
+    "full_name": "academic:CCP4",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.ccp4.ac.uk/",
+    "github_url": "",
+    "description": "Collaborative suite of programs for macromolecular X-ray crystallography.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "LGPL-3.0",
+    "topics": [
+      "crystallography"
+    ],
+    "homepage": "https://www.ccp4.ac.uk/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "cryoem-crystallography"
+    ]
+  },
+  {
+    "id": "academic:phenix",
+    "full_name": "academic:PHENIX",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://phenix-online.org/",
+    "github_url": "",
+    "description": "Python-based software for automated macromolecular structure determination.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "Academic-Free",
+    "topics": [
+      "crystallography",
+      "cryo-em"
+    ],
+    "homepage": "https://phenix-online.org/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "cryoem-crystallography"
+    ]
+  },
+  {
+    "id": "academic:skyline",
+    "full_name": "academic:Skyline",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://skyline.ms/project/home/software/Skyline/begin.view",
+    "github_url": "",
+    "description": "Targeted mass spectrometry method creation and quantitative data processing.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C#",
+    "license": "Apache-2.0",
+    "topics": [
+      "proteomics",
+      "mass-spectrometry"
+    ],
+    "homepage": "https://skyline.ms/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "proteomics-metabolomics"
+    ],
+    "subcategories": [
+      "ms-proteomics"
+    ]
+  },
+  {
+    "id": "academic:fsl",
+    "full_name": "academic:FSL",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://fsl.fmrib.ox.ac.uk/fsl/",
+    "github_url": "",
+    "description": "Library of analysis tools for FMRI, MRI and diffusion brain imaging data.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "Academic-Free",
+    "topics": [
+      "neuroimaging",
+      "fmri",
+      "mri"
+    ],
+    "homepage": "https://fsl.fmrib.ox.ac.uk/fsl/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "neuroimaging"
+    ]
+  },
+  {
+    "id": "academic:spm",
+    "full_name": "academic:SPM",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://www.fil.ion.ucl.ac.uk/spm/",
+    "github_url": "",
+    "description": "Statistical Parametric Mapping for analysis of brain imaging sequences.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "MATLAB",
+    "license": "GPL-2.0",
+    "topics": [
+      "neuroimaging",
+      "fmri",
+      "eeg"
+    ],
+    "homepage": "https://www.fil.ion.ucl.ac.uk/spm/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "neuroimaging"
+    ]
+  },
+  {
+    "id": "academic:icy",
+    "full_name": "academic:Icy",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://icy.bioimageanalysis.org/",
+    "github_url": "",
+    "description": "Open community platform for bioimage informatics.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "GPL-3.0",
+    "topics": [
+      "bioimage-analysis",
+      "microscopy"
+    ],
+    "homepage": "https://icy.bioimageanalysis.org/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "bioimage-analysis"
+    ]
+  },
+  {
+    "id": "academic:program-mark",
+    "full_name": "academic:Program MARK",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "http://www.phidot.org/software/mark/",
+    "github_url": "",
+    "description": "Parameter estimation from marked-animal encounter data.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Fortran",
+    "license": "Academic-Free",
+    "topics": [
+      "capture-recapture",
+      "population-ecology"
+    ],
+    "homepage": "http://www.phidot.org/software/mark/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "population-community-ecology"
+    ]
+  },
+  {
+    "id": "academic:distance",
+    "full_name": "academic:Distance",
+    "platform": "academic-web",
+    "source": "academic",
+    "url": "https://distancesampling.org/",
+    "github_url": "",
+    "description": "Design and analysis of distance sampling surveys of wildlife populations.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "R",
+    "license": "GPL-3.0",
+    "topics": [
+      "distance-sampling",
+      "wildlife"
+    ],
+    "homepage": "https://distancesampling.org/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "population-community-ecology"
+    ]
+  },
+  {
+    "id": "gitlab:ezlab/busco",
+    "full_name": "gitlab:ezlab/busco",
+    "platform": "gitlab",
+    "source": "gitlab",
+    "url": "https://gitlab.com/ezlab/busco",
+    "github_url": "",
+    "description": "Assessing genome assembly and annotation completeness with single-copy orthologs.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+      "genome-assembly",
+      "annotation",
+      "orthologs"
+    ],
+    "homepage": "https://busco.ezlab.org/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "genome-assembly"
+    ]
+  },
+  {
+    "id": "gitlab:mcfrith/last",
+    "full_name": "gitlab:mcfrith/last",
+    "platform": "gitlab",
+    "source": "gitlab",
+    "url": "https://gitlab.com/mcfrith/last",
+    "github_url": "",
+    "description": "Genome-scale sequence comparison and read alignment with adaptive seeds.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "GPL-3.0",
+    "topics": [
+      "alignment",
+      "genome"
+    ],
+    "homepage": "https://gitlab.com/mcfrith/last",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ]
+  },
+  {
+    "id": "gitlab:gromacs/gromacs",
+    "full_name": "gitlab:gromacs/gromacs",
+    "platform": "gitlab",
+    "source": "gitlab",
+    "url": "https://gitlab.com/gromacs/gromacs",
+    "github_url": "",
+    "description": "Primary development home of the GROMACS molecular dynamics package.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "LGPL-2.1",
+    "topics": [
+      "molecular-dynamics"
+    ],
+    "homepage": "https://www.gromacs.org/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "biomolecular-simulation"
+    ]
+  },
+  {
+    "id": "sf:bowtie-bio",
+    "full_name": "sf:Bowtie",
+    "platform": "sourceforge",
+    "source": "sourceforge",
+    "url": "https://sourceforge.net/projects/bowtie-bio/",
+    "github_url": "",
+    "description": "Ultrafast, memory-efficient short read aligner (Bowtie and Bowtie 2 releases).",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C++",
+    "license": "GPL-3.0",
+    "topics": [
+      "alignment",
+      "short-reads"
+    ],
+    "homepage": "https://bowtie-bio.sourceforge.net/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ]
+  },
+  {
+    "id": "sf:bbmap",
+    "full_name": "sf:BBMap",
+    "platform": "sourceforge",
+    "source": "sourceforge",
+    "url": "https://sourceforge.net/projects/bbmap/",
+    "github_url": "",
+    "description": "Short read aligner and suite of read processing tools (BBTools).",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "BSD-3-Clause",
+    "topics": [
+      "alignment",
+      "read-processing"
+    ],
+    "homepage": "https://sourceforge.net/projects/bbmap/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ]
+  },
+  {
+    "id": "sf:subread",
+    "full_name": "sf:Subread",
+    "platform": "sourceforge",
+    "source": "sourceforge",
+    "url": "https://sourceforge.net/projects/subread/",
+    "github_url": "",
+    "description": "Read alignment and quantification suite including featureCounts.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "C",
+    "license": "GPL-3.0",
+    "topics": [
+      "rna-seq",
+      "alignment",
+      "quantification"
+    ],
+    "homepage": "https://subread.sourceforge.net/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "rnaseq-quantification"
+    ]
+  },
+  {
+    "id": "sf:rdp-classifier",
+    "full_name": "sf:RDP Classifier",
+    "platform": "sourceforge",
+    "source": "sourceforge",
+    "url": "https://sourceforge.net/projects/rdp-classifier/",
+    "github_url": "",
+    "description": "Naive Bayesian classifier for 16S rRNA taxonomic assignment.",
+    "stars": 0,
+    "forks": 0,
+    "downloads": 0,
+    "language": "Java",
+    "license": "GPL-3.0",
+    "topics": [
+      "16s",
+      "taxonomy",
+      "microbiome"
+    ],
+    "homepage": "https://sourceforge.net/projects/rdp-classifier/",
+    "release_tag": "",
+    "created_at": "",
+    "pushed_at": "",
+    "install_cmd": "",
+    "is_peer_reviewed": true,
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "amplicon-16s"
+    ]
+  }
+]

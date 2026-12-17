@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live OpenBioIndex Web Atlas
+    url: https://felixjiashengfu.github.io/open-bio-index/
+    about: Search the catalog of open-source biology tools across 12 platforms before submitting a new entry.

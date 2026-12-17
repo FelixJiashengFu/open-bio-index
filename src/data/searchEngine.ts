@@ -1,0 +1,438 @@
+import type { FilterState, RepoRecord } from '../types/catalog';
+import type { LoadedCatalog } from './loadCatalog';
+
+const SYSTEMS_LANGS = new Set(['rust', 'julia', 'c++', 'c', 'zig', 'fortran']);
+
+const SYNONYM_GROUPS: string[][] = [
+  ['single-cell', 'single cell', 'scrna-seq', '单细胞'],
+  ['spatial transcriptomics', 'spatial omics', '空间转录组', '空间组学'],
+  ['rna-seq', 'transcriptomics', '转录组'],
+  ['differential expression', '差异表达'],
+  ['genome assembly', 'assembler', '基因组组装'],
+  ['variant calling', 'variant caller', '变异检测', '变异识别'],
+  ['read alignment', 'aligner', '序列比对', '读段比对'],
+  ['multiple sequence alignment', 'msa', '多序列比对'],
+  ['phylogenetics', 'phylogeny', 'phylogenetic', '系统发育', '进化树'],
+  ['population genetics', 'coalescent', '群体遗传'],
+  ['metagenomics', 'metagenome', '宏基因组'],
+  ['microbiome', '16s', 'amplicon', '微生物组'],
+  ['virus', 'viral', 'virome', '病毒'],
+  ['epigenomics', 'methylation', 'chip-seq', 'atac-seq', '表观基因组', '甲基化'],
+  ['gwas', 'genome-wide association', '全基因组关联'],
+  ['cancer', 'tumor', 'oncology', '肿瘤', '癌症'],
+  ['epidemiology', 'outbreak', '流行病学'],
+  ['proteomics', '蛋白质组'],
+  ['metabolomics', 'lipidomics', '代谢组'],
+  ['mass spectrometry', 'lc-ms', '质谱'],
+  ['protein structure', 'protein folding', 'alphafold', '蛋白质结构', '蛋白折叠'],
+  ['protein design', '蛋白质设计'],
+  ['cryo-em', 'cryoem', '冷冻电镜'],
+  ['molecular dynamics', '分子动力学'],
+  ['docking', '分子对接'],
+  ['ecology', '生态学'],
+  ['biodiversity', 'species distribution', '生物多样性', '物种分布'],
+  ['bioacoustics', 'birdsong', '生物声学'],
+  ['systems biology', 'sbml', '系统生物学'],
+  ['metabolic model', 'flux balance', '代谢网络', '通量平衡'],
+  ['synthetic biology', '合成生物学'],
+  ['crispr', 'sgrna', 'guide rna', '基因编辑'],
+  ['gene regulatory network', 'grn', '基因调控网络'],
+  ['microscopy', 'bioimage', '显微成像', '生物图像'],
+  ['segmentation', 'cell segmentation', '细胞分割'],
+  ['neuroimaging', 'fmri', 'mri', '神经影像'],
+  ['eeg', 'meg', 'electrophysiology', '电生理', '脑电'],
+  ['pose estimation', 'behavior tracking', '姿态估计', '行为分析'],
+  ['protein language model', 'foundation model', '蛋白质语言模型', '基础模型'],
+  ['workflow', 'pipeline', 'nextflow', 'snakemake', '工作流', '流程'],
+  ['genome browser', '基因组浏览器'],
+  ['annotation', '注释'],
+  ['long-read', 'nanopore', 'pacbio', '长读长', '三代测序'],
+  ['lab automation', 'liquid handling', '实验室自动化'],
+  ['bioinformatics', '生物信息', '生物信息学'],
+];
+
+const SYNONYM_MAP = new Map<string, string[]>();
+for (const group of SYNONYM_GROUPS) {
+  for (const term of group) {
+    const existing = SYNONYM_MAP.get(term) || [];
+    for (const peer of group) {
+      if (peer !== term && !existing.includes(peer)) existing.push(peer);
+    }
+    SYNONYM_MAP.set(term, existing);
+  }
+}
+
+interface ParsedQuery {
+  termGroups: string[][];
+  negTerms: string[];
+  opLang: string;
+  opLicense: string;
+  opPlatform: string;
+  opDomainBit: number;
+  opDomainImpossible: boolean;
+  starsMin: number;
+  starsMax: number;
+  excludeArchivedOp: boolean;
+}
+
+function parseSearchQuery(rawQ: string, catalog: LoadedCatalog): ParsedQuery {
+  const parsed: ParsedQuery = {
+    termGroups: [],
+    negTerms: [],
+    opLang: '',
+    opLicense: '',
+    opPlatform: '',
+    opDomainBit: 0,
+    opDomainImpossible: false,
+    starsMin: -1,
+    starsMax: Infinity,
+    excludeArchivedOp: false,
+  };
+  const trimmed = rawQ.trim();
+  if (!trimmed) return parsed;
+
+  const tokens: string[] = [];
+  const tokenRe = /"([^"]+)"|(\S+)/g;
+  let m: RegExpExecArray | null;
+  while ((m = tokenRe.exec(trimmed)) !== null) {
+    const val = (m[1] ?? m[2] ?? '').trim().toLowerCase();
+    if (val) tokens.push(val);
+  }
+
+  for (const tok of tokens) {
+    if (tok === '-archived' || tok === 'is:unarchived') {
+      parsed.excludeArchivedOp = true;
+      continue;
+    }
+    const colonIdx = tok.indexOf(':');
+    if (colonIdx > 0 && !tok.startsWith('-')) {
+      const op = tok.slice(0, colonIdx);
+      const val = tok.slice(colonIdx + 1);
+      if (val) {
+        if (op === 'lang' || op === 'language') {
+          parsed.opLang = val === 'cpp' ? 'c++' : val === 'js' ? 'javascript' : val === 'ts' ? 'typescript' : val;
+          continue;
+        }
+        if (op === 'license' || op === 'lic') {
+          parsed.opLicense = val;
+          continue;
+        }
+        if (op === 'platform' || op === 'plat') {
+          parsed.opPlatform = val;
+          continue;
+        }
+        if (op === 'domain' || op === 'dom') {
+          let domIdx = catalog.domainIdxById[val];
+          if (domIdx === undefined) {
+            const found = catalog.meta.domains.find(
+              (d) => d.id.includes(val) || d.name_en.toLowerCase().includes(val) || d.name_zh.toLowerCase().includes(val),
+            );
+            if (found) domIdx = catalog.domainIdxById[found.id];
+          }
+          if (domIdx !== undefined) {
+            parsed.opDomainBit = 1 << domIdx;
+          } else {
+            parsed.opDomainImpossible = true;
+          }
+          continue;
+        }
+        if (op === 'stars' || op === 'star') {
+          const sm = /^(>=|<=|>|<)?(\d+)$/.exec(val);
+          if (sm) {
+            const cmp = sm[1] || '>=';
+            const n = Number(sm[2]);
+            if (cmp === '>') parsed.starsMin = Math.max(parsed.starsMin, n + 1);
+            else if (cmp === '>=') parsed.starsMin = Math.max(parsed.starsMin, n);
+            else if (cmp === '<') parsed.starsMax = Math.min(parsed.starsMax, n - 1);
+            else if (cmp === '<=') parsed.starsMax = Math.min(parsed.starsMax, n);
+            continue;
+          }
+        }
+      }
+    }
+
+    if (tok.startsWith('-') && tok.length > 1) {
+      parsed.negTerms.push(tok.slice(1));
+      continue;
+    }
+
+    const syns = SYNONYM_MAP.get(tok);
+    parsed.termGroups.push(syns ? [tok, ...syns] : [tok]);
+  }
+
+  return parsed;
+}
+
+export const DEFAULT_FILTERS: FilterState = {
+  q: '',
+  domain: '',
+  sub: '',
+  platform: '',
+  preset: 'all',
+  lang: '',
+  stars: 'all',
+  freshness: 'all',
+  hideArchived: true,
+  source: '',
+  license: '',
+  sort: 'quality',
+  viewMode: 'list',
+  page: 1,
+  pageSize: 30,
+};
+
+export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState): RepoRecord[] {
+  const pq = parseSearchQuery(filters.q, catalog);
+  if (pq.opDomainImpossible) return [];
+
+  const domIdx = filters.domain ? catalog.domainIdxById[filters.domain] : undefined;
+  const domBit = domIdx !== undefined ? 1 << domIdx : 0;
+
+  const subIdx = filters.sub ? catalog.subIdxById[filters.sub] : undefined;
+
+  let platIdx: number | undefined;
+  if (filters.platform) {
+    platIdx = catalog.platformIdxById[filters.platform];
+    if (platIdx === undefined) return [];
+  }
+
+  let opPlatIdx: number | undefined;
+  if (pq.opPlatform) {
+    opPlatIdx = catalog.platformIdxById[pq.opPlatform];
+    if (opPlatIdx === undefined) {
+      const matchedPlat = catalog.platforms.find((p) => p.id.includes(pq.opPlatform));
+      if (matchedPlat) opPlatIdx = catalog.platformIdxById[matchedPlat.id];
+      else return [];
+    }
+  }
+
+  const srcIdx = filters.source ? catalog.sourceIdxById[filters.source] : undefined;
+  const srcBit = srcIdx !== undefined ? 1 << srcIdx : 0;
+
+  const langFilter = filters.lang ? filters.lang.toLowerCase() : '';
+  const licFilter = filters.license ? filters.license.toLowerCase() : '';
+
+  const out: RepoRecord[] = [];
+  const list = catalog.repos;
+  const termGroupCount = pq.termGroups.length;
+  const negCount = pq.negTerms.length;
+  const hasStarOp = pq.starsMin >= 0 || pq.starsMax < Infinity;
+
+  for (let i = 0; i < list.length; i++) {
+    const r = list[i];
+
+    if ((filters.hideArchived || pq.excludeArchivedOp) && r.isArchived) continue;
+    if (domBit && (r.domMask & domBit) === 0) continue;
+    if (pq.opDomainBit && (r.domMask & pq.opDomainBit) === 0) continue;
+    if (subIdx !== undefined && !r.subIdxs.includes(subIdx)) continue;
+    if (platIdx !== undefined && r.platformIdx !== platIdx) continue;
+    if (opPlatIdx !== undefined && r.platformIdx !== opPlatIdx) continue;
+    if (srcBit && (r.srcMask & srcBit) === 0) continue;
+    if (langFilter && r.langLower !== langFilter) continue;
+    if (pq.opLang && (pq.opLang.length < 3 ? r.langLower !== pq.opLang : !r.langLower.includes(pq.opLang))) continue;
+    if (licFilter && r.licenseLower !== licFilter) continue;
+    if (pq.opLicense && r.licenseLower !== pq.opLicense && !r.licenseLower.includes(pq.opLicense)) continue;
+    // `stars` holds citations for papers: star filters only apply to repository stars / likes.
+    const sv = r.metric === 'citations' ? -1 : r.stars;
+    if (hasStarOp && (sv < 0 || sv < pq.starsMin || sv > pq.starsMax)) continue;
+
+    // Quick preset
+    switch (filters.preset) {
+      case 'beyond-github':
+        if (!r.isNonGithub) continue;
+        break;
+      case 'niche':
+        if (!r.isNicheGem) continue;
+        break;
+      case 'new':
+        if (!r.isNew) continue;
+        break;
+      case 'active90':
+        if (r.pushedDays > 90 || r.isArchived) continue;
+        break;
+      case 'joss':
+        if (!r.isJoss) continue;
+        break;
+      case 'systems':
+        if (!SYSTEMS_LANGS.has(r.langLower)) continue;
+        break;
+      case 'awesome':
+        if (!r.isAwesome) continue;
+        break;
+    }
+
+    // Star buckets
+    switch (filters.stars) {
+      case '500+':
+        if (sv < 500) continue;
+        break;
+      case '100-499':
+        if (sv < 100 || sv > 499) continue;
+        break;
+      case '20-99':
+        if (sv < 20 || sv > 99) continue;
+        break;
+      case '1-19':
+        if (sv < 1 || sv > 19) continue;
+        break;
+    }
+
+    // Freshness
+    if (filters.freshness === '30d' && r.pushedDays > 30) continue;
+    if (filters.freshness === '180d' && r.pushedDays > 180) continue;
+    if (filters.freshness === '365d' && r.pushedDays > 365) continue;
+
+    if (negCount > 0) {
+      let hitNeg = false;
+      for (let n = 0; n < negCount; n++) {
+        const neg = pq.negTerms[n];
+        if (
+          r.fullNameLower.includes(neg) ||
+          r.descLower.includes(neg) ||
+          r.topicsLower.includes(neg)
+        ) {
+          hitNeg = true;
+          break;
+        }
+      }
+      if (hitNeg) continue;
+    }
+
+    // Multi-term keyword + bilingual synonym match across pre-joined searchAllLower haystack
+    if (termGroupCount > 0) {
+      const hay = r.searchAllLower;
+      let matchedAll = true;
+      for (let g = 0; g < termGroupCount; g++) {
+        const variants = pq.termGroups[g];
+        let matchedGroup = false;
+        for (let v = 0; v < variants.length; v++) {
+          if (hay.includes(variants[v])) {
+            matchedGroup = true;
+            break;
+          }
+        }
+        if (!matchedGroup) {
+          matchedAll = false;
+          break;
+        }
+      }
+      if (!matchedAll) continue;
+    }
+
+    out.push(r);
+  }
+
+  // Sort
+  if (filters.sort === 'quality') {
+    if (termGroupCount === 0) {
+      // Already pre-sorted by quality desc
+      return out;
+    }
+    // Precompute relevance boost once per match (O(M)) for instant sorting on 20k+ catalogs
+    const primaryTerms = pq.termGroups.map((g) => g[0]);
+    const qJoined = primaryTerms.join(' ');
+    const slashQ = `/${qJoined}`;
+    const boost = new Uint8Array(list.length);
+    for (let i = 0; i < out.length; i++) {
+      const r = out[i];
+      let b = 0;
+      if (r.fullNameLower === qJoined || r.fullNameLower.endsWith(slashQ)) {
+        b += 60;
+      } else if (r.fullNameLower.includes(qJoined)) {
+        b += 40;
+      }
+      let nameHits = 0;
+      let directAll = true;
+      for (let t = 0; t < termGroupCount; t++) {
+        const primary = pq.termGroups[t][0];
+        if (r.fullNameLower.includes(primary)) {
+          nameHits++;
+        } else if (!r.descLower.includes(primary) && !r.topicsLower.includes(primary) && !r.langLower.includes(primary)) {
+          directAll = false;
+        }
+      }
+      b += nameHits > 3 ? 30 : nameHits * 10;
+      if (directAll) b += 15;
+      if (r.id >= 0 && r.id < boost.length) {
+        boost[r.id] = b;
+      }
+    }
+    out.sort((a, b) => {
+      const diff = boost[b.id] - boost[a.id];
+      if (diff !== 0) return diff;
+      return b.quality - a.quality || b.stars - a.stars;
+    });
+  } else if (filters.sort === 'stars') {
+    // Stars and citations are different units: rank repository stars/likes first, papers by citations after.
+    const starOf = (r: RepoRecord) => (r.metric === 'citations' ? -1 : r.stars);
+    out.sort((a, b) => starOf(b) - starOf(a) || b.quality - a.quality);
+  } else if (filters.sort === 'citations') {
+    const citeOf = (r: RepoRecord) => (r.metric === 'citations' ? r.stars : -1);
+    out.sort((a, b) => citeOf(b) - citeOf(a) || b.quality - a.quality);
+  } else if (filters.sort === 'pushed') {
+    out.sort((a, b) => a.pushedDays - b.pushedDays || b.stars - a.stars);
+  } else if (filters.sort === 'rising') {
+    out.sort((a, b) => b.starsDelta - a.starsDelta || a.pushedDays - b.pushedDays || b.stars - a.stars);
+  } else if (filters.sort === 'created') {
+    out.sort((a, b) => b.createdDate.localeCompare(a.createdDate) || b.stars - a.stars);
+  } else if (filters.sort === 'name') {
+    out.sort((a, b) => a.fullNameLower.localeCompare(b.fullNameLower));
+  }
+
+  return out;
+}
+
+export function findSimilarRepos(catalog: LoadedCatalog, target: RepoRecord, limit = 6): RepoRecord[] {
+  const targetSubSet = new Set(target.subIdxs);
+  const scored: { repo: RepoRecord; sim: number }[] = [];
+
+  for (const r of catalog.repos) {
+    if (r.id === target.id) continue;
+    let sim = 0;
+    if (r.primaryDomIdx === target.primaryDomIdx) sim += 3;
+    for (const s of r.subIdxs) {
+      if (targetSubSet.has(s)) sim += 4;
+    }
+    if (sim > 0) {
+      scored.push({ repo: r, sim: sim * 10 + Math.min(10, Math.log10(r.stars + 1) * 2) });
+    }
+  }
+
+  scored.sort((a, b) => b.sim - a.sim);
+  return scored.slice(0, limit).map((x) => x.repo);
+}
+
+/**
+ * CSV for spreadsheets. Descriptions and names are crawled third-party text, so a cell that starts
+ * with = + - @ (or a tab/CR) is prefixed with ' to stop Excel/Sheets from running it as a formula.
+ * A UTF-8 BOM makes Excel read Chinese and other non-ASCII text correctly.
+ */
+export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): string {
+  const esc = (raw: string) => {
+    const v = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+    return `"${v.replace(/"/g, '""')}"`;
+  };
+  const lines = [
+    'full_name,platform,url,stars,forks,language,license,primary_domain,release_tag,install_cmd,pushed_days_ago,description',
+  ];
+  for (const r of repos) {
+    const dom = catalog.domainIdByIdx[r.primaryDomIdx] || '';
+    lines.push(
+      [
+        esc(r.fullName),
+        esc(r.platformId),
+        esc(r.url),
+        r.stars,
+        r.forks,
+        esc(r.language),
+        esc(r.license),
+        esc(dom),
+        esc(r.releaseTag),
+        esc(r.installCmd),
+        r.pushedDays,
+        esc(r.desc),
+      ].join(',')
+    );
+  }
+  return '\uFEFF' + lines.join('\r\n');
+}

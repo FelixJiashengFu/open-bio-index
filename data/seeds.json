@@ -1,0 +1,3432 @@
+[
+  {
+    "repo": "lh3/minimap2",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Versatile pairwise aligner for long and short reads"
+  },
+  {
+    "repo": "lh3/bwa",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Burrows-Wheeler aligner for short reads"
+  },
+  {
+    "repo": "bwa-mem2/bwa-mem2",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Faster BWA-MEM implementation"
+  },
+  {
+    "repo": "BenLangmead/bowtie2",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Gapped read aligner"
+  },
+  {
+    "repo": "DaehwanKimLab/hisat2",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Graph-based spliced aligner"
+  },
+  {
+    "repo": "alexdobin/STAR",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Spliced transcripts alignment to a reference"
+  },
+  {
+    "repo": "samtools/samtools",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Tools for SAM/BAM/CRAM files"
+  },
+  {
+    "repo": "samtools/htslib",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "C library for high-throughput sequencing formats"
+  },
+  {
+    "repo": "samtools/bcftools",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Tools for VCF/BCF variant files"
+  },
+  {
+    "repo": "arq5x/bedtools2",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Swiss-army knife for genome arithmetic"
+  },
+  {
+    "repo": "OpenGene/fastp",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "All-in-one FASTQ preprocessor"
+  },
+  {
+    "repo": "s-andrews/FastQC",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Quality control for sequencing data"
+  },
+  {
+    "repo": "MultiQC/MultiQC",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Aggregate bioinformatics QC reports"
+  },
+  {
+    "repo": "marcelm/cutadapt",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Adapter trimming for sequencing reads"
+  },
+  {
+    "repo": "shenwei356/seqkit",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Toolkit for FASTA/Q manipulation"
+  },
+  {
+    "repo": "lh3/seqtk",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Toolkit for processing FASTA/Q sequences"
+  },
+  {
+    "repo": "broadinstitute/picard",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "read-alignment"
+    ],
+    "note": "Java tools for HTS data"
+  },
+  {
+    "repo": "broadinstitute/gatk",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "variant-calling"
+    ],
+    "note": "Genome Analysis Toolkit"
+  },
+  {
+    "repo": "google/deepvariant",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "variant-calling"
+    ],
+    "note": "Deep-learning variant caller"
+  },
+  {
+    "repo": "freebayes/freebayes",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "variant-calling"
+    ],
+    "note": "Bayesian haplotype-based variant detection"
+  },
+  {
+    "repo": "Illumina/strelka",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "variant-calling"
+    ],
+    "note": "Small variant caller"
+  },
+  {
+    "repo": "Illumina/manta",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "variant-calling"
+    ],
+    "note": "Structural variant caller"
+  },
+  {
+    "repo": "fritzsedlazeck/Sniffles",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "variant-calling"
+    ],
+    "note": "Structural variant caller for long reads"
+  },
+  {
+    "repo": "HKU-BAL/Clair3",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "variant-calling"
+    ],
+    "note": "Long-read small variant caller"
+  },
+  {
+    "repo": "brentp/mosdepth",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "variant-calling"
+    ],
+    "note": "Fast BAM/CRAM depth calculation"
+  },
+  {
+    "repo": "pcingola/SnpEff",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "variant-calling"
+    ],
+    "note": "Variant annotation and effect prediction"
+  },
+  {
+    "repo": "Ensembl/ensembl-vep",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "variant-calling"
+    ],
+    "note": "Variant Effect Predictor"
+  },
+  {
+    "repo": "vgteam/vg",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "variant-calling"
+    ],
+    "note": "Tools for variation graphs"
+  },
+  {
+    "repo": "ablab/spades",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "genome-assembly"
+    ],
+    "note": "Genome assembler for small genomes and metagenomes"
+  },
+  {
+    "repo": "chhylp123/hifiasm",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "genome-assembly"
+    ],
+    "note": "Haplotype-resolved assembler for HiFi reads"
+  },
+  {
+    "repo": "fenderglass/Flye",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "genome-assembly"
+    ],
+    "note": "De novo assembler for long reads"
+  },
+  {
+    "repo": "marbl/canu",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "genome-assembly"
+    ],
+    "note": "Single-molecule sequence assembler"
+  },
+  {
+    "repo": "rrwick/Unicycler",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "genome-assembly"
+    ],
+    "note": "Hybrid assembly pipeline for bacteria"
+  },
+  {
+    "repo": "voutcn/megahit",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "genome-assembly"
+    ],
+    "note": "Ultra-fast metagenome assembler"
+  },
+  {
+    "repo": "ablab/quast",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "genome-assembly"
+    ],
+    "note": "Quality assessment of genome assemblies"
+  },
+  {
+    "repo": "marbl/verkko",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "genome-assembly"
+    ],
+    "note": "Telomere-to-telomere assembly pipeline"
+  },
+  {
+    "repo": "tseemann/prokka",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "annotation-comparative"
+    ],
+    "note": "Rapid prokaryotic genome annotation"
+  },
+  {
+    "repo": "oschwengers/bakta",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "annotation-comparative"
+    ],
+    "note": "Annotation of bacterial genomes and plasmids"
+  },
+  {
+    "repo": "gpertea/gffread",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "annotation-comparative"
+    ],
+    "note": "GFF/GTF utility"
+  },
+  {
+    "repo": "davidemms/OrthoFinder",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "annotation-comparative"
+    ],
+    "note": "Phylogenetic orthology inference"
+  },
+  {
+    "repo": "mummer4/mummer",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "annotation-comparative"
+    ],
+    "note": "Whole genome alignment"
+  },
+  {
+    "repo": "marbl/Mash",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "annotation-comparative"
+    ],
+    "note": "Fast genome distance estimation"
+  },
+  {
+    "repo": "sanger-pathogens/Roary",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "annotation-comparative"
+    ],
+    "note": "Pan genome pipeline"
+  },
+  {
+    "repo": "nanoporetech/dorado",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "long-read-sequencing"
+    ],
+    "note": "Basecaller for Oxford Nanopore reads"
+  },
+  {
+    "repo": "nanoporetech/medaka",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "long-read-sequencing"
+    ],
+    "note": "Consensus and variant calling from nanopore reads"
+  },
+  {
+    "repo": "wdecoster/NanoPlot",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "long-read-sequencing"
+    ],
+    "note": "Plotting tool for long-read data"
+  },
+  {
+    "repo": "PacificBiosciences/pbbioconda",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "long-read-sequencing"
+    ],
+    "note": "PacBio tools on Bioconda"
+  },
+  {
+    "repo": "bbuchfink/diamond",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "sequence-search"
+    ],
+    "note": "Accelerated protein alignment"
+  },
+  {
+    "repo": "soedinglab/MMseqs2",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "sequence-search"
+    ],
+    "note": "Ultra-fast sequence search and clustering"
+  },
+  {
+    "repo": "EddyRivasLab/hmmer",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "sequence-search"
+    ],
+    "note": "Profile HMM sequence analysis"
+  },
+  {
+    "repo": "weizhongli/cdhit",
+    "domains": [
+      "genomics-sequence"
+    ],
+    "subcategories": [
+      "sequence-search"
+    ],
+    "note": "Sequence clustering"
+  },
+  {
+    "repo": "COMBINE-lab/salmon",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "rnaseq-quantification"
+    ],
+    "note": "Transcript quantification from RNA-seq"
+  },
+  {
+    "repo": "pachterlab/kallisto",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "rnaseq-quantification"
+    ],
+    "note": "Near-optimal RNA-seq quantification"
+  },
+  {
+    "repo": "deweylab/RSEM",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "rnaseq-quantification"
+    ],
+    "note": "RNA-seq by expectation maximization"
+  },
+  {
+    "repo": "gpertea/stringtie",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "rnaseq-quantification"
+    ],
+    "note": "Transcript assembly and quantification"
+  },
+  {
+    "repo": "nf-core/rnaseq",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "rnaseq-quantification"
+    ],
+    "note": "RNA-seq analysis pipeline"
+  },
+  {
+    "repo": "thelovelab/DESeq2",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "differential-expression"
+    ],
+    "note": "Differential expression with negative binomial models"
+  },
+  {
+    "repo": "pachterlab/sleuth",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "differential-expression"
+    ],
+    "note": "Differential analysis of kallisto output"
+  },
+  {
+    "repo": "kevinblighe/EnhancedVolcano",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "differential-expression"
+    ],
+    "note": "Publication-ready volcano plots"
+  },
+  {
+    "repo": "YuLab-SMU/clusterProfiler",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "differential-expression"
+    ],
+    "note": "Functional enrichment analysis"
+  },
+  {
+    "repo": "comprna/SUPPA",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "splicing-isoforms"
+    ],
+    "note": "Alternative splicing analysis"
+  },
+  {
+    "repo": "Xinglab/rmats-turbo",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "splicing-isoforms"
+    ],
+    "note": "Differential alternative splicing"
+  },
+  {
+    "repo": "ConesaLab/SQANTI3",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "splicing-isoforms"
+    ],
+    "note": "Long-read transcriptome curation"
+  },
+  {
+    "repo": "deeptools/deepTools",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "epigenomics"
+    ],
+    "note": "Tools for deep-sequencing data exploration"
+  },
+  {
+    "repo": "macs3-project/MACS",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "epigenomics"
+    ],
+    "note": "Model-based analysis of ChIP-seq"
+  },
+  {
+    "repo": "FelixKrueger/Bismark",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "epigenomics"
+    ],
+    "note": "Bisulfite read mapper and methylation caller"
+  },
+  {
+    "repo": "GreenleafLab/ArchR",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "epigenomics"
+    ],
+    "note": "Single-cell chromatin accessibility analysis"
+  },
+  {
+    "repo": "open2c/cooler",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "epigenomics"
+    ],
+    "note": "Sparse storage for Hi-C contact matrices"
+  },
+  {
+    "repo": "aidenlab/juicer",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "epigenomics"
+    ],
+    "note": "Hi-C analysis pipeline"
+  },
+  {
+    "repo": "nf-core/chipseq",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "epigenomics"
+    ],
+    "note": "ChIP-seq pipeline"
+  },
+  {
+    "repo": "aertslab/pySCENIC",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "regulatory-networks"
+    ],
+    "note": "Single-cell regulatory network inference"
+  },
+  {
+    "repo": "saezlab/decoupler-py",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "regulatory-networks"
+    ],
+    "note": "Enrichment and footprint methods"
+  },
+  {
+    "repo": "ViennaRNA/ViennaRNA",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "noncoding-rna"
+    ],
+    "note": "RNA secondary structure prediction"
+  },
+  {
+    "repo": "EddyRivasLab/infernal",
+    "domains": [
+      "transcriptomics-regulation"
+    ],
+    "subcategories": [
+      "noncoding-rna"
+    ],
+    "note": "RNA homology search with covariance models"
+  },
+  {
+    "repo": "scverse/scanpy",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "scrna-analysis"
+    ],
+    "note": "Single-cell analysis in Python"
+  },
+  {
+    "repo": "satijalab/seurat",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "scrna-analysis"
+    ],
+    "note": "R toolkit for single-cell genomics"
+  },
+  {
+    "repo": "scverse/anndata",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "scrna-analysis"
+    ],
+    "note": "Annotated data matrices"
+  },
+  {
+    "repo": "scverse/muon",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "scrna-analysis"
+    ],
+    "note": "Multimodal omics framework"
+  },
+  {
+    "repo": "10XGenomics/cellranger",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "scrna-analysis"
+    ],
+    "note": "10x single-cell pipeline"
+  },
+  {
+    "repo": "immunogenomics/harmony",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "scrna-analysis"
+    ],
+    "note": "Fast integration of single-cell data"
+  },
+  {
+    "repo": "chris-mcginnis-ucsf/DoubletFinder",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "scrna-analysis"
+    ],
+    "note": "Doublet detection"
+  },
+  {
+    "repo": "swolock/scrublet",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "scrna-analysis"
+    ],
+    "note": "Doublet detection in Python"
+  },
+  {
+    "repo": "broadinstitute/CellBender",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "scrna-analysis"
+    ],
+    "note": "Remove ambient RNA from droplet data"
+  },
+  {
+    "repo": "scverse/scvi-tools",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "sc-integration-annotation"
+    ],
+    "note": "Deep probabilistic analysis of single-cell omics"
+  },
+  {
+    "repo": "Teichlab/celltypist",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "sc-integration-annotation"
+    ],
+    "note": "Automated cell type annotation"
+  },
+  {
+    "repo": "LTLA/SingleR",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "sc-integration-annotation"
+    ],
+    "note": "Reference-based cell annotation"
+  },
+  {
+    "repo": "theislab/scib",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "sc-integration-annotation"
+    ],
+    "note": "Benchmarking single-cell integration"
+  },
+  {
+    "repo": "scverse/mudata",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "sc-multiomics"
+    ],
+    "note": "Multimodal data containers"
+  },
+  {
+    "repo": "stuart-lab/signac",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "sc-multiomics"
+    ],
+    "note": "Single-cell chromatin analysis"
+  },
+  {
+    "repo": "scverse/squidpy",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "spatial-omics"
+    ],
+    "note": "Spatial single-cell analysis"
+  },
+  {
+    "repo": "scverse/spatialdata",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "spatial-omics"
+    ],
+    "note": "Spatial omics data framework"
+  },
+  {
+    "repo": "BayraktarLab/cell2location",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "spatial-omics"
+    ],
+    "note": "Mapping cell types in spatial data"
+  },
+  {
+    "repo": "JEFworks-Lab/STdeconvolve",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "spatial-omics"
+    ],
+    "note": "Reference-free spatial deconvolution"
+  },
+  {
+    "repo": "theislab/scvelo",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "trajectory-velocity"
+    ],
+    "note": "RNA velocity generalised"
+  },
+  {
+    "repo": "theislab/cellrank",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "trajectory-velocity"
+    ],
+    "note": "Cell fate mapping"
+  },
+  {
+    "repo": "cole-trapnell-lab/monocle3",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "trajectory-velocity"
+    ],
+    "note": "Single-cell trajectory analysis"
+  },
+  {
+    "repo": "velocyto-team/velocyto.py",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "trajectory-velocity"
+    ],
+    "note": "RNA velocity estimation"
+  },
+  {
+    "repo": "RGLab/flowCore",
+    "domains": [
+      "single-cell-spatial"
+    ],
+    "subcategories": [
+      "cytometry"
+    ],
+    "note": "Flow cytometry data structures"
+  },
+  {
+    "repo": "compomics/searchgui",
+    "domains": [
+      "proteomics-metabolomics"
+    ],
+    "subcategories": [
+      "ms-proteomics"
+    ],
+    "note": "Proteomics search engine wrapper"
+  },
+  {
+    "repo": "OpenMS/OpenMS",
+    "domains": [
+      "proteomics-metabolomics"
+    ],
+    "subcategories": [
+      "ms-proteomics"
+    ],
+    "note": "Open-source mass spectrometry toolkit"
+  },
+  {
+    "repo": "vdemichev/DiaNN",
+    "domains": [
+      "proteomics-metabolomics"
+    ],
+    "subcategories": [
+      "ms-proteomics"
+    ],
+    "note": "DIA proteomics analysis"
+  },
+  {
+    "repo": "Nesvilab/FragPipe",
+    "domains": [
+      "proteomics-metabolomics"
+    ],
+    "subcategories": [
+      "ms-proteomics"
+    ],
+    "note": "Proteomics pipeline"
+  },
+  {
+    "repo": "bigbio/quantms",
+    "domains": [
+      "proteomics-metabolomics"
+    ],
+    "subcategories": [
+      "ms-proteomics"
+    ],
+    "note": "Quantitative MS pipeline"
+  },
+  {
+    "repo": "levitsky/pyteomics",
+    "domains": [
+      "proteomics-metabolomics"
+    ],
+    "subcategories": [
+      "ms-proteomics"
+    ],
+    "note": "Python proteomics framework"
+  },
+  {
+    "repo": "sneumann/xcms",
+    "domains": [
+      "proteomics-metabolomics"
+    ],
+    "subcategories": [
+      "metabolomics-lipidomics"
+    ],
+    "note": "LC/MS and GC/MS data processing"
+  },
+  {
+    "repo": "mzmine/mzmine",
+    "domains": [
+      "proteomics-metabolomics"
+    ],
+    "subcategories": [
+      "metabolomics-lipidomics"
+    ],
+    "note": "Mass spectrometry data processing"
+  },
+  {
+    "repo": "matchms/matchms",
+    "domains": [
+      "proteomics-metabolomics"
+    ],
+    "subcategories": [
+      "metabolomics-lipidomics"
+    ],
+    "note": "Mass spectra similarity"
+  },
+  {
+    "repo": "ebi-pf-team/interproscan",
+    "domains": [
+      "proteomics-metabolomics"
+    ],
+    "subcategories": [
+      "protein-function"
+    ],
+    "note": "Protein domain annotation"
+  },
+  {
+    "repo": "eggnogdb/eggnog-mapper",
+    "domains": [
+      "proteomics-metabolomics"
+    ],
+    "subcategories": [
+      "protein-function"
+    ],
+    "note": "Fast functional annotation"
+  },
+  {
+    "repo": "cytoscape/cytoscape",
+    "domains": [
+      "proteomics-metabolomics"
+    ],
+    "subcategories": [
+      "interactomics"
+    ],
+    "note": "Network visualization platform"
+  },
+  {
+    "repo": "google-deepmind/alphafold",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-prediction"
+    ],
+    "note": "AlphaFold 2 inference pipeline"
+  },
+  {
+    "repo": "google-deepmind/alphafold3",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-prediction"
+    ],
+    "note": "AlphaFold 3 inference code"
+  },
+  {
+    "repo": "sokrypton/ColabFold",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-prediction"
+    ],
+    "note": "Fast and accessible protein structure prediction"
+  },
+  {
+    "repo": "aqlaboratory/openfold",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-prediction"
+    ],
+    "note": "Trainable AlphaFold 2 reproduction"
+  },
+  {
+    "repo": "jwohlwend/boltz",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-prediction"
+    ],
+    "note": "Biomolecular interaction model"
+  },
+  {
+    "repo": "chaidiscovery/chai-lab",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-prediction"
+    ],
+    "note": "Biomolecular structure prediction"
+  },
+  {
+    "repo": "RosettaCommons/RoseTTAFold",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-prediction"
+    ],
+    "note": "Three-track protein structure network"
+  },
+  {
+    "repo": "RosettaCommons/RFdiffusion",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "protein-design"
+    ],
+    "note": "Diffusion model for protein design"
+  },
+  {
+    "repo": "dauparas/ProteinMPNN",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "protein-design"
+    ],
+    "note": "Inverse folding sequence design"
+  },
+  {
+    "repo": "generatebio/chroma",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "protein-design"
+    ],
+    "note": "Generative model for proteins"
+  },
+  {
+    "repo": "nrbennet/dl_binder_design",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "protein-design"
+    ],
+    "note": "Binder design pipeline"
+  },
+  {
+    "repo": "3dem/relion",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "cryoem-crystallography"
+    ],
+    "note": "Cryo-EM image processing"
+  },
+  {
+    "repo": "cryoem-uoft/cryodrgn",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "cryoem-crystallography"
+    ],
+    "note": "Heterogeneous cryo-EM reconstruction"
+  },
+  {
+    "repo": "openmm/openmm",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "biomolecular-simulation"
+    ],
+    "note": "High-performance molecular simulation"
+  },
+  {
+    "repo": "gromacs/gromacs",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "biomolecular-simulation"
+    ],
+    "note": "Molecular dynamics package"
+  },
+  {
+    "repo": "MDAnalysis/mdanalysis",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "biomolecular-simulation"
+    ],
+    "note": "Analysis of MD trajectories"
+  },
+  {
+    "repo": "mdtraj/mdtraj",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "biomolecular-simulation"
+    ],
+    "note": "Fast trajectory analysis"
+  },
+  {
+    "repo": "plumed/plumed2",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "biomolecular-simulation"
+    ],
+    "note": "Enhanced sampling plugin"
+  },
+  {
+    "repo": "ccsb-scripps/AutoDock-Vina",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "biomolecular-simulation"
+    ],
+    "note": "Molecular docking program"
+  },
+  {
+    "repo": "gnina/gnina",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "biomolecular-simulation"
+    ],
+    "note": "Deep-learning docking"
+  },
+  {
+    "repo": "gcorso/DiffDock",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "biomolecular-simulation"
+    ],
+    "note": "Diffusion docking"
+  },
+  {
+    "repo": "schrodinger/pymol-open-source",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-analysis-viz"
+    ],
+    "note": "Molecular visualization"
+  },
+  {
+    "repo": "nglviewer/ngl",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-analysis-viz"
+    ],
+    "note": "WebGL molecular viewer"
+  },
+  {
+    "repo": "molstar/molstar",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-analysis-viz"
+    ],
+    "note": "Macromolecular visualization toolkit"
+  },
+  {
+    "repo": "biotite-dev/biotite",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-analysis-viz"
+    ],
+    "note": "Computational molecular biology in Python"
+  },
+  {
+    "repo": "steineggerlab/foldseek",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-analysis-viz"
+    ],
+    "note": "Fast structure search"
+  },
+  {
+    "repo": "gemmi-project/gemmi",
+    "domains": [
+      "structural-biology"
+    ],
+    "subcategories": [
+      "structure-analysis-viz"
+    ],
+    "note": "Macromolecular crystallography library"
+  },
+  {
+    "repo": "iqtree/iqtree2",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylogenetic-inference"
+    ],
+    "note": "Efficient phylogenomic software"
+  },
+  {
+    "repo": "stamatak/standard-RAxML",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylogenetic-inference"
+    ],
+    "note": "Maximum likelihood phylogenetics"
+  },
+  {
+    "repo": "amkozlov/raxml-ng",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylogenetic-inference"
+    ],
+    "note": "Next-generation RAxML"
+  },
+  {
+    "repo": "beast-dev/beast-mcmc",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylogenetic-inference"
+    ],
+    "note": "Bayesian evolutionary analysis"
+  },
+  {
+    "repo": "CompEvol/beast2",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylogenetic-inference"
+    ],
+    "note": "Bayesian evolutionary analysis 2"
+  },
+  {
+    "repo": "NBISweden/MrBayes",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylogenetic-inference"
+    ],
+    "note": "Bayesian phylogenetic inference"
+  },
+  {
+    "repo": "revbayes/revbayes",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylogenetic-inference"
+    ],
+    "note": "Bayesian phylogenetic modelling"
+  },
+  {
+    "repo": "chaoszhang/ASTER",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylogenetic-inference"
+    ],
+    "note": "Species tree estimation"
+  },
+  {
+    "repo": "scapella/trimal",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylogenetic-inference"
+    ],
+    "note": "Alignment trimming"
+  },
+  {
+    "repo": "chrchang/plink-ng",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "population-genetics"
+    ],
+    "note": "Whole-genome association toolset"
+  },
+  {
+    "repo": "tskit-dev/msprime",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "population-genetics"
+    ],
+    "note": "Coalescent simulator"
+  },
+  {
+    "repo": "tskit-dev/tskit",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "population-genetics"
+    ],
+    "note": "Tree sequence toolkit"
+  },
+  {
+    "repo": "MesserLab/SLiM",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "population-genetics"
+    ],
+    "note": "Evolutionary simulation framework"
+  },
+  {
+    "repo": "cggh/scikit-allel",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "population-genetics"
+    ],
+    "note": "Exploratory analysis of genetic variation"
+  },
+  {
+    "repo": "popgensims/stdpopsim",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "population-genetics"
+    ],
+    "note": "Standard library of population genetic simulations"
+  },
+  {
+    "repo": "abacus-gene/paml",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "molecular-evolution"
+    ],
+    "note": "Phylogenetic analysis by maximum likelihood"
+  },
+  {
+    "repo": "veg/hyphy",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "molecular-evolution"
+    ],
+    "note": "Hypothesis testing using phylogenies"
+  },
+  {
+    "repo": "nextstrain/augur",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylodynamics"
+    ],
+    "note": "Pipeline components for phylodynamic analysis"
+  },
+  {
+    "repo": "nextstrain/auspice",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylodynamics"
+    ],
+    "note": "Interactive phylogenomic visualization"
+  },
+  {
+    "repo": "cov-lineages/pangolin",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "phylodynamics"
+    ],
+    "note": "SARS-CoV-2 lineage assignment"
+  },
+  {
+    "repo": "YuLab-SMU/ggtree",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "tree-visualization"
+    ],
+    "note": "Tree visualization with ggplot2"
+  },
+  {
+    "repo": "etetoolkit/ete",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "tree-visualization"
+    ],
+    "note": "Tree exploration environment"
+  },
+  {
+    "repo": "emmanuelparadis/ape",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "tree-visualization"
+    ],
+    "note": "Analyses of phylogenetics and evolution"
+  },
+  {
+    "repo": "DendroPy/dendropy",
+    "domains": [
+      "evolution-phylogenetics"
+    ],
+    "subcategories": [
+      "tree-visualization"
+    ],
+    "note": "Phylogenetic computing library"
+  },
+  {
+    "repo": "qiime2/qiime2",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "amplicon-16s"
+    ],
+    "note": "Microbiome bioinformatics platform"
+  },
+  {
+    "repo": "benjjneb/dada2",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "amplicon-16s"
+    ],
+    "note": "Exact sample inference from amplicon data"
+  },
+  {
+    "repo": "joey711/phyloseq",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "amplicon-16s"
+    ],
+    "note": "Microbiome census data in R"
+  },
+  {
+    "repo": "torognes/vsearch",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "amplicon-16s"
+    ],
+    "note": "Versatile metagenomic search tool"
+  },
+  {
+    "repo": "mothur/mothur",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "amplicon-16s"
+    ],
+    "note": "Microbial community analysis"
+  },
+  {
+    "repo": "nf-core/ampliseq",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "amplicon-16s"
+    ],
+    "note": "Amplicon sequencing pipeline"
+  },
+  {
+    "repo": "DerrickWood/kraken2",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "metagenomic-profiling"
+    ],
+    "note": "Taxonomic sequence classifier"
+  },
+  {
+    "repo": "jenniferlu717/Bracken",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "metagenomic-profiling"
+    ],
+    "note": "Abundance estimation from Kraken"
+  },
+  {
+    "repo": "biobakery/MetaPhlAn",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "metagenomic-profiling"
+    ],
+    "note": "Metagenomic phylogenetic analysis"
+  },
+  {
+    "repo": "biobakery/humann",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "metagenomic-profiling"
+    ],
+    "note": "Functional profiling of metagenomes"
+  },
+  {
+    "repo": "marbl/Krona",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "metagenomic-profiling"
+    ],
+    "note": "Interactive metagenomic visualization"
+  },
+  {
+    "repo": "nf-core/mag",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "metagenomic-profiling"
+    ],
+    "note": "Metagenome assembly and binning"
+  },
+  {
+    "repo": "Ecogenomics/CheckM",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "binning-mags"
+    ],
+    "note": "Genome quality assessment"
+  },
+  {
+    "repo": "chklovski/CheckM2",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "binning-mags"
+    ],
+    "note": "Genome quality with machine learning"
+  },
+  {
+    "repo": "Ecogenomics/GTDBTk",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "binning-mags"
+    ],
+    "note": "Taxonomic classification with GTDB"
+  },
+  {
+    "repo": "bxlab/metaWRAP",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "binning-mags"
+    ],
+    "note": "Metagenomic wrapper suite"
+  },
+  {
+    "repo": "BinPro/CONCOCT",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "binning-mags"
+    ],
+    "note": "Clustering contigs by coverage and composition"
+  },
+  {
+    "repo": "tseemann/abricate",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "microbial-genomics-amr"
+    ],
+    "note": "Mass screening for AMR genes"
+  },
+  {
+    "repo": "tseemann/snippy",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "microbial-genomics-amr"
+    ],
+    "note": "Rapid haploid variant calling"
+  },
+  {
+    "repo": "ncbi/amr",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "microbial-genomics-amr"
+    ],
+    "note": "AMRFinderPlus"
+  },
+  {
+    "repo": "katholt/Kleborate",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "microbial-genomics-amr"
+    ],
+    "note": "Kleb genome screening"
+  },
+  {
+    "repo": "nextstrain/nextclade",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "virology"
+    ],
+    "note": "Viral genome alignment and QC"
+  },
+  {
+    "repo": "jiarong/VirSorter2",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "virology"
+    ],
+    "note": "Viral sequence identification"
+  },
+  {
+    "repo": "apcamargo/genomad",
+    "domains": [
+      "microbiome-metagenomics"
+    ],
+    "subcategories": [
+      "virology"
+    ],
+    "note": "Mobile genetic element identification"
+  },
+  {
+    "repo": "ropensci/rgbif",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "biodiversity-taxonomy"
+    ],
+    "note": "R interface to GBIF"
+  },
+  {
+    "repo": "ropensci/taxize",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "biodiversity-taxonomy"
+    ],
+    "note": "Taxonomic information from the web"
+  },
+  {
+    "repo": "gbif/pygbif",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "biodiversity-taxonomy"
+    ],
+    "note": "Python client for GBIF"
+  },
+  {
+    "repo": "ropensci/CoordinateCleaner",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "biodiversity-taxonomy"
+    ],
+    "note": "Cleaning occurrence records"
+  },
+  {
+    "repo": "rspatial/terra",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "species-distribution"
+    ],
+    "note": "Spatial data analysis"
+  },
+  {
+    "repo": "biomodhub/biomod2",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "species-distribution"
+    ],
+    "note": "Ensemble species distribution modelling"
+  },
+  {
+    "repo": "mrmaxent/Maxent",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "species-distribution"
+    ],
+    "note": "Maximum entropy species distribution"
+  },
+  {
+    "repo": "kahst/BirdNET-Analyzer",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "bioacoustics-cameratraps"
+    ],
+    "note": "Bird sound identification"
+  },
+  {
+    "repo": "microsoft/CameraTraps",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "bioacoustics-cameratraps"
+    ],
+    "note": "MegaDetector camera trap AI"
+  },
+  {
+    "repo": "agentmorris/MegaDetector",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "bioacoustics-cameratraps"
+    ],
+    "note": "MegaDetector maintained fork"
+  },
+  {
+    "repo": "kitzeslab/opensoundscape",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "bioacoustics-cameratraps"
+    ],
+    "note": "Bioacoustic analysis in Python"
+  },
+  {
+    "repo": "vegandevs/vegan",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "population-community-ecology"
+    ],
+    "note": "Community ecology package"
+  },
+  {
+    "repo": "ctmm-initiative/ctmm",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "movement-telemetry"
+    ],
+    "note": "Continuous-time movement modelling"
+  },
+  {
+    "repo": "movingpandas/movingpandas",
+    "domains": [
+      "ecology-biodiversity"
+    ],
+    "subcategories": [
+      "movement-telemetry"
+    ],
+    "note": "Movement trajectory analysis"
+  },
+  {
+    "repo": "sbmlteam/libsbml",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "kinetic-modeling-sbml"
+    ],
+    "note": "SBML library"
+  },
+  {
+    "repo": "sys-bio/roadrunner",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "kinetic-modeling-sbml"
+    ],
+    "note": "High-performance SBML simulator"
+  },
+  {
+    "repo": "sys-bio/tellurium",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "kinetic-modeling-sbml"
+    ],
+    "note": "Python environment for systems biology"
+  },
+  {
+    "repo": "copasi/COPASI",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "kinetic-modeling-sbml"
+    ],
+    "note": "Biochemical network simulator"
+  },
+  {
+    "repo": "pysb/pysb",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "kinetic-modeling-sbml"
+    ],
+    "note": "Python framework for systems biology"
+  },
+  {
+    "repo": "SciML/Catalyst.jl",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "kinetic-modeling-sbml"
+    ],
+    "note": "Chemical reaction network modelling in Julia"
+  },
+  {
+    "repo": "opencobra/cobrapy",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "metabolic-models-fba"
+    ],
+    "note": "Constraint-based metabolic modelling"
+  },
+  {
+    "repo": "opencobra/cobratoolbox",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "metabolic-models-fba"
+    ],
+    "note": "COBRA toolbox for MATLAB"
+  },
+  {
+    "repo": "opencobra/memote",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "metabolic-models-fba"
+    ],
+    "note": "Metabolic model testing"
+  },
+  {
+    "repo": "cdanielmachado/carveme",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "metabolic-models-fba"
+    ],
+    "note": "Genome-scale model reconstruction"
+  },
+  {
+    "repo": "saezlab/pypath",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "pathway-network-analysis"
+    ],
+    "note": "Prior knowledge network database"
+  },
+  {
+    "repo": "Edinburgh-Genome-Foundry/DnaChisel",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "synthetic-biology"
+    ],
+    "note": "DNA sequence optimisation"
+  },
+  {
+    "repo": "Edinburgh-Genome-Foundry/DnaFeaturesViewer",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "synthetic-biology"
+    ],
+    "note": "Plot DNA features"
+  },
+  {
+    "repo": "SynBioDex/pySBOL3",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "synthetic-biology"
+    ],
+    "note": "Synthetic Biology Open Language"
+  },
+  {
+    "repo": "Lattice-Automation/repp",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "synthetic-biology"
+    ],
+    "note": "Plasmid assembly design"
+  },
+  {
+    "repo": "PhysiCell-Project/PhysiCell",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "multicellular-abm"
+    ],
+    "note": "Agent-based multicellular simulator"
+  },
+  {
+    "repo": "CompuCell3D/CompuCell3D",
+    "domains": [
+      "systems-synthetic-biology"
+    ],
+    "subcategories": [
+      "multicellular-abm"
+    ],
+    "note": "Multiscale virtual tissue modelling"
+  },
+  {
+    "repo": "hail-is/hail",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "gwas-statistical-genetics"
+    ],
+    "note": "Scalable genomic data analysis"
+  },
+  {
+    "repo": "rgcgithub/regenie",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "gwas-statistical-genetics"
+    ],
+    "note": "Whole-genome regression for GWAS"
+  },
+  {
+    "repo": "bulik/ldsc",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "gwas-statistical-genetics"
+    ],
+    "note": "LD score regression"
+  },
+  {
+    "repo": "getian107/PRScs",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "gwas-statistical-genetics"
+    ],
+    "note": "Polygenic prediction"
+  },
+  {
+    "repo": "MRCIEU/TwoSampleMR",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "gwas-statistical-genetics"
+    ],
+    "note": "Mendelian randomization"
+  },
+  {
+    "repo": "stephenslab/susieR",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "gwas-statistical-genetics"
+    ],
+    "note": "Fine-mapping by sum of single effects"
+  },
+  {
+    "repo": "Clinical-Genomics/scout",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "clinical-variants"
+    ],
+    "note": "Clinical variant interpretation"
+  },
+  {
+    "repo": "genome-nexus/genome-nexus",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "clinical-variants"
+    ],
+    "note": "Variant annotation service"
+  },
+  {
+    "repo": "cBioPortal/cbioportal",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "cancer-genomics"
+    ],
+    "note": "Cancer genomics portal"
+  },
+  {
+    "repo": "PoisonAlien/maftools",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "cancer-genomics"
+    ],
+    "note": "Summarize mutation annotation files"
+  },
+  {
+    "repo": "nf-core/sarek",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "cancer-genomics"
+    ],
+    "note": "Germline and somatic variant pipeline"
+  },
+  {
+    "repo": "AlexandrovLab/SigProfilerExtractor",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "cancer-genomics"
+    ],
+    "note": "Mutational signature extraction"
+  },
+  {
+    "repo": "epiforecasts/EpiNow2",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "epidemiology"
+    ],
+    "note": "Estimate real-time case counts"
+  },
+  {
+    "repo": "mrc-ide/EpiEstim",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "epidemiology"
+    ],
+    "note": "Estimate time-varying reproduction numbers"
+  },
+  {
+    "repo": "InstituteforDiseaseModeling/covasim",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "epidemiology"
+    ],
+    "note": "COVID-19 agent-based simulator"
+  },
+  {
+    "repo": "reconverse/incidence2",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "epidemiology"
+    ],
+    "note": "Compute and visualise incidence"
+  },
+  {
+    "repo": "immcantation/immcantation",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "immunoinformatics"
+    ],
+    "note": "Immune repertoire framework"
+  },
+  {
+    "repo": "milaboratory/mixcr",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "immunoinformatics"
+    ],
+    "note": "Immune repertoire analysis"
+  },
+  {
+    "repo": "openvax/mhcflurry",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "immunoinformatics"
+    ],
+    "note": "Peptide-MHC binding prediction"
+  },
+  {
+    "repo": "scverse/scirpy",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "immunoinformatics"
+    ],
+    "note": "Single-cell immune receptor analysis"
+  },
+  {
+    "repo": "PharmGKB/PharmCAT",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "pharmacogenomics-drug"
+    ],
+    "note": "Pharmacogenomics clinical annotation"
+  },
+  {
+    "repo": "deepchem/deepchem",
+    "domains": [
+      "biomedical-genetics"
+    ],
+    "subcategories": [
+      "pharmacogenomics-drug"
+    ],
+    "note": "Deep learning for drug discovery and biology"
+  },
+  {
+    "repo": "napari/napari",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "bioimage-analysis"
+    ],
+    "note": "Multi-dimensional image viewer"
+  },
+  {
+    "repo": "imagej/ImageJ",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "bioimage-analysis"
+    ],
+    "note": "Image processing in Java"
+  },
+  {
+    "repo": "fiji/fiji",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "bioimage-analysis"
+    ],
+    "note": "Batteries-included ImageJ"
+  },
+  {
+    "repo": "CellProfiler/CellProfiler",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "bioimage-analysis"
+    ],
+    "note": "Cell image analysis"
+  },
+  {
+    "repo": "MouseLand/cellpose",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "bioimage-analysis"
+    ],
+    "note": "Generalist cell segmentation"
+  },
+  {
+    "repo": "stardist/stardist",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "bioimage-analysis"
+    ],
+    "note": "Star-convex object detection"
+  },
+  {
+    "repo": "qupath/qupath",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "bioimage-analysis"
+    ],
+    "note": "Bioimage analysis and digital pathology"
+  },
+  {
+    "repo": "ilastik/ilastik",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "bioimage-analysis"
+    ],
+    "note": "Interactive learning and segmentation"
+  },
+  {
+    "repo": "tlambert03/nd2",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "bioimage-analysis"
+    ],
+    "note": "Reading Nikon ND2 files"
+  },
+  {
+    "repo": "ome/ome-zarr-py",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "bioimage-analysis"
+    ],
+    "note": "OME-Zarr implementation"
+  },
+  {
+    "repo": "AllenCell/aicsimageio",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "bioimage-analysis"
+    ],
+    "note": "Image reading for microscopy"
+  },
+  {
+    "repo": "Project-MONAI/MONAI",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "medical-imaging"
+    ],
+    "note": "Medical imaging deep learning"
+  },
+  {
+    "repo": "MIC-DKFZ/nnUNet",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "medical-imaging"
+    ],
+    "note": "Self-configuring medical segmentation"
+  },
+  {
+    "repo": "SimpleITK/SimpleITK",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "medical-imaging"
+    ],
+    "note": "Simplified ITK image analysis"
+  },
+  {
+    "repo": "Slicer/Slicer",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "medical-imaging"
+    ],
+    "note": "3D Slicer medical image platform"
+  },
+  {
+    "repo": "mahmoodlab/CLAM",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "medical-imaging"
+    ],
+    "note": "Weakly supervised whole slide classification"
+  },
+  {
+    "repo": "nipy/nibabel",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "neuroimaging"
+    ],
+    "note": "Neuroimaging file IO"
+  },
+  {
+    "repo": "nilearn/nilearn",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "neuroimaging"
+    ],
+    "note": "Machine learning for neuroimaging"
+  },
+  {
+    "repo": "nipreps/fmriprep",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "neuroimaging"
+    ],
+    "note": "fMRI preprocessing"
+  },
+  {
+    "repo": "nipy/nipype",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "neuroimaging"
+    ],
+    "note": "Neuroimaging pipelines"
+  },
+  {
+    "repo": "ANTsX/ANTs",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "neuroimaging"
+    ],
+    "note": "Advanced normalization tools"
+  },
+  {
+    "repo": "dipy/dipy",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "neuroimaging"
+    ],
+    "note": "Diffusion MRI analysis"
+  },
+  {
+    "repo": "MRtrix3/mrtrix3",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "neuroimaging"
+    ],
+    "note": "Diffusion MRI tools"
+  },
+  {
+    "repo": "freesurfer/freesurfer",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "neuroimaging"
+    ],
+    "note": "Brain MRI analysis suite"
+  },
+  {
+    "repo": "mne-tools/mne-python",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "electrophysiology"
+    ],
+    "note": "MEG and EEG analysis"
+  },
+  {
+    "repo": "SpikeInterface/spikeinterface",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "electrophysiology"
+    ],
+    "note": "Unified spike sorting framework"
+  },
+  {
+    "repo": "MouseLand/Kilosort",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "electrophysiology"
+    ],
+    "note": "Spike sorting"
+  },
+  {
+    "repo": "MouseLand/suite2p",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "electrophysiology"
+    ],
+    "note": "Calcium imaging pipeline"
+  },
+  {
+    "repo": "flatironinstitute/CaImAn",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "electrophysiology"
+    ],
+    "note": "Calcium imaging analysis"
+  },
+  {
+    "repo": "NeuralEnsemble/python-neo",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "electrophysiology"
+    ],
+    "note": "Electrophysiology data IO"
+  },
+  {
+    "repo": "NeurodataWithoutBorders/pynwb",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "electrophysiology"
+    ],
+    "note": "Neurodata Without Borders API"
+  },
+  {
+    "repo": "sccn/eeglab",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "electrophysiology"
+    ],
+    "note": "EEG processing in MATLAB"
+  },
+  {
+    "repo": "brian-team/brian2",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "computational-neuroscience"
+    ],
+    "note": "Spiking neural network simulator"
+  },
+  {
+    "repo": "neuronsimulator/nrn",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "computational-neuroscience"
+    ],
+    "note": "NEURON simulator"
+  },
+  {
+    "repo": "nest/nest-simulator",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "computational-neuroscience"
+    ],
+    "note": "NEST spiking network simulator"
+  },
+  {
+    "repo": "AllenInstitute/AllenSDK",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "computational-neuroscience"
+    ],
+    "note": "Allen Institute data access"
+  },
+  {
+    "repo": "navis-org/navis",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "computational-neuroscience"
+    ],
+    "note": "Neuron analysis and visualization"
+  },
+  {
+    "repo": "DeepLabCut/DeepLabCut",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "behavior-pose"
+    ],
+    "note": "Markerless pose estimation"
+  },
+  {
+    "repo": "talmolab/sleap",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "behavior-pose"
+    ],
+    "note": "Multi-animal pose tracking"
+  },
+  {
+    "repo": "neuroinformatics-unit/movement",
+    "domains": [
+      "imaging-neuroscience"
+    ],
+    "subcategories": [
+      "behavior-pose"
+    ],
+    "note": "Analysis of animal motion"
+  },
+  {
+    "repo": "facebookresearch/esm",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "protein-language-models"
+    ],
+    "note": "Evolutionary scale protein language models"
+  },
+  {
+    "repo": "evolutionaryscale/esm",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "protein-language-models"
+    ],
+    "note": "ESM3 and ESM C models"
+  },
+  {
+    "repo": "agemagician/ProtTrans",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "protein-language-models"
+    ],
+    "note": "Protein transformer models"
+  },
+  {
+    "repo": "salesforce/progen",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "protein-language-models"
+    ],
+    "note": "Protein generation language model"
+  },
+  {
+    "repo": "calico/basenji",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "genomic-deep-learning"
+    ],
+    "note": "Sequential regulatory activity predictions"
+  },
+  {
+    "repo": "jmschrei/tangermeme",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "genomic-deep-learning"
+    ],
+    "note": "Genomic deep learning utilities"
+  },
+  {
+    "repo": "kipoi/kipoi",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "genomic-deep-learning"
+    ],
+    "note": "Model zoo for genomics"
+  },
+  {
+    "repo": "HazyResearch/hyena-dna",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "genomic-deep-learning"
+    ],
+    "note": "Long-range genomic foundation model"
+  },
+  {
+    "repo": "evo-design/evo",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "genomic-deep-learning"
+    ],
+    "note": "DNA foundation model"
+  },
+  {
+    "repo": "instadeepai/nucleotide-transformer",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "genomic-deep-learning"
+    ],
+    "note": "Genomic language models"
+  },
+  {
+    "repo": "bowang-lab/scGPT",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "bio-foundation-models"
+    ],
+    "note": "Single-cell foundation model"
+  },
+  {
+    "repo": "biomap-research/scFoundation",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "bio-foundation-models"
+    ],
+    "note": "Single-cell foundation model"
+  },
+  {
+    "repo": "mahmoodlab/UNI",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "bio-foundation-models"
+    ],
+    "note": "Pathology foundation model"
+  },
+  {
+    "repo": "dmis-lab/biobert",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "biomedical-nlp"
+    ],
+    "note": "Biomedical language representation"
+  },
+  {
+    "repo": "allenai/scispacy",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "biomedical-nlp"
+    ],
+    "note": "SpaCy models for biomedical text"
+  },
+  {
+    "repo": "microsoft/BioGPT",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "biomedical-nlp"
+    ],
+    "note": "Generative biomedical language model"
+  },
+  {
+    "repo": "mims-harvard/TDC",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "bio-ml-benchmarks"
+    ],
+    "note": "Therapeutics Data Commons"
+  },
+  {
+    "repo": "OATML-Markslab/ProteinGym",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "bio-ml-benchmarks"
+    ],
+    "note": "Protein fitness benchmarks"
+  },
+  {
+    "repo": "a-r-j/graphein",
+    "domains": [
+      "ml-ai-biology"
+    ],
+    "subcategories": [
+      "bio-ml-benchmarks"
+    ],
+    "note": "Protein and RNA graph construction"
+  },
+  {
+    "repo": "nextflow-io/nextflow",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "workflow-managers"
+    ],
+    "note": "Data-driven computational pipelines"
+  },
+  {
+    "repo": "snakemake/snakemake",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "workflow-managers"
+    ],
+    "note": "Workflow management system"
+  },
+  {
+    "repo": "galaxyproject/galaxy",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "workflow-managers"
+    ],
+    "note": "Web platform for accessible bioinformatics"
+  },
+  {
+    "repo": "broadinstitute/cromwell",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "workflow-managers"
+    ],
+    "note": "WDL workflow engine"
+  },
+  {
+    "repo": "common-workflow-language/cwltool",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "workflow-managers"
+    ],
+    "note": "Reference CWL runner"
+  },
+  {
+    "repo": "nf-core/tools",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "workflow-managers"
+    ],
+    "note": "nf-core helper tools"
+  },
+  {
+    "repo": "openwdl/wdl",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "workflow-managers"
+    ],
+    "note": "Workflow Description Language"
+  },
+  {
+    "repo": "DataBiosphere/toil",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "workflow-managers"
+    ],
+    "note": "Scalable pipeline management"
+  },
+  {
+    "repo": "pysam-developers/pysam",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "formats-io"
+    ],
+    "note": "Python wrapper for htslib"
+  },
+  {
+    "repo": "brentp/cyvcf2",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "formats-io"
+    ],
+    "note": "Fast VCF parsing"
+  },
+  {
+    "repo": "biocore/scikit-bio",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "formats-io"
+    ],
+    "note": "Bioinformatics data structures in Python"
+  },
+  {
+    "repo": "zaeleus/noodles",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "formats-io"
+    ],
+    "note": "Bioinformatics I/O in Rust"
+  },
+  {
+    "repo": "rust-bio/rust-bio",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "formats-io"
+    ],
+    "note": "Bioinformatics library for Rust"
+  },
+  {
+    "repo": "seqan/seqan3",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "formats-io"
+    ],
+    "note": "C++ sequence analysis library"
+  },
+  {
+    "repo": "biopython/biopython",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "databases-apis"
+    ],
+    "note": "Python tools for computational biology"
+  },
+  {
+    "repo": "BioJulia/BioSequences.jl",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "databases-apis"
+    ],
+    "note": "Biological sequences in Julia"
+  },
+  {
+    "repo": "bioperl/bioperl-live",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "databases-apis"
+    ],
+    "note": "BioPerl"
+  },
+  {
+    "repo": "ncbi/datasets",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "databases-apis"
+    ],
+    "note": "NCBI Datasets command-line tools"
+  },
+  {
+    "repo": "ncbi/sra-tools",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "databases-apis"
+    ],
+    "note": "SRA toolkit"
+  },
+  {
+    "repo": "cokelaer/bioservices",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "databases-apis"
+    ],
+    "note": "Access to biological web services"
+  },
+  {
+    "repo": "kblin/ncbi-genome-download",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "databases-apis"
+    ],
+    "note": "Download genomes from NCBI"
+  },
+  {
+    "repo": "rcsb/py-rcsb-api",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "databases-apis"
+    ],
+    "note": "RCSB PDB data API"
+  },
+  {
+    "repo": "igvteam/igv",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "genome-browsers-viz"
+    ],
+    "note": "Integrative Genomics Viewer"
+  },
+  {
+    "repo": "igvteam/igv.js",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "genome-browsers-viz"
+    ],
+    "note": "Embeddable genome visualization"
+  },
+  {
+    "repo": "GMOD/jbrowse-components",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "genome-browsers-viz"
+    ],
+    "note": "JBrowse 2 genome browser"
+  },
+  {
+    "repo": "higlass/higlass",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "genome-browsers-viz"
+    ],
+    "note": "Genomic data visualization"
+  },
+  {
+    "repo": "rrwick/Bandage",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "genome-browsers-viz"
+    ],
+    "note": "Assembly graph visualization"
+  },
+  {
+    "repo": "deeptools/pyGenomeTracks",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "genome-browsers-viz"
+    ],
+    "note": "Publication-quality genome tracks"
+  },
+  {
+    "repo": "bioconductor/BiocManager",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "core-libraries"
+    ],
+    "note": "Install Bioconductor packages"
+  },
+  {
+    "repo": "Bioconductor/GenomicRanges",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "core-libraries"
+    ],
+    "note": "Genomic interval representation"
+  },
+  {
+    "repo": "pyranges/pyranges",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "core-libraries"
+    ],
+    "note": "Genomic ranges in Python"
+  },
+  {
+    "repo": "daler/pybedtools",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "core-libraries"
+    ],
+    "note": "Python wrapper for bedtools"
+  },
+  {
+    "repo": "bioconda/bioconda-recipes",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "containers-hpc"
+    ],
+    "note": "Bioconda package recipes"
+  },
+  {
+    "repo": "BioContainers/containers",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "containers-hpc"
+    ],
+    "note": "Bioinformatics containers"
+  },
+  {
+    "repo": "galaxyproject/planemo",
+    "domains": [
+      "bioinfo-infrastructure"
+    ],
+    "subcategories": [
+      "containers-hpc"
+    ],
+    "note": "Galaxy tool development"
+  },
+  {
+    "repo": "griffithlab/rnaseq_tutorial",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "education-tutorials"
+    ],
+    "note": "RNA-seq tutorial"
+  },
+  {
+    "repo": "hbctraining/main",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "education-tutorials"
+    ],
+    "note": "Harvard Chan Bioinformatics training"
+  },
+  {
+    "repo": "theislab/single-cell-tutorial",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "education-tutorials"
+    ],
+    "note": "Single-cell best practices tutorial"
+  },
+  {
+    "repo": "scverse/scanpy-tutorials",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "education-tutorials"
+    ],
+    "note": "Scanpy tutorials"
+  },
+  {
+    "repo": "danielecook/Awesome-Bioinformatics",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "awesome-directories"
+    ],
+    "note": "Curated list of bioinformatics tools"
+  },
+  {
+    "repo": "seandavi/awesome-single-cell",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "awesome-directories"
+    ],
+    "note": "Single-cell software list"
+  },
+  {
+    "repo": "gokceneraslan/awesome-deepbio",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "awesome-directories"
+    ],
+    "note": "Deep learning in biology list"
+  },
+  {
+    "repo": "PyLabRobot/pylabrobot",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "lab-informatics-automation"
+    ],
+    "note": "Liquid-handling robot control"
+  },
+  {
+    "repo": "Opentrons/opentrons",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "lab-informatics-automation"
+    ],
+    "note": "Opentrons lab automation"
+  },
+  {
+    "repo": "labsquare/CuteVariant",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "lab-informatics-automation"
+    ],
+    "note": "Variant exploration GUI"
+  },
+  {
+    "repo": "rasbt/biopandas",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "general-computational"
+    ],
+    "note": "Molecular structures in pandas"
+  }
+]
