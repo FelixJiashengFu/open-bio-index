@@ -94,6 +94,7 @@ jobs:
             public/data
           retention-days: 14
           if-no-files-found: ignore
+          include-hidden-files: true
 
       - name: Verify catalog, refresh figures & docs
         if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'

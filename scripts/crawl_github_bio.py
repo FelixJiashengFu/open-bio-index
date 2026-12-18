@@ -127,6 +127,26 @@ GITHUB_EPOCH = date(2008, 1, 1)
 SEARCH_WORKERS = int(os.environ.get("CRAWLER_SEARCH_WORKERS", "4"))
 SEARCH_INTERVAL = float(os.environ.get("CRAWLER_SEARCH_INTERVAL", "0.7"))
 
+# Soft wall-clock budget for the discovery channels (minutes from crawler start). Once spent, the remaining
+# search channels are skipped and the crawler moves straight to hydration and output, so a slow upstream API
+# can never push the whole weekly job past its hard timeout and lose every result.
+_DISCOVERY_DEADLINE: float | None = None
+_DEADLINE_NOTED = [False]
+
+
+def set_discovery_budget(minutes: float) -> None:
+    global _DISCOVERY_DEADLINE
+    _DISCOVERY_DEADLINE = time.monotonic() + minutes * 60 if minutes > 0 else None
+
+
+def past_deadline() -> bool:
+    if _DISCOVERY_DEADLINE is None or time.monotonic() < _DISCOVERY_DEADLINE:
+        return False
+    if not _DEADLINE_NOTED[0]:
+        _DEADLINE_NOTED[0] = True
+        print("::warning::Discovery budget spent; skipping remaining search channels and moving to hydration.", flush=True)
+    return True
+
 
 def get_github_token() -> str:
     for env_key in ("CRAWLER_TOKEN", "GH_PAT", "GITHUB_TOKEN"):
@@ -677,22 +697,32 @@ def channel_arxiv(client: HttpClient, cfg: dict[str, Any], state: CrawlerState, 
 
 def channel_biorxiv(client: HttpClient, state: CrawlerState, mode: str) -> None:
     """bioRxiv details API: 100 preprints/page with abstracts. Weekly: last 21 days; full: last ~3 years."""
-    days = 21 if mode == "weekly" else 1100
+    days = 21 if mode == "weekly" else 365
+    budget_s = float(os.environ.get("CRAWLER_BIORXIV_BUDGET_MIN", "8" if mode == "weekly" else "30")) * 60
+    t_start = time.monotonic()
     end = datetime.now(timezone.utc).date()
     start = end - timedelta(days=days)
     print(f"[Channel 5b] Mining bioRxiv abstracts {start}..{end} for GitHub code...", flush=True)
     papers = found = 0
     # Walk month-sized windows so one failed request costs little
     win_start = start
-    while win_start <= end:
+    failures = 0
+    stop = False
+    while win_start <= end and not stop:
         win_end = min(end, win_start + timedelta(days=30))
         cursor = 0
         while True:
+            if time.monotonic() - t_start > budget_s or past_deadline() or failures >= 4:
+                print(f"  [bioRxiv] stopping early at {win_start} (budget/failures)", flush=True)
+                stop = True
+                break
             url = f"https://api.biorxiv.org/details/biorxiv/{win_start}/{win_end}/{cursor}/json"
-            raw = client.request_raw(url, accept="application/json")
+            raw = client.request_raw(url, accept="application/json", retries=2, timeout=25)
             time.sleep(0.4)
             if not raw:
+                failures += 1
                 break
+            failures = 0
             try:
                 d = json.loads(raw)
             except Exception:
@@ -770,6 +800,8 @@ def channel_topics(client: HttpClient, cfg: dict[str, Any], state: CrawlerState,
         since_date = (datetime.now(timezone.utc) - timedelta(days=14)).strftime("%Y-%m-%d")
         print(f"[Channel 6 - Weekly] Incremental topic scan across {len(strict_topics)} topics (pushed:>={since_date})...", flush=True)
         for idx, t in enumerate(strict_topics, 1):
+            if past_deadline():
+                break
             exhaustive_search(client, f"topic:{t} pushed:>={since_date} fork:false", state, "topic", page_budget=4)
             if idx % 25 == 0 or idx == len(strict_topics):
                 print(f"  [WeeklyTopic {idx}/{len(strict_topics)}] unique={len(state.repos)} gql_rem={client.gql_remaining}", flush=True)
@@ -784,6 +816,8 @@ def channel_topics(client: HttpClient, cfg: dict[str, Any], state: CrawlerState,
     done = [0]
 
     def one_topic(t: str) -> None:
+        if past_deadline():
+            return
         q = f"topic:{t} fork:false"
         probe = run_graphql_search_all(client, q, max_pages=1)
         total = probe[0]
@@ -803,6 +837,8 @@ def channel_topics(client: HttpClient, cfg: dict[str, Any], state: CrawlerState,
             )
 
     def one_qualified(item: dict[str, str]) -> None:
+        if past_deadline():
+            return
         t = item["topic"]
         qual = _cap_or_qualifier(item["qualifier"], max_terms=6)
         cnt = exhaustive_search(client, f"topic:{t} ({qual}) fork:false stars:>=2", state, "topic")
@@ -826,6 +862,8 @@ def channel_readme_deep_scan(client: HttpClient, queries: list[str], state: Craw
     print(f"[Channel 7 - Full] Running {len(queries)} precision README queries (top 300 each)...", flush=True)
 
     def one_query(q: str) -> None:
+        if past_deadline():
+            return
         _, items, _ = run_graphql_search_all(client, f"{q} fork:false", max_pages=3)
         for it in items:
             state.add_repo(it, "readme")
@@ -1255,6 +1293,7 @@ def main() -> None:
     cfg: dict[str, Any] = json.loads((DATA_DIR / "sources_config.json").read_text(encoding="utf-8"))
     bio_orgs = set(cfg.get("bio_orgs", []))
 
+    set_discovery_budget(float(os.environ.get("CRAWLER_DISCOVERY_BUDGET_MIN", "60" if args.mode == "weekly" else "170")))
     state = CrawlerState()
     done_phase = load_checkpoint(state) if (args.resume and args.mode == "full") else ""
     done_idx = PHASES.index(done_phase) if done_phase in PHASES else -1
@@ -1311,7 +1350,8 @@ def main() -> None:
     if done_idx < 2:
         channel_readme_deep_scan(client, cfg.get("readme_queries", []), state, args.mode)
         if args.mode == "full":
-            auto_expand_orgs(client, {o.lower() for o in bio_orgs}, state, bio_orgs, limit=40)
+            if not past_deadline():
+                auto_expand_orgs(client, {o.lower() for o in bio_orgs}, state, bio_orgs, limit=40)
             save_checkpoint(state, "channel_7")
 
     # Always (also on --resume): re-queue curated seeds (cheap, and seeds may be added mid-crawl) and pick up
