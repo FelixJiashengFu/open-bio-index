@@ -3,6 +3,9 @@ import type { LoadedCatalog, SearchLabels, SearchTextChunk } from './loadCatalog
 
 const SYSTEMS_LANGS = new Set(['rust', 'julia', 'c++', 'c', 'zig', 'fortran']);
 
+// Each group holds words that mean the same thing. A named tool (Nextflow, AlphaFold) is not a synonym of its
+// field: expanding it would bury the tool under thousands of loosely related hits and slow every search.
+// Short abbreviations that occur inside other words ("meg" in "omega", "megahit") stay out for the same reason.
 const SYNONYM_GROUPS: string[][] = [
   ['single-cell', 'single cell', 'scrna-seq', '单细胞'],
   ['spatial transcriptomics', 'spatial omics', '空间转录组', '空间组学'],
@@ -24,7 +27,7 @@ const SYNONYM_GROUPS: string[][] = [
   ['proteomics', '蛋白质组'],
   ['metabolomics', 'lipidomics', '代谢组'],
   ['mass spectrometry', 'lc-ms', '质谱'],
-  ['protein structure', 'protein folding', 'alphafold', '蛋白质结构', '蛋白折叠'],
+  ['protein structure', 'protein folding', '蛋白质结构', '蛋白折叠'],
   ['protein design', '蛋白质设计'],
   ['cryo-em', 'cryoem', '冷冻电镜'],
   ['molecular dynamics', '分子动力学'],
@@ -40,10 +43,10 @@ const SYNONYM_GROUPS: string[][] = [
   ['microscopy', 'bioimage', '显微成像', '生物图像'],
   ['segmentation', 'cell segmentation', '细胞分割'],
   ['neuroimaging', 'fmri', 'mri', '神经影像'],
-  ['eeg', 'meg', 'electrophysiology', '电生理', '脑电'],
+  ['eeg', 'magnetoencephalography', 'electrophysiology', '电生理', '脑电'],
   ['pose estimation', 'behavior tracking', '姿态估计', '行为分析'],
   ['protein language model', 'foundation model', '蛋白质语言模型', '基础模型'],
-  ['workflow', 'pipeline', 'nextflow', 'snakemake', '工作流', '流程'],
+  ['workflow', 'pipeline', '工作流', '流程'],
   ['genome browser', '基因组浏览器'],
   ['annotation', '注释'],
   ['long-read', 'nanopore', 'pacbio', '长读长', '三代测序'],
@@ -193,6 +196,43 @@ interface CompiledTermGroup {
   langHit: Uint8Array;
 }
 
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Index of the record whose text holds position pos in a chunk. */
+function recordAt(starts: number[] | Int32Array, pos: number): number {
+  let lo = 0;
+  let hi = starts.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (starts[mid] <= pos) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo;
+}
+
+/**
+ * Sets out[id] = 1 for every record whose own text contains any of the ASCII needles in one regex pass per
+ * chunk. V8 scans an alternation such as "single-cell|single cell|scrna-seq" about as fast as one needle, so a
+ * synonym group costs one pass instead of one pass per spelling.
+ */
+function markTextHitsAny(chunks: SearchTextChunk[], needles: string[], out: Uint8Array): void {
+  const re = new RegExp(needles.map(escapeRegExp).join('|'), 'g');
+  for (let c = 0; c < chunks.length; c++) {
+    const { text, starts, ids } = chunks[c];
+    const last = starts.length - 1;
+    re.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(text)) !== null) {
+      const lo = recordAt(starts, m.index);
+      out[ids[lo]] = 1;
+      if (lo === last) break;
+      re.lastIndex = starts[lo + 1];
+    }
+  }
+}
+
 /** Sets out[id] = 1 for every record whose own text contains needle: one native scan per chunk. */
 function markTextHits(chunks: SearchTextChunk[], needle: string, out: Uint8Array): void {
   const wideNeedle = /[^\u0000-\u00ff]/.test(needle);
@@ -232,7 +272,11 @@ function compileTermGroup(
   // A variant that contains another variant only matches records the shorter one already matches
   const minimal = variants.filter((v, i) => !variants.some((u, j) => j !== i && u !== v && v.includes(u)));
   const textHit = new Uint8Array(size);
-  for (const v of minimal) markTextHits(chunks, v, textHit);
+  const narrow = minimal.filter((v) => !/[^\u0000-\u00ff]/.test(v));
+  if (narrow.length > 1) markTextHitsAny(chunks, narrow, textHit);
+  for (const v of minimal) {
+    if (narrow.length <= 1 || !narrow.includes(v)) markTextHits(chunks, v, textHit);
+  }
   let domBits = 0;
   labels.domains.forEach((d, i) => {
     if (anyVariantIn(d, variants)) domBits |= 1 << i;
@@ -302,7 +346,11 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   let negHit: Uint8Array | null = null;
   if (negCount > 0) {
     negHit = new Uint8Array(list.length);
-    for (const neg of pq.negTerms) markTextHits(catalog.searchText, neg, negHit);
+    const narrowNeg = pq.negTerms.filter((v) => !/[^\u0000-\u00ff]/.test(v));
+    if (narrowNeg.length > 1) markTextHitsAny(catalog.searchText, narrowNeg, negHit);
+    for (const neg of pq.negTerms) {
+      if (narrowNeg.length <= 1 || !narrowNeg.includes(neg)) markTextHits(catalog.searchText, neg, negHit);
+    }
   }
 
   for (let i = 0; i < list.length; i++) {
@@ -468,7 +516,8 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   } else if (filters.sort === 'created') {
     out.sort((a, b) => b.createdDate.localeCompare(a.createdDate) || b.stars - a.stars);
   } else if (filters.sort === 'name') {
-    out.sort((a, b) => a.fullNameLower.localeCompare(b.fullNameLower));
+    // Plain code-unit order: localeCompare costs about 100 ms on 80,000 names
+    out.sort((a, b) => (a.fullNameLower < b.fullNameLower ? -1 : a.fullNameLower > b.fullNameLower ? 1 : 0));
   }
 
   return out;
