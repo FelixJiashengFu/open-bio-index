@@ -82,7 +82,7 @@ Every repository in `FORBIDDEN_TRAPS` must be absent from the catalog. These inc
 
 ## 3. Multi-label bitmask taxonomy, Shannon entropy and co-occurrence (`classify_repo`)
 
-Biology tools often cross field boundaries. For example, `scverse/scanpy` spans `single-cell-spatial` and `transcriptomics-regulation`, and `facebookresearch/esm` spans `ml-ai-biology` and `structural-biology`. OpenBioIndex stores domain membership as a 14-bit mask $`m_i^{\mathrm{dom}}`$ together with a primary domain index $`d_i^{\star}`$. They satisfy the membership invariant:
+Biology tools often cross field boundaries. For example, `omicverse/omicverse` spans `single-cell-spatial` and `transcriptomics-regulation`, and `nextstrain/ncov` spans `evolution-phylogenetics` and `microbiome-metagenomics`. OpenBioIndex stores domain membership as a 14-bit mask $`m_i^{\mathrm{dom}}`$ together with a primary domain index $`d_i^{\star}`$. They satisfy the membership invariant:
 
 ```math
 m_i^{\mathrm{dom}} = \sum_{d \in D_i} 2^d \neq 0,

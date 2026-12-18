@@ -88,7 +88,7 @@
 
 | # | 平台 ID | 集成来源与覆盖范围 | 工具数 | 占比 |
 |---:|---|---|---:|---:|
-| 0 | `github` | 589 个严格话题、90 条 README 查询、266 个生物组织与课题组、15 个 awesome 清单、JOSS、arXiv q-bio 与 bioRxiv 代码链接、crates.io、npm、343 个人工种子 | **57,617** | 72.0% |
+| 0 | `github` | 588 个严格话题、90 条 README 查询、266 个生物组织与课题组、15 个 awesome 清单、JOSS、arXiv q-bio 与 bioRxiv 代码链接、crates.io、npm、343 个人工种子 | **57,617** | 72.0% |
 | 1 | `biotools` | ELIXIR bio.tools 注册表（有引用或有代码链接的工具，引用次数作为影响力信号）与 Research Software Directory | **7,975** | 10.0% |
 | 2 | `conda-pypi` | 经 ecosyste.ms 与各频道索引汇总的 Bioconda、PyPI、Spack 与 Debian Med | **5,396** | 6.7% |
 | 3 | `workflows` | Galaxy ToolShed 封装（按安装量）、nf-core 流程与 WorkflowHub 工作流 | **3,545** | 4.4% |
@@ -193,7 +193,7 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8581
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | 跨平台仓库名/DOI/主页去重，SPDX/语言/URL 规范化，生成 21 列 JSON |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 结构、规范度与基准门禁，以及 20 项数学、守恒与实证核验 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | 确定性中英文 SVG 图（`docs/assets/`）、从模板渲染 README、MathJax 与链接检查 |
-| [`data/`](data/) · [`public/data/`](public/data/) | 343 个 GitHub 种子、30 个非 GitHub 种子、589 个严格话题、`repos.json`（`24.84 MB`）、`meta.json`、`desc_zh.json`（`373` 条人工中文简介） |
+| [`data/`](data/) · [`public/data/`](public/data/) | 343 个 GitHub 种子、30 个非 GitHub 种子、588 个严格话题、`repos.json`（`24.84 MB`）、`meta.json`、`desc_zh.json`（`373` 条人工中文简介） |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 网页图谱（洞察视图、洛伦兹曲线与许可证分析、结构化与中英同义词检索）；WebGL2 玻璃控件来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)（MIT，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)） |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml)（Python、MathJax、SVG 与 Vite 校验）和 [`weekly-sync.yml`](.github/workflows/weekly-sync.yml)（每周一 `03:00 UTC` 同步并部署 Pages） |
 

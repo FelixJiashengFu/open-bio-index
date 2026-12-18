@@ -88,7 +88,7 @@ Three engineering guarantees:
 
 | # | Platform ID | Integrated sources & coverage | Tools | Share |
 |---:|---|---|---:|---:|
-| 0 | `github` | 589 strict topics, 90 README queries, 266 biology orgs and labs, 15 awesome lists, JOSS, arXiv q-bio and bioRxiv code links, crates.io, npm, 343 curated seeds | **57,617** | 72.0% |
+| 0 | `github` | 588 strict topics, 90 README queries, 266 biology orgs and labs, 15 awesome lists, JOSS, arXiv q-bio and bioRxiv code links, crates.io, npm, 343 curated seeds | **57,617** | 72.0% |
 | 1 | `biotools` | ELIXIR bio.tools registry (cited or code-linked tools; citations stored as the impact signal) and the Research Software Directories | **7,975** | 10.0% |
 | 2 | `conda-pypi` | Bioconda, PyPI, Spack and Debian Med via ecosyste.ms and the channels' own indexes | **5,396** | 6.7% |
 | 3 | `workflows` | Galaxy ToolShed wrappers (by installs), nf-core pipelines and WorkflowHub workflows | **3,545** | 4.4% |
@@ -193,7 +193,7 @@ Every record packs a 29-bit source mask $`\sigma_i`$:
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | Cross-platform slug/DOI/homepage deduplication, journal-paper consolidation, SPDX/language/URL normalization and the 21-column JSON builder |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Schema, hygiene and benchmark gate, plus 20 mathematical, conservation and empirical checks |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | Deterministic EN/ZH SVG figures (`docs/assets/`), README rendering from templates, MathJax and link linter |
-| [`data/`](data/) · [`public/data/`](public/data/) | 343 GitHub seeds, 30 non-GitHub seeds, 589 strict topics, `repos.json` (`24.84 MB`), `meta.json`, `desc_zh.json` (`373` curated ZH) |
+| [`data/`](data/) · [`public/data/`](public/data/) | 343 GitHub seeds, 30 non-GitHub seeds, 588 strict topics, `repos.json` (`24.84 MB`), `meta.json`, `desc_zh.json` (`373` curated ZH) |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (insights view, Lorenz and license analytics, structured and ZH↔EN synonym search); WebGL2 glass controls from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml) (Python, MathJax, SVG and Vite checks) and [`weekly-sync.yml`](.github/workflows/weekly-sync.yml) (Monday `03:00 UTC` sync and Pages deploy) |
 
