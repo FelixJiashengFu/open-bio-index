@@ -103,6 +103,25 @@ class CrawlScienceTests(unittest.TestCase):
         self.assertFalse(csa.is_bio("Finite-element solver for elasticity"))
         self.assertFalse(csa.is_bio("Web framework for building REST APIs"))
 
+    def test_europepmc_retries_failed_journals_then_gives_up_loudly(self):
+        calls = []
+
+        def flaky(mode, journal, out):
+            calls.append(journal[0])
+            if journal[0] == csa.EPMC_JOURNALS[0][0] and calls.count(journal[0]) == 1:
+                return False  # first journal answers 503 once, then recovers
+            out[journal[0]] = {"id": journal[0]}
+            return True
+
+        with mock.patch.object(csa, "_epmc_journal", side_effect=flaky), mock.patch.object(csa, "EPMC_RETRY_WAIT_S", 0):
+            recs = csa.crawl_europepmc("weekly")
+        self.assertEqual(len(recs), len(csa.EPMC_JOURNALS))
+        self.assertEqual(calls.count(csa.EPMC_JOURNALS[0][0]), 2)
+
+        with mock.patch.object(csa, "_epmc_journal", return_value=False), mock.patch.object(csa, "EPMC_RETRY_WAIT_S", 0):
+            with self.assertRaises(RuntimeError):
+                csa.crawl_europepmc("weekly")
+
 
 if __name__ == "__main__":
     unittest.main()

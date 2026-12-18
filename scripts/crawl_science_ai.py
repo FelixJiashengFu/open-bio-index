@@ -27,6 +27,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 from pathlib import Path
 from typing import Any
@@ -670,71 +671,97 @@ _SOFTWARE_WORD_RE = re.compile(
 _AVAIL_RE = re.compile(r"availability(?: and implementation)?\s*[:.]?\s*(.{20,300}?)(?:(?<=[.!?])\s|$)", re.I)
 
 
+EPMC_RETRY_ROUNDS = 3
+EPMC_RETRY_WAIT_S = 240.0
+
+
 def crawl_europepmc(mode: str) -> list[dict[str, Any]]:
+    """Mine software papers journal by journal. Europe PMC answers 503 during short outages, so journals
+    that fail are retried in later rounds. If every journal still fails, raise so the run keeps the
+    previous snapshot rather than publishing an empty journals platform."""
     out: dict[str, dict[str, Any]] = {}
+    pending = list(EPMC_JOURNALS)
+    for round_no in range(EPMC_RETRY_ROUNDS + 1):
+        if round_no:
+            print(f"  [europepmc] retry round {round_no}: {len(pending)} journal(s) after {EPMC_RETRY_WAIT_S:.0f}s", flush=True)
+            time.sleep(EPMC_RETRY_WAIT_S)
+        pending = [j for j in pending if not _epmc_journal(mode, j, out)]
+        if not pending:
+            break
+    if pending and len(pending) == len(EPMC_JOURNALS):
+        raise RuntimeError(f"Europe PMC unavailable for all {len(EPMC_JOURNALS)} journals")
+    if pending:
+        print(f"  [europepmc] gave up on: {', '.join(j[0] for j in pending)}", flush=True)
+    return list(out.values())
+
+
+def _epmc_journal(mode: str, journal: tuple[Any, ...], out: dict[str, dict[str, Any]]) -> bool:
+    """Fetch one journal's software papers into `out`. Return False if Europe PMC failed before any page."""
+    jname, issns, need_repo = journal
     pages = 1 if mode == "weekly" else 4
     sort = "P_PDATE_D desc" if mode == "weekly" else "CITED desc"
-    for jname, issns, need_repo in EPMC_JOURNALS:
-        issn_q = " OR ".join(f'ISSN:"{i}"' for i in issns)
-        query = f'({issn_q}) AND SRC:MED AND (ABSTRACT:"github" OR ABSTRACT:"available at" OR ABSTRACT:"availability")'
-        cursor = "*"
-        for _ in range(pages):
-            url = (
-                "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=" + urllib.parse.quote(query)
-                + "&format=json&resultType=core&pageSize=500&sort=" + urllib.parse.quote(sort)
-                + "&cursorMark=" + urllib.parse.quote(cursor)
+    issn_q = " OR ".join(f'ISSN:"{i}"' for i in issns)
+    query = f'({issn_q}) AND SRC:MED AND (ABSTRACT:"github" OR ABSTRACT:"available at" OR ABSTRACT:"availability")'
+    cursor = "*"
+    for page_no in range(pages):
+        url = (
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=" + urllib.parse.quote(query)
+            + "&format=json&resultType=core&pageSize=500&sort=" + urllib.parse.quote(sort)
+            + "&cursorMark=" + urllib.parse.quote(cursor)
+        )
+        try:
+            d = http_get_json(url, timeout=120, min_interval=1.0)
+        except Exception as e:
+            print(f"  [europepmc] {jname} failed: {e}", flush=True)
+            if page_no == 0:
+                return False
+            break
+        results = (d.get("resultList") or {}).get("result") or []
+        for r in results:
+            title = clean_html(r.get("title"), 200).rstrip(".")
+            abstract = clean_html(r.get("abstractText"), 4000)
+            if not title or not abstract:
+                continue
+            has_repo = bool(_REPO_LINK_RE.search(abstract))
+            if need_repo and not has_repo:
+                continue
+            if not has_repo and not _SOFTWARE_WORD_RE.search(title + " " + abstract[:800]):
+                continue
+            pmid = str(r.get("pmid") or r.get("id") or "")
+            doi = str(r.get("doi") or "")
+            key = doi.lower() or pmid
+            if not key or key in out:
+                continue
+            sentences = re.split(r"(?<=[.!?])\s+", abstract)
+            desc = " ".join(s for s in sentences[:3] if not s.lower().startswith("supplementary"))
+            avail = _AVAIL_RE.search(abstract)
+            if avail and avail.group(1) not in desc:
+                desc = f"{desc} Availability: {avail.group(1)}"
+            kws = [str(k) for k in ((r.get("keywordList") or {}).get("keyword") or [])][:6]
+            mesh = [
+                str(m.get("descriptorName"))
+                for m in ((r.get("meshHeadingList") or {}).get("meshHeading") or [])
+                if isinstance(m, dict) and m.get("descriptorName")
+            ][:4]
+            out[key] = make_record(
+                rec_id=f"europepmc:{pmid or doi}",
+                full_name=f"journal:{title}",
+                platform="journals",
+                source="europepmc",
+                url=f"https://doi.org/{doi}" if doi else f"https://europepmc.org/article/MED/{pmid}",
+                github_url=_safe_gh(abstract),
+                description=f"{jname}: {desc}",
+                stars=int(r.get("citedByCount") or 0),
+                topics=kws + mesh + ["bioinformatics"],
+                created_at=str(r.get("firstPublicationDate") or r.get("pubYear") or ""),
+                is_peer_reviewed=True,
             )
-            try:
-                d = http_get_json(url, timeout=120, min_interval=1.0)
-            except Exception as e:
-                print(f"  [europepmc] {jname} failed: {e}", flush=True)
-                break
-            results = (d.get("resultList") or {}).get("result") or []
-            for r in results:
-                title = clean_html(r.get("title"), 200).rstrip(".")
-                abstract = clean_html(r.get("abstractText"), 4000)
-                if not title or not abstract:
-                    continue
-                has_repo = bool(_REPO_LINK_RE.search(abstract))
-                if need_repo and not has_repo:
-                    continue
-                if not has_repo and not _SOFTWARE_WORD_RE.search(title + " " + abstract[:800]):
-                    continue
-                pmid = str(r.get("pmid") or r.get("id") or "")
-                doi = str(r.get("doi") or "")
-                key = doi.lower() or pmid
-                if not key or key in out:
-                    continue
-                sentences = re.split(r"(?<=[.!?])\s+", abstract)
-                desc = " ".join(s for s in sentences[:3] if not s.lower().startswith("supplementary"))
-                avail = _AVAIL_RE.search(abstract)
-                if avail and avail.group(1) not in desc:
-                    desc = f"{desc} Availability: {avail.group(1)}"
-                kws = [str(k) for k in ((r.get("keywordList") or {}).get("keyword") or [])][:6]
-                mesh = [
-                    str(m.get("descriptorName"))
-                    for m in ((r.get("meshHeadingList") or {}).get("meshHeading") or [])
-                    if isinstance(m, dict) and m.get("descriptorName")
-                ][:4]
-                out[key] = make_record(
-                    rec_id=f"europepmc:{pmid or doi}",
-                    full_name=f"journal:{title}",
-                    platform="journals",
-                    source="europepmc",
-                    url=f"https://doi.org/{doi}" if doi else f"https://europepmc.org/article/MED/{pmid}",
-                    github_url=_safe_gh(abstract),
-                    description=f"{jname}: {desc}",
-                    stars=int(r.get("citedByCount") or 0),
-                    topics=kws + mesh + ["bioinformatics"],
-                    created_at=str(r.get("firstPublicationDate") or r.get("pubYear") or ""),
-                    is_peer_reviewed=True,
-                )
-            nxt = d.get("nextCursorMark")
-            if not nxt or nxt == cursor or len(results) < 500:
-                break
-            cursor = nxt
-        print(f"  [europepmc] after {jname}: {len(out)} papers", flush=True)
-    return list(out.values())
+        nxt = d.get("nextCursorMark")
+        if not nxt or nxt == cursor or len(results) < 500:
+            break
+        cursor = nxt
+    print(f"  [europepmc] after {jname}: {len(out)} papers", flush=True)
+    return True
 
 
 CONNECTORS = [
