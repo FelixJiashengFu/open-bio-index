@@ -237,6 +237,9 @@ def main() -> int:
     )
 
     # 11. Empirical GitHub Star Lorenz curve & Gini coefficient
+    # The lower bound was 0.85 while Airflow, tqdm and other general tools with 10-50k stars were still in the
+    # catalog; removing them (Dec 2026) took G from 0.860 to 0.841. A biology-only long tail still sits well
+    # above 0.80, and a drop below that would mean the star counts or the GitHub filter broke.
     gh_stars = sorted(int(r[2]) for r in rows if r[18] == 0)
     gini = compute_gini(gh_stars)
     tot_stars = sum(gh_stars)
@@ -245,8 +248,8 @@ def main() -> int:
     lt60_pct = 100.0 * sum(1 for s in gh_stars if s < 60) / max(1, len(gh_stars))
     check(
         11,
-        "Empirical Star Lorenz Gini G ∈ (0.85, 0.99)",
-        0.85 < gini < 0.99,
+        "Empirical Star Lorenz Gini G ∈ (0.80, 0.99)",
+        0.80 < gini < 0.99,
         f"G={gini:.4f}, top1%={top1_share:.1f}%, <60★={lt60_pct:.1f}% ({len(gh_stars)} GH repos)",
     )
 
