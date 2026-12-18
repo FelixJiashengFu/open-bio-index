@@ -56,18 +56,18 @@ Specialised low-star GitHub repositories stay invisible to lists sorted by stars
 
 <table>
   <tr>
-    <td align="center" width="25%"><h3>80,000</h3><sub>Verified biology tools<br>57,617 GitHub · 22,383 beyond GitHub</sub></td>
+    <td align="center" width="25%"><h3>80,000</h3><sub>Verified biology tools<br>57,513 GitHub · 22,487 beyond GitHub</sub></td>
     <td align="center" width="25%"><h3>12 × 29</h3><sub>Populated platforms<br>× discovery channels</sub></td>
-    <td align="center" width="25%"><h3>33,783</h3><sub>Active niche gems (&lt;60★)<br>from a G = 0.8581 long tail</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Search latency gate (CI)<br>24.84 MB columnar index (1.69×)</sub></td>
+    <td align="center" width="25%"><h3>33,790</h3><sub>Active niche gems (&lt;60★)<br>from a G = 0.8596 long tail</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Search latency gate (CI)<br>23.04 MB columnar index (1.74×)</sub></td>
   </tr>
 </table>
 
 | What you want to do | Entry point | What it gives you |
 |---|---|---|
 | **Explore and filter all 80,000 tools** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-bio-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>` and `-negation`; ZH↔EN synonyms such as 单细胞 ↔ single-cell; 14 domains; 12 platforms; Lorenz and reliability analytics; CSV/JSON export |
-| **Read the math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the 29-bit provenance mask and Gini $`G=0.8581`$ to $`s^\star=2{,}153\star`$ saturation, with 20 checks |
-| **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.69×` smaller than keyed JSON) plus 373 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
+| **Read the math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the 29-bit provenance mask and Gini $`G=0.8596`$ to $`s^\star=2{,}153\star`$ saturation, with 20 checks |
+| **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.74×` smaller than keyed JSON) plus 373 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
 | **Suggest a missing biology tool or run a local sync** | [Submit issue](https://github.com/FelixJiashengFu/open-bio-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | Submissions from any of the 12 forges or registries, plus a batched refresh |
 
 Three engineering guarantees:
@@ -81,23 +81,23 @@ Three engineering guarantees:
 ## Ecosystem Panorama (12 Platforms)
 
 <div align="center">
-<img src="docs/assets/ecosystem-panorama.svg" width="920" alt="Platform counts on a logarithmic scale, with the ten most common language and license labels. 28.0% of entries come from outside GitHub.">
+<img src="docs/assets/ecosystem-panorama.svg" width="920" alt="Platform counts on a logarithmic scale, with the ten most common language and license labels. 28.1% of entries come from outside GitHub.">
 </div>
 
 <!-- oci:sort-rows col=4 -->
 
 | # | Platform ID | Integrated sources & coverage | Tools | Share |
 |---:|---|---|---:|---:|
-| 0 | `github` | 588 strict topics, 90 README queries, 266 biology orgs and labs, 15 awesome lists, JOSS, arXiv q-bio and bioRxiv code links, crates.io, npm, 343 curated seeds | **57,617** | 72.0% |
-| 1 | `biotools` | ELIXIR bio.tools registry (cited or code-linked tools; citations stored as the impact signal) and the Research Software Directories | **7,975** | 10.0% |
-| 2 | `conda-pypi` | Bioconda, PyPI, Spack and Debian Med via ecosyste.ms and the channels' own indexes | **5,396** | 6.7% |
-| 3 | `workflows` | Galaxy ToolShed wrappers (by installs), nf-core pipelines and WorkflowHub workflows | **3,545** | 4.4% |
-| 4 | `zenodo` | DOI-minted research software archives on Zenodo | **1,882** | 2.4% |
-| 5 | `bioconductor` | Bioconductor software and workflow packages with download scores, plus CRAN task views for omics, phylogenetics, epidemiology, medical imaging and ecology | **1,296** | 1.6% |
+| 0 | `github` | 588 strict topics, 90 README queries, 266 biology orgs and labs, 15 awesome lists, JOSS, arXiv q-bio and bioRxiv code links, crates.io, npm, 343 curated seeds | **57,513** | 71.9% |
+| 1 | `biotools` | ELIXIR bio.tools registry (cited or code-linked tools; citations stored as the impact signal) and the Research Software Directories | **7,978** | 10.0% |
+| 2 | `conda-pypi` | Bioconda, PyPI, Spack and Debian Med via ecosyste.ms and the channels' own indexes | **5,434** | 6.8% |
+| 3 | `workflows` | Galaxy ToolShed wrappers (by installs), nf-core pipelines and WorkflowHub workflows | **3,576** | 4.5% |
+| 4 | `zenodo` | DOI-minted research software archives on Zenodo | **1,884** | 2.4% |
+| 5 | `bioconductor` | Bioconductor software and workflow packages with download scores, plus CRAN task views for omics, phylogenetics, epidemiology, medical imaging and ecology | **1,312** | 1.6% |
 | 6 | `huggingface` | Protein, DNA, single-cell and pathology models and datasets | **1,216** | 1.5% |
 | 7 | `sourceforge` | Classic bioinformatics releases (`Bowtie`, `BBMap`, `Subread`, `RDP Classifier`) | **739** | 0.9% |
 | 8 | `gitlab` | GitLab.com, Codeberg and institutional forges: Institut Pasteur, EMBL, EBI, LCSB, INRAE ForgeMIA, Inria, Helmholtz (`BUSCO`, `LAST`) | **201** | 0.3% |
-| 9 | `journals` | Software papers from Bioinformatics, BMC Bioinformatics, NAR, Genome Biology, PLOS Computational Biology, GigaScience and others via Europe PMC (citations shown) | **105** | 0.1% |
+| 9 | `journals` | Software papers from Bioinformatics, BMC Bioinformatics, NAR, Genome Biology, PLOS Computational Biology, GigaScience and others via Europe PMC (citations shown) | **119** | 0.1% |
 | 10 | `academic-web` | Standalone lab and institute sites (`BLAST+`, `Clustal Omega`, `MEGA`, `PLINK 1.9`, `MODELLER`, `ChimeraX`, `FSL`, `SPM`) | **23** | 0.0% |
 | 11 | `julia-matlab` | Julia General registry (`BioJulia`, `Catalyst.jl`) and MATLAB File Exchange biology toolboxes | **5** | 0.0% |
 
@@ -107,26 +107,26 @@ Three engineering guarantees:
 
 ## 14 Biology Domains
 
-Every entry carries a 14-bit domain bitmask (`domMask`) and a list of indices into the 74 subfields (`subIdxs`). Across the 80,000 entries there are **108,092** domain assignments in total, or **1.351 domains per tool**. The Shannon entropy is $`H = 3.415\text{ bits}`$, which is **89.7%** of $`\log_2 14`$:
+Every entry carries a 14-bit domain bitmask (`domMask`) and a list of indices into the 74 subfields (`subIdxs`). Across the 80,000 entries there are **108,196** domain assignments in total, or **1.352 domains per tool**. The Shannon entropy is $`H = 3.416\text{ bits}`$, which is **89.7%** of $`\log_2 14`$:
 
 <!-- oci:sort-rows col=5 -->
 
 | # | Domain ID | Name · 名称 | Subfields | Tools | Landmark tools |
 |---:|---|---|---:|---:|---|
-| 1 | `bioinfo-infrastructure` | Bioinformatics Infrastructure & Workflows · 生物信息基础设施与工作流 | 6 | **25,149** | `Nextflow`, `Snakemake`, `Galaxy`, `Biopython`, `pysam`, `IGV` |
-| 2 | `general-education` | General Biology, Education & Curated Lists · 通用生物、教学与资源导航 | 4 | **17,554** | `Opentrons`, `PyLabRobot`, tutorials, awesome lists |
-| 3 | `imaging-neuroscience` | Bioimaging, Medical Imaging & Neuroscience · 生物成像、医学影像与神经科学 | 6 | **12,116** | `napari`, `Fiji`, `Cellpose`, `MONAI`, `MNE-Python`, `DeepLabCut` |
-| 4 | `genomics-sequence` | Genomics & Sequence Analysis · 基因组与序列分析 | 6 | **9,531** | `minimap2`, `BWA`, `samtools`, `GATK`, `DeepVariant`, `SPAdes`, `hifiasm` |
-| 5 | `transcriptomics-regulation` | Transcriptomics & Gene Regulation · 转录组与基因调控 | 6 | **7,527** | `salmon`, `STAR`, `DESeq2`, `MACS`, `deepTools`, `ViennaRNA` |
-| 6 | `biomedical-genetics` | Biomedical Genetics, Cancer & Epidemiology · 医学遗传、肿瘤与流行病学 | 6 | **6,816** | `Hail`, `REGENIE`, `PLINK 2`, `cBioPortal`, `EpiNow2`, `MiXCR` |
-| 7 | `microbiome-metagenomics` | Microbiome, Metagenomics & Virology · 微生物组、宏基因组与病毒学 | 5 | **5,086** | `QIIME 2`, `DADA2`, `Kraken 2`, `MetaPhlAn`, `CheckM2`, `GTDB-Tk` |
-| 8 | `single-cell-spatial` | Single-Cell & Spatial Omics · 单细胞与空间组学 | 6 | **4,661** | `Scanpy`, `Seurat`, `scvi-tools`, `Squidpy`, `scVelo`, `CellRank` |
-| 9 | `proteomics-metabolomics` | Proteomics, Metabolomics & Protein Function · 蛋白质组、代谢组与蛋白功能 | 4 | **3,904** | `OpenMS`, `DIA-NN`, `FragPipe`, `MZmine`, `xcms`, `InterProScan` |
-| 10 | `structural-biology` | Structural Biology & Biomolecular Simulation · 结构生物学与生物分子模拟 | 5 | **3,876** | `AlphaFold`, `ColabFold`, `RFdiffusion`, `ProteinMPNN`, `OpenMM`, `RELION` |
-| 11 | `ecology-biodiversity` | Ecology & Biodiversity · 生态学与生物多样性 | 5 | **3,256** | `vegan`, `rgbif`, `biomod2`, `BirdNET`, `MegaDetector`, `ctmm` |
-| 12 | `systems-synthetic-biology` | Systems & Synthetic Biology · 系统生物学与合成生物学 | 5 | **3,007** | `COBRApy`, `libSBML`, `Tellurium`, `COPASI`, `PhysiCell`, `DNA Chisel` |
-| 13 | `evolution-phylogenetics` | Evolution, Phylogenetics & Population Genetics · 进化、系统发育与群体遗传 | 5 | **2,968** | `IQ-TREE`, `RAxML-NG`, `BEAST 2`, `msprime`, `SLiM`, `Nextstrain` |
-| 14 | `ml-ai-biology` | Machine Learning & AI for Biology · 生物学中的机器学习与人工智能 | 5 | **2,641** | `ESM`, `ProtTrans`, `Evo`, `scGPT`, `BioBERT`, `ProteinGym` |
+| 1 | `bioinfo-infrastructure` | Bioinformatics Infrastructure & Workflows · 生物信息基础设施与工作流 | 6 | **25,240** | `Nextflow`, `Snakemake`, `Galaxy`, `Biopython`, `pysam`, `IGV` |
+| 2 | `general-education` | General Biology, Education & Curated Lists · 通用生物、教学与资源导航 | 4 | **17,433** | `Opentrons`, `PyLabRobot`, tutorials, awesome lists |
+| 3 | `imaging-neuroscience` | Bioimaging, Medical Imaging & Neuroscience · 生物成像、医学影像与神经科学 | 6 | **12,075** | `napari`, `Fiji`, `Cellpose`, `MONAI`, `MNE-Python`, `DeepLabCut` |
+| 4 | `genomics-sequence` | Genomics & Sequence Analysis · 基因组与序列分析 | 6 | **9,557** | `minimap2`, `BWA`, `samtools`, `GATK`, `DeepVariant`, `SPAdes`, `hifiasm` |
+| 5 | `transcriptomics-regulation` | Transcriptomics & Gene Regulation · 转录组与基因调控 | 6 | **7,575** | `salmon`, `STAR`, `DESeq2`, `MACS`, `deepTools`, `ViennaRNA` |
+| 6 | `biomedical-genetics` | Biomedical Genetics, Cancer & Epidemiology · 医学遗传、肿瘤与流行病学 | 6 | **6,792** | `Hail`, `REGENIE`, `PLINK 2`, `cBioPortal`, `EpiNow2`, `MiXCR` |
+| 7 | `microbiome-metagenomics` | Microbiome, Metagenomics & Virology · 微生物组、宏基因组与病毒学 | 5 | **5,075** | `QIIME 2`, `DADA2`, `Kraken 2`, `MetaPhlAn`, `CheckM2`, `GTDB-Tk` |
+| 8 | `single-cell-spatial` | Single-Cell & Spatial Omics · 单细胞与空间组学 | 6 | **4,745** | `Scanpy`, `Seurat`, `scvi-tools`, `Squidpy`, `scVelo`, `CellRank` |
+| 9 | `proteomics-metabolomics` | Proteomics, Metabolomics & Protein Function · 蛋白质组、代谢组与蛋白功能 | 4 | **3,917** | `OpenMS`, `DIA-NN`, `FragPipe`, `MZmine`, `xcms`, `InterProScan` |
+| 10 | `structural-biology` | Structural Biology & Biomolecular Simulation · 结构生物学与生物分子模拟 | 5 | **3,886** | `AlphaFold`, `ColabFold`, `RFdiffusion`, `ProteinMPNN`, `OpenMM`, `RELION` |
+| 11 | `ecology-biodiversity` | Ecology & Biodiversity · 生态学与生物多样性 | 5 | **3,232** | `vegan`, `rgbif`, `biomod2`, `BirdNET`, `MegaDetector`, `ctmm` |
+| 12 | `systems-synthetic-biology` | Systems & Synthetic Biology · 系统生物学与合成生物学 | 5 | **3,020** | `COBRApy`, `libSBML`, `Tellurium`, `COPASI`, `PhysiCell`, `DNA Chisel` |
+| 13 | `evolution-phylogenetics` | Evolution, Phylogenetics & Population Genetics · 进化、系统发育与群体遗传 | 5 | **2,979** | `IQ-TREE`, `RAxML-NG`, `BEAST 2`, `msprime`, `SLiM`, `Nextstrain` |
+| 14 | `ml-ai-biology` | Machine Learning & AI for Biology · 生物学中的机器学习与人工智能 | 5 | **2,670** | `ESM`, `ProtTrans`, `Evo`, `scGPT`, `BioBERT`, `ProteinGym` |
 
 <!-- /oci:sort-rows -->
 
@@ -137,7 +137,7 @@ Every entry carries a 14-bit domain bitmask (`domMask`) and a list of indices in
 > **Full methodology**: [**`docs/METHODOLOGY_AND_ARCHITECTURE.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.md) ([简体中文版](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)) derives every ranking equation, trap guard, deduplication rule and client retrieval bound. [`scripts/verify_methodology.py`](scripts/verify_methodology.py) backs it with **20 automated checks**.
 
 <div align="center">
-<img src="docs/assets/analytics-math-panels.svg" width="920" alt="GitHub star concentration (Gini 0.8581), source counts, impact and recency scores. The top 1% of GitHub repositories account for 47.7% of stars.">
+<img src="docs/assets/analytics-math-panels.svg" width="920" alt="GitHub star concentration (Gini 0.8596), source counts, impact and recency scores. The top 1% of GitHub repositories account for 48.2% of stars.">
 </div>
 
 ### 1. Normalized quality score (`compute_quality_and_flags`)
@@ -158,13 +158,13 @@ GitHub impact saturates at $`s^{\star} = 10^{45/13.5} - 1 \approx 2{,}153.43`$ s
 
 ### 2. Star concentration (Gini $`G`$) and niche-gem detection
 
-Across all $`N = 57{,}617`$ GitHub biology repositories, ordered by stars, the Gini coefficient shows extreme skew:
+Across all $`N = 57{,}513`$ GitHub biology repositories, ordered by stars, the Gini coefficient shows extreme skew:
 
 ```math
-G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8581 \qquad (\text{top }1\% = 47.7\%\text{ of stars},\;\; s < 60\text{ accounts for }88.3\%).
+G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8596 \qquad (\text{top }1\% = 48.2\%\text{ of stars},\;\; s < 60\text{ accounts for }88.2\%).
 ```
 
-Sorting by stars alone hides specialised lab codes. OpenBioIndex surfaces **33,783 active niche gems** (`42.2%` of the catalog) with this rule:
+Sorting by stars alone hides specialised lab codes. OpenBioIndex surfaces **33,790 active niche gems** (`42.2%` of the catalog) with this rule:
 
 ```math
 \mathrm{IsNicheGem}(r) \iff \neg\mathrm{archived} \;\land\; s < 60 \;\land\; (\Delta t \le 365 \lor \mathrm{has\_release}) \;\land\; S_{\mathrm{rel}} \ge 35.
@@ -174,8 +174,8 @@ Sorting by stars alone hides specialised lab codes. OpenBioIndex surfaces **33,7
 
 Every record packs a 29-bit source mask $`\sigma_i`$:
 
-- **62,218 entries (`77.8%`)** are found by one channel alone ($`\operatorname{popcount}(\sigma_i)=1`$).
-- **17,782 entries (`22.2%`)** are confirmed by 2 to 12 independent channels: `12,421` by 2 channels, `3,536` by 3 and `1,825` by 4 or more.
+- **62,039 entries (`77.5%`)** are found by one channel alone ($`\operatorname{popcount}(\sigma_i)=1`$).
+- **17,961 entries (`22.5%`)** are confirmed by 2 to 12 independent channels: `12,502` by 2 channels, `3,582` by 3 and `1,877` by 4 or more.
 
 ---
 
@@ -193,7 +193,7 @@ Every record packs a 29-bit source mask $`\sigma_i`$:
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | Cross-platform slug/DOI/homepage deduplication, journal-paper consolidation, SPDX/language/URL normalization and the 21-column JSON builder |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Schema, hygiene and benchmark gate, plus 20 mathematical, conservation and empirical checks |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | Deterministic EN/ZH SVG figures (`docs/assets/`), README rendering from templates, MathJax and link linter |
-| [`data/`](data/) · [`public/data/`](public/data/) | 343 GitHub seeds, 30 non-GitHub seeds, 588 strict topics, `repos.json` (`24.84 MB`), `meta.json`, `desc_zh.json` (`373` curated ZH) |
+| [`data/`](data/) · [`public/data/`](public/data/) | 343 GitHub seeds, 30 non-GitHub seeds, 588 strict topics, `repos.json` (`23.04 MB`), `meta.json`, `desc_zh.json` (`373` curated ZH) |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (insights view, Lorenz and license analytics, structured and ZH↔EN synonym search); WebGL2 glass controls from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml) (Python, MathJax, SVG and Vite checks) and [`weekly-sync.yml`](.github/workflows/weekly-sync.yml) (Monday `03:00 UTC` sync and Pages deploy) |
 

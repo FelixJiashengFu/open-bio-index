@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 696" role="img" lang="zh" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif" fill="currentColor">
 <title id="title">生物软件的学科分布与交集</title>
-<desc id="desc">共收录 80,000 条记录，涵盖 14 个学科。其中 23,132 条（28.9%）涉及多个学科。</desc>
+<desc id="desc">共收录 80,000 条记录，涵盖 14 个学科。其中 23,185 条（29.0%）涉及多个学科。</desc>
 <style>.paper{color:#fcfcfa}.ink{color:#182731}.muted{color:#536472}.axis{color:#70818c}.rule{color:#bcc7cb}.grid{color:#dee4e5}.bar{color:#405f73}.accent{color:#006d6b}.heat1{color:#e1edeb}.heat2{color:#bad9d4}.heat3{color:#80b9b1}.heat4{color:#3d9188}.heat5{color:#005c5b}@media (prefers-color-scheme:dark){.paper{color:#10151b}.ink{color:#eef2f4}.muted{color:#a7b5c1}.axis{color:#8899a8}.rule{color:#394651}.grid{color:#28333e}.bar{color:#91afc3}.accent{color:#6ed2bf}.heat1{color:#20333c}.heat2{color:#2c5057}.heat3{color:#3b797a}.heat4{color:#57a69d}.heat5{color:#90e1cd}}text{font-variant-numeric:tabular-nums}</style>
 <rect class="paper" x="0" y="0" width="1100.00" height="696"></rect>
 <text class="accent" x="32" y="53" font-size="24" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">图 1</text>
 <path class="rule" d="M116 28L116 57" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <text class="ink" x="139" y="55" font-size="34" text-anchor="start" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif" font-weight="600">生物软件的学科分布与交集</text>
 <text class="muted" x="1068" y="51" font-size="16" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">2026-12-18</text>
-<text class="muted" x="32" y="94" font-size="18" text-anchor="start">共收录 80,000 条记录，涵盖 14 个学科。其中 23,132 条（28.9%）涉及多个学科。</text>
+<text class="muted" x="32" y="94" font-size="18" text-anchor="start">共收录 80,000 条记录，涵盖 14 个学科。其中 23,185 条（29.0%）涉及多个学科。</text>
 <path class="axis" d="M32 119L1068 119" fill="none" stroke="currentColor" stroke-width="1.3"/>
 <text class="accent" x="32" y="157" font-size="18" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-weight="600">A</text>
 <text class="ink" x="61" y="157" font-size="20" text-anchor="start" font-weight="600">各学科收录量</text>
@@ -24,283 +24,283 @@
 <text class="muted" x="481" y="191" font-size="14" text-anchor="middle">30,000</text>
 <text class="muted" x="32" y="228" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">01</text>
 <text class="ink" x="66" y="229" font-size="16.5" text-anchor="start">生物信息基础设施</text>
-<rect class="bar" x="299" y="217" width="152.57" height="12"><title>生物信息基础设施</title></rect>
-<text class="ink" x="555" y="229" font-size="17" text-anchor="end" font-weight="600">25,149</text>
-<text class="muted" x="644" y="229" font-size="16" text-anchor="end">31.4%</text>
+<rect class="bar" x="299" y="217" width="153.12" height="12"><title>生物信息基础设施</title></rect>
+<text class="ink" x="555" y="229" font-size="17" text-anchor="end" font-weight="600">25,240</text>
+<text class="muted" x="644" y="229" font-size="16" text-anchor="end">31.6%</text>
 <text class="muted" x="690" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">01</text>
 <path class="axis" d="M682 215L698 231" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat5" x="705" y="210" width="26.00" height="26"><title>生物信息基础设施 × 综合、教育与实验室工具 · 2,794</title></rect>
-<rect class="heat5" x="733" y="210" width="26.00" height="26"><title>生物信息基础设施 × 生物影像与神经科学 · 736</title></rect>
-<rect class="heat5" x="761" y="210" width="26.00" height="26"><title>生物信息基础设施 × 基因组学与序列分析 · 3,067</title></rect>
+<rect class="heat5" x="705" y="210" width="26.00" height="26"><title>生物信息基础设施 × 综合、教育与实验室工具 · 2,788</title></rect>
+<rect class="heat5" x="733" y="210" width="26.00" height="26"><title>生物信息基础设施 × 生物影像与神经科学 · 751</title></rect>
+<rect class="heat5" x="761" y="210" width="26.00" height="26"><title>生物信息基础设施 × 基因组学与序列分析 · 3,068</title></rect>
 <rect class="heat5" x="789" y="210" width="26.00" height="26"><title>生物信息基础设施 × 转录组与表观调控 · 2,550</title></rect>
-<rect class="heat5" x="817" y="210" width="26.00" height="26"><title>生物信息基础设施 × 生物医学与遗传学 · 1,462</title></rect>
-<rect class="heat5" x="845" y="210" width="26.00" height="26"><title>生物信息基础设施 × 微生物组与宏基因组 · 1,611</title></rect>
-<rect class="heat5" x="873" y="210" width="26.00" height="26"><title>生物信息基础设施 × 单细胞与空间组学 · 1,148</title></rect>
-<rect class="heat5" x="901" y="210" width="26.00" height="26"><title>生物信息基础设施 × 蛋白质组与代谢组 · 1,008</title></rect>
-<rect class="heat5" x="929" y="210" width="26.00" height="26"><title>生物信息基础设施 × 结构生物学 · 857</title></rect>
-<rect class="heat4" x="957" y="210" width="26.00" height="26"><title>生物信息基础设施 × 生态学与生物多样性 · 367</title></rect>
-<rect class="heat5" x="985" y="210" width="26.00" height="26"><title>生物信息基础设施 × 系统与合成生物学 · 673</title></rect>
-<rect class="heat5" x="1013" y="210" width="26.00" height="26"><title>生物信息基础设施 × 进化与系统发育 · 746</title></rect>
-<rect class="heat4" x="1041" y="210" width="26.00" height="26"><title>生物信息基础设施 × 生物 AI 与机器学习 · 443</title></rect>
+<rect class="heat5" x="817" y="210" width="26.00" height="26"><title>生物信息基础设施 × 生物医学与遗传学 · 1,442</title></rect>
+<rect class="heat5" x="845" y="210" width="26.00" height="26"><title>生物信息基础设施 × 微生物组与宏基因组 · 1,612</title></rect>
+<rect class="heat5" x="873" y="210" width="26.00" height="26"><title>生物信息基础设施 × 单细胞与空间组学 · 1,164</title></rect>
+<rect class="heat5" x="901" y="210" width="26.00" height="26"><title>生物信息基础设施 × 蛋白质组与代谢组 · 1,012</title></rect>
+<rect class="heat5" x="929" y="210" width="26.00" height="26"><title>生物信息基础设施 × 结构生物学 · 861</title></rect>
+<rect class="heat4" x="957" y="210" width="26.00" height="26"><title>生物信息基础设施 × 生态学与生物多样性 · 362</title></rect>
+<rect class="heat5" x="985" y="210" width="26.00" height="26"><title>生物信息基础设施 × 系统与合成生物学 · 676</title></rect>
+<rect class="heat5" x="1013" y="210" width="26.00" height="26"><title>生物信息基础设施 × 进化与系统发育 · 745</title></rect>
+<rect class="heat4" x="1041" y="210" width="26.00" height="26"><title>生物信息基础设施 × 生物 AI 与机器学习 · 447</title></rect>
 <text class="muted" x="32" y="256" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">02</text>
 <text class="ink" x="66" y="257" font-size="16.5" text-anchor="start">综合、教育与实验室工具</text>
-<rect class="bar" x="299" y="245" width="106.49" height="12"><title>综合、教育与实验室工具</title></rect>
-<text class="ink" x="555" y="257" font-size="17" text-anchor="end" font-weight="600">17,554</text>
-<text class="muted" x="644" y="257" font-size="16" text-anchor="end">21.9%</text>
+<rect class="bar" x="299" y="245" width="105.76" height="12"><title>综合、教育与实验室工具</title></rect>
+<text class="ink" x="555" y="257" font-size="17" text-anchor="end" font-weight="600">17,433</text>
+<text class="muted" x="644" y="257" font-size="16" text-anchor="end">21.8%</text>
 <text class="muted" x="718" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">02</text>
-<rect class="heat5" x="677" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 生物信息基础设施 · 2,794</title></rect>
+<rect class="heat5" x="677" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 生物信息基础设施 · 2,788</title></rect>
 <path class="axis" d="M710 243L726 259" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat5" x="733" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 生物影像与神经科学 · 1,386</title></rect>
-<rect class="heat4" x="761" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 基因组学与序列分析 · 434</title></rect>
-<rect class="heat4" x="789" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 转录组与表观调控 · 433</title></rect>
-<rect class="heat5" x="817" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 生物医学与遗传学 · 777</title></rect>
-<rect class="heat4" x="845" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 微生物组与宏基因组 · 337</title></rect>
-<rect class="heat4" x="873" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 单细胞与空间组学 · 315</title></rect>
-<rect class="heat4" x="901" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 蛋白质组与代谢组 · 267</title></rect>
+<rect class="heat5" x="733" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 生物影像与神经科学 · 1,403</title></rect>
+<rect class="heat4" x="761" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 基因组学与序列分析 · 433</title></rect>
+<rect class="heat4" x="789" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 转录组与表观调控 · 431</title></rect>
+<rect class="heat5" x="817" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 生物医学与遗传学 · 773</title></rect>
+<rect class="heat4" x="845" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 微生物组与宏基因组 · 336</title></rect>
+<rect class="heat4" x="873" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 单细胞与空间组学 · 313</title></rect>
+<rect class="heat4" x="901" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 蛋白质组与代谢组 · 266</title></rect>
 <rect class="heat4" x="929" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 结构生物学 · 372</title></rect>
-<rect class="heat4" x="957" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 生态学与生物多样性 · 452</title></rect>
-<rect class="heat4" x="985" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 系统与合成生物学 · 374</title></rect>
-<rect class="heat3" x="1013" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 进化与系统发育 · 198</title></rect>
-<rect class="heat4" x="1041" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 生物 AI 与机器学习 · 341</title></rect>
+<rect class="heat4" x="957" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 生态学与生物多样性 · 454</title></rect>
+<rect class="heat4" x="985" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 系统与合成生物学 · 379</title></rect>
+<rect class="heat3" x="1013" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 进化与系统发育 · 199</title></rect>
+<rect class="heat4" x="1041" y="238" width="26.00" height="26"><title>综合、教育与实验室工具 × 生物 AI 与机器学习 · 352</title></rect>
 <text class="muted" x="32" y="284" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">03</text>
 <text class="ink" x="66" y="285" font-size="16.5" text-anchor="start">生物影像与神经科学</text>
-<rect class="bar" x="299" y="273" width="73.50" height="12"><title>生物影像与神经科学</title></rect>
-<text class="ink" x="555" y="285" font-size="17" text-anchor="end" font-weight="600">12,116</text>
+<rect class="bar" x="299" y="273" width="73.25" height="12"><title>生物影像与神经科学</title></rect>
+<text class="ink" x="555" y="285" font-size="17" text-anchor="end" font-weight="600">12,075</text>
 <text class="muted" x="644" y="285" font-size="16" text-anchor="end">15.1%</text>
 <text class="muted" x="746" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">03</text>
-<rect class="heat5" x="677" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 生物信息基础设施 · 736</title></rect>
-<rect class="heat5" x="705" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 综合、教育与实验室工具 · 1,386</title></rect>
+<rect class="heat5" x="677" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 生物信息基础设施 · 751</title></rect>
+<rect class="heat5" x="705" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 综合、教育与实验室工具 · 1,403</title></rect>
 <path class="axis" d="M738 271L754 287" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat2" x="761" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 基因组学与序列分析 · 71</title></rect>
-<rect class="heat3" x="789" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 转录组与表观调控 · 118</title></rect>
-<rect class="heat3" x="817" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 生物医学与遗传学 · 228</title></rect>
-<rect class="heat1" x="845" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 微生物组与宏基因组 · 24</title></rect>
-<rect class="heat3" x="873" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 单细胞与空间组学 · 164</title></rect>
-<rect class="heat1" x="901" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 蛋白质组与代谢组 · 17</title></rect>
-<rect class="heat3" x="929" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 结构生物学 · 112</title></rect>
-<rect class="heat2" x="957" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 生态学与生物多样性 · 95</title></rect>
-<rect class="heat2" x="985" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 系统与合成生物学 · 80</title></rect>
+<rect class="heat2" x="761" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 基因组学与序列分析 · 69</title></rect>
+<rect class="heat3" x="789" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 转录组与表观调控 · 117</title></rect>
+<rect class="heat3" x="817" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 生物医学与遗传学 · 229</title></rect>
+<rect class="heat2" x="845" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 微生物组与宏基因组 · 27</title></rect>
+<rect class="heat3" x="873" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 单细胞与空间组学 · 171</title></rect>
+<rect class="heat1" x="901" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 蛋白质组与代谢组 · 20</title></rect>
+<rect class="heat3" x="929" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 结构生物学 · 116</title></rect>
+<rect class="heat2" x="957" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 生态学与生物多样性 · 96</title></rect>
+<rect class="heat2" x="985" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 系统与合成生物学 · 77</title></rect>
 <rect class="heat2" x="1013" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 进化与系统发育 · 25</title></rect>
-<rect class="heat3" x="1041" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 生物 AI 与机器学习 · 237</title></rect>
+<rect class="heat3" x="1041" y="266" width="26.00" height="26"><title>生物影像与神经科学 × 生物 AI 与机器学习 · 236</title></rect>
 <text class="muted" x="32" y="312" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
 <text class="ink" x="66" y="313" font-size="16.5" text-anchor="start">基因组学与序列分析</text>
-<rect class="bar" x="299" y="301" width="57.82" height="12"><title>基因组学与序列分析</title></rect>
-<text class="ink" x="555" y="313" font-size="17" text-anchor="end" font-weight="600">9,531</text>
+<rect class="bar" x="299" y="301" width="57.98" height="12"><title>基因组学与序列分析</title></rect>
+<text class="ink" x="555" y="313" font-size="17" text-anchor="end" font-weight="600">9,557</text>
 <text class="muted" x="644" y="313" font-size="16" text-anchor="end">11.9%</text>
 <text class="muted" x="774" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">04</text>
-<rect class="heat5" x="677" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 生物信息基础设施 · 3,067</title></rect>
-<rect class="heat4" x="705" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 综合、教育与实验室工具 · 434</title></rect>
-<rect class="heat2" x="733" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 生物影像与神经科学 · 71</title></rect>
+<rect class="heat5" x="677" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 生物信息基础设施 · 3,068</title></rect>
+<rect class="heat4" x="705" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 综合、教育与实验室工具 · 433</title></rect>
+<rect class="heat2" x="733" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 生物影像与神经科学 · 69</title></rect>
 <path class="axis" d="M766 299L782 315" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat5" x="789" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 转录组与表观调控 · 673</title></rect>
-<rect class="heat4" x="817" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 生物医学与遗传学 · 476</title></rect>
-<rect class="heat5" x="845" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 微生物组与宏基因组 · 620</title></rect>
-<rect class="heat3" x="873" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 单细胞与空间组学 · 165</title></rect>
-<rect class="heat3" x="901" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 蛋白质组与代谢组 · 142</title></rect>
-<rect class="heat3" x="929" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 结构生物学 · 118</title></rect>
-<rect class="heat2" x="957" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 生态学与生物多样性 · 50</title></rect>
-<rect class="heat2" x="985" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 系统与合成生物学 · 65</title></rect>
+<rect class="heat5" x="789" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 转录组与表观调控 · 676</title></rect>
+<rect class="heat4" x="817" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 生物医学与遗传学 · 477</title></rect>
+<rect class="heat5" x="845" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 微生物组与宏基因组 · 621</title></rect>
+<rect class="heat3" x="873" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 单细胞与空间组学 · 168</title></rect>
+<rect class="heat3" x="901" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 蛋白质组与代谢组 · 141</title></rect>
+<rect class="heat3" x="929" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 结构生物学 · 123</title></rect>
+<rect class="heat2" x="957" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 生态学与生物多样性 · 49</title></rect>
+<rect class="heat2" x="985" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 系统与合成生物学 · 68</title></rect>
 <rect class="heat4" x="1013" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 进化与系统发育 · 269</title></rect>
 <rect class="heat2" x="1041" y="294" width="26.00" height="26"><title>基因组学与序列分析 × 生物 AI 与机器学习 · 52</title></rect>
 <text class="muted" x="32" y="340" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
 <text class="ink" x="66" y="341" font-size="16.5" text-anchor="start">转录组与表观调控</text>
-<rect class="bar" x="299" y="329" width="45.66" height="12"><title>转录组与表观调控</title></rect>
-<text class="ink" x="555" y="341" font-size="17" text-anchor="end" font-weight="600">7,527</text>
-<text class="muted" x="644" y="341" font-size="16" text-anchor="end">9.4%</text>
+<rect class="bar" x="299" y="329" width="45.95" height="12"><title>转录组与表观调控</title></rect>
+<text class="ink" x="555" y="341" font-size="17" text-anchor="end" font-weight="600">7,575</text>
+<text class="muted" x="644" y="341" font-size="16" text-anchor="end">9.5%</text>
 <text class="muted" x="802" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">05</text>
 <rect class="heat5" x="677" y="322" width="26.00" height="26"><title>转录组与表观调控 × 生物信息基础设施 · 2,550</title></rect>
-<rect class="heat4" x="705" y="322" width="26.00" height="26"><title>转录组与表观调控 × 综合、教育与实验室工具 · 433</title></rect>
-<rect class="heat3" x="733" y="322" width="26.00" height="26"><title>转录组与表观调控 × 生物影像与神经科学 · 118</title></rect>
-<rect class="heat5" x="761" y="322" width="26.00" height="26"><title>转录组与表观调控 × 基因组学与序列分析 · 673</title></rect>
+<rect class="heat4" x="705" y="322" width="26.00" height="26"><title>转录组与表观调控 × 综合、教育与实验室工具 · 431</title></rect>
+<rect class="heat3" x="733" y="322" width="26.00" height="26"><title>转录组与表观调控 × 生物影像与神经科学 · 117</title></rect>
+<rect class="heat5" x="761" y="322" width="26.00" height="26"><title>转录组与表观调控 × 基因组学与序列分析 · 676</title></rect>
 <path class="axis" d="M794 327L810 343" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat4" x="817" y="322" width="26.00" height="26"><title>转录组与表观调控 × 生物医学与遗传学 · 475</title></rect>
-<rect class="heat3" x="845" y="322" width="26.00" height="26"><title>转录组与表观调控 × 微生物组与宏基因组 · 142</title></rect>
-<rect class="heat5" x="873" y="322" width="26.00" height="26"><title>转录组与表观调控 × 单细胞与空间组学 · 1,209</title></rect>
-<rect class="heat4" x="901" y="322" width="26.00" height="26"><title>转录组与表观调控 × 蛋白质组与代谢组 · 276</title></rect>
-<rect class="heat3" x="929" y="322" width="26.00" height="26"><title>转录组与表观调控 × 结构生物学 · 113</title></rect>
-<rect class="heat2" x="957" y="322" width="26.00" height="26"><title>转录组与表观调控 × 生态学与生物多样性 · 40</title></rect>
-<rect class="heat3" x="985" y="322" width="26.00" height="26"><title>转录组与表观调控 × 系统与合成生物学 · 193</title></rect>
-<rect class="heat2" x="1013" y="322" width="26.00" height="26"><title>转录组与表观调控 × 进化与系统发育 · 49</title></rect>
-<rect class="heat2" x="1041" y="322" width="26.00" height="26"><title>转录组与表观调控 × 生物 AI 与机器学习 · 85</title></rect>
+<rect class="heat4" x="817" y="322" width="26.00" height="26"><title>转录组与表观调控 × 生物医学与遗传学 · 477</title></rect>
+<rect class="heat3" x="845" y="322" width="26.00" height="26"><title>转录组与表观调控 × 微生物组与宏基因组 · 143</title></rect>
+<rect class="heat5" x="873" y="322" width="26.00" height="26"><title>转录组与表观调控 × 单细胞与空间组学 · 1,247</title></rect>
+<rect class="heat4" x="901" y="322" width="26.00" height="26"><title>转录组与表观调控 × 蛋白质组与代谢组 · 279</title></rect>
+<rect class="heat3" x="929" y="322" width="26.00" height="26"><title>转录组与表观调控 × 结构生物学 · 112</title></rect>
+<rect class="heat2" x="957" y="322" width="26.00" height="26"><title>转录组与表观调控 × 生态学与生物多样性 · 42</title></rect>
+<rect class="heat3" x="985" y="322" width="26.00" height="26"><title>转录组与表观调控 × 系统与合成生物学 · 196</title></rect>
+<rect class="heat2" x="1013" y="322" width="26.00" height="26"><title>转录组与表观调控 × 进化与系统发育 · 48</title></rect>
+<rect class="heat2" x="1041" y="322" width="26.00" height="26"><title>转录组与表观调控 × 生物 AI 与机器学习 · 86</title></rect>
 <text class="muted" x="32" y="368" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
 <text class="ink" x="66" y="369" font-size="16.5" text-anchor="start">生物医学与遗传学</text>
-<rect class="bar" x="299" y="357" width="41.35" height="12"><title>生物医学与遗传学</title></rect>
-<text class="ink" x="555" y="369" font-size="17" text-anchor="end" font-weight="600">6,816</text>
+<rect class="bar" x="299" y="357" width="41.20" height="12"><title>生物医学与遗传学</title></rect>
+<text class="ink" x="555" y="369" font-size="17" text-anchor="end" font-weight="600">6,792</text>
 <text class="muted" x="644" y="369" font-size="16" text-anchor="end">8.5%</text>
 <text class="muted" x="830" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">06</text>
-<rect class="heat5" x="677" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 生物信息基础设施 · 1,462</title></rect>
-<rect class="heat5" x="705" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 综合、教育与实验室工具 · 777</title></rect>
-<rect class="heat3" x="733" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 生物影像与神经科学 · 228</title></rect>
-<rect class="heat4" x="761" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 基因组学与序列分析 · 476</title></rect>
-<rect class="heat4" x="789" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 转录组与表观调控 · 475</title></rect>
+<rect class="heat5" x="677" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 生物信息基础设施 · 1,442</title></rect>
+<rect class="heat5" x="705" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 综合、教育与实验室工具 · 773</title></rect>
+<rect class="heat3" x="733" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 生物影像与神经科学 · 229</title></rect>
+<rect class="heat4" x="761" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 基因组学与序列分析 · 477</title></rect>
+<rect class="heat4" x="789" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 转录组与表观调控 · 477</title></rect>
 <path class="axis" d="M822 355L838 371" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="845" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 微生物组与宏基因组 · 237</title></rect>
-<rect class="heat3" x="873" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 单细胞与空间组学 · 237</title></rect>
-<rect class="heat3" x="901" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 蛋白质组与代谢组 · 189</title></rect>
-<rect class="heat3" x="929" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 结构生物学 · 228</title></rect>
+<rect class="heat3" x="845" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 微生物组与宏基因组 · 247</title></rect>
+<rect class="heat3" x="873" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 单细胞与空间组学 · 240</title></rect>
+<rect class="heat3" x="901" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 蛋白质组与代谢组 · 191</title></rect>
+<rect class="heat3" x="929" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 结构生物学 · 231</title></rect>
 <rect class="heat2" x="957" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 生态学与生物多样性 · 50</title></rect>
-<rect class="heat3" x="985" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 系统与合成生物学 · 127</title></rect>
-<rect class="heat3" x="1013" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 进化与系统发育 · 159</title></rect>
-<rect class="heat3" x="1041" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 生物 AI 与机器学习 · 169</title></rect>
+<rect class="heat3" x="985" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 系统与合成生物学 · 129</title></rect>
+<rect class="heat3" x="1013" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 进化与系统发育 · 160</title></rect>
+<rect class="heat3" x="1041" y="350" width="26.00" height="26"><title>生物医学与遗传学 × 生物 AI 与机器学习 · 167</title></rect>
 <text class="muted" x="32" y="396" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
 <text class="ink" x="66" y="397" font-size="16.5" text-anchor="start">微生物组与宏基因组</text>
-<rect class="bar" x="299" y="385" width="30.86" height="12"><title>微生物组与宏基因组</title></rect>
-<text class="ink" x="555" y="397" font-size="17" text-anchor="end" font-weight="600">5,086</text>
-<text class="muted" x="644" y="397" font-size="16" text-anchor="end">6.4%</text>
+<rect class="bar" x="299" y="385" width="30.79" height="12"><title>微生物组与宏基因组</title></rect>
+<text class="ink" x="555" y="397" font-size="17" text-anchor="end" font-weight="600">5,075</text>
+<text class="muted" x="644" y="397" font-size="16" text-anchor="end">6.3%</text>
 <text class="muted" x="858" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">07</text>
-<rect class="heat5" x="677" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 生物信息基础设施 · 1,611</title></rect>
-<rect class="heat4" x="705" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 综合、教育与实验室工具 · 337</title></rect>
-<rect class="heat1" x="733" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 生物影像与神经科学 · 24</title></rect>
-<rect class="heat5" x="761" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 基因组学与序列分析 · 620</title></rect>
-<rect class="heat3" x="789" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 转录组与表观调控 · 142</title></rect>
-<rect class="heat3" x="817" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 生物医学与遗传学 · 237</title></rect>
+<rect class="heat5" x="677" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 生物信息基础设施 · 1,612</title></rect>
+<rect class="heat4" x="705" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 综合、教育与实验室工具 · 336</title></rect>
+<rect class="heat2" x="733" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 生物影像与神经科学 · 27</title></rect>
+<rect class="heat5" x="761" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 基因组学与序列分析 · 621</title></rect>
+<rect class="heat3" x="789" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 转录组与表观调控 · 143</title></rect>
+<rect class="heat3" x="817" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 生物医学与遗传学 · 247</title></rect>
 <path class="axis" d="M850 383L866 399" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat2" x="873" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 单细胞与空间组学 · 43</title></rect>
-<rect class="heat3" x="901" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 蛋白质组与代谢组 · 141</title></rect>
+<rect class="heat3" x="901" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 蛋白质组与代谢组 · 140</title></rect>
 <rect class="heat1" x="929" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 结构生物学 · 24</title></rect>
-<rect class="heat3" x="957" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 生态学与生物多样性 · 168</title></rect>
-<rect class="heat2" x="985" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 系统与合成生物学 · 91</title></rect>
-<rect class="heat3" x="1013" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 进化与系统发育 · 247</title></rect>
-<rect class="heat2" x="1041" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 生物 AI 与机器学习 · 65</title></rect>
+<rect class="heat3" x="957" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 生态学与生物多样性 · 166</title></rect>
+<rect class="heat2" x="985" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 系统与合成生物学 · 85</title></rect>
+<rect class="heat3" x="1013" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 进化与系统发育 · 249</title></rect>
+<rect class="heat2" x="1041" y="378" width="26.00" height="26"><title>微生物组与宏基因组 × 生物 AI 与机器学习 · 69</title></rect>
 <text class="muted" x="32" y="424" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
 <text class="ink" x="66" y="425" font-size="16.5" text-anchor="start">单细胞与空间组学</text>
-<rect class="bar" x="299" y="413" width="28.28" height="12"><title>单细胞与空间组学</title></rect>
-<text class="ink" x="555" y="425" font-size="17" text-anchor="end" font-weight="600">4,661</text>
-<text class="muted" x="644" y="425" font-size="16" text-anchor="end">5.8%</text>
+<rect class="bar" x="299" y="413" width="28.79" height="12"><title>单细胞与空间组学</title></rect>
+<text class="ink" x="555" y="425" font-size="17" text-anchor="end" font-weight="600">4,745</text>
+<text class="muted" x="644" y="425" font-size="16" text-anchor="end">5.9%</text>
 <text class="muted" x="886" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">08</text>
-<rect class="heat5" x="677" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 生物信息基础设施 · 1,148</title></rect>
-<rect class="heat4" x="705" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 综合、教育与实验室工具 · 315</title></rect>
-<rect class="heat3" x="733" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 生物影像与神经科学 · 164</title></rect>
-<rect class="heat3" x="761" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 基因组学与序列分析 · 165</title></rect>
-<rect class="heat5" x="789" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 转录组与表观调控 · 1,209</title></rect>
-<rect class="heat3" x="817" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 生物医学与遗传学 · 237</title></rect>
+<rect class="heat5" x="677" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 生物信息基础设施 · 1,164</title></rect>
+<rect class="heat4" x="705" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 综合、教育与实验室工具 · 313</title></rect>
+<rect class="heat3" x="733" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 生物影像与神经科学 · 171</title></rect>
+<rect class="heat3" x="761" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 基因组学与序列分析 · 168</title></rect>
+<rect class="heat5" x="789" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 转录组与表观调控 · 1,247</title></rect>
+<rect class="heat3" x="817" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 生物医学与遗传学 · 240</title></rect>
 <rect class="heat2" x="845" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 微生物组与宏基因组 · 43</title></rect>
 <path class="axis" d="M878 411L894 427" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="901" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 蛋白质组与代谢组 · 124</title></rect>
-<rect class="heat1" x="929" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 结构生物学 · 20</title></rect>
-<rect class="heat1" x="957" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 生态学与生物多样性 · 16</title></rect>
-<rect class="heat2" x="985" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 系统与合成生物学 · 69</title></rect>
-<rect class="heat2" x="1013" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 进化与系统发育 · 33</title></rect>
-<rect class="heat3" x="1041" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 生物 AI 与机器学习 · 142</title></rect>
+<rect class="heat3" x="901" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 蛋白质组与代谢组 · 127</title></rect>
+<rect class="heat1" x="929" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 结构生物学 · 21</title></rect>
+<rect class="heat1" x="957" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 生态学与生物多样性 · 15</title></rect>
+<rect class="heat2" x="985" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 系统与合成生物学 · 72</title></rect>
+<rect class="heat2" x="1013" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 进化与系统发育 · 30</title></rect>
+<rect class="heat3" x="1041" y="406" width="26.00" height="26"><title>单细胞与空间组学 × 生物 AI 与机器学习 · 148</title></rect>
 <text class="muted" x="32" y="452" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">09</text>
 <text class="ink" x="66" y="453" font-size="16.5" text-anchor="start">蛋白质组与代谢组</text>
-<rect class="bar" x="299" y="441" width="23.68" height="12"><title>蛋白质组与代谢组</title></rect>
-<text class="ink" x="555" y="453" font-size="17" text-anchor="end" font-weight="600">3,904</text>
+<rect class="bar" x="299" y="441" width="23.76" height="12"><title>蛋白质组与代谢组</title></rect>
+<text class="ink" x="555" y="453" font-size="17" text-anchor="end" font-weight="600">3,917</text>
 <text class="muted" x="644" y="453" font-size="16" text-anchor="end">4.9%</text>
 <text class="muted" x="914" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">09</text>
-<rect class="heat5" x="677" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 生物信息基础设施 · 1,008</title></rect>
-<rect class="heat4" x="705" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 综合、教育与实验室工具 · 267</title></rect>
-<rect class="heat1" x="733" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 生物影像与神经科学 · 17</title></rect>
-<rect class="heat3" x="761" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 基因组学与序列分析 · 142</title></rect>
-<rect class="heat4" x="789" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 转录组与表观调控 · 276</title></rect>
-<rect class="heat3" x="817" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 生物医学与遗传学 · 189</title></rect>
-<rect class="heat3" x="845" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 微生物组与宏基因组 · 141</title></rect>
-<rect class="heat3" x="873" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 单细胞与空间组学 · 124</title></rect>
+<rect class="heat5" x="677" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 生物信息基础设施 · 1,012</title></rect>
+<rect class="heat4" x="705" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 综合、教育与实验室工具 · 266</title></rect>
+<rect class="heat1" x="733" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 生物影像与神经科学 · 20</title></rect>
+<rect class="heat3" x="761" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 基因组学与序列分析 · 141</title></rect>
+<rect class="heat4" x="789" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 转录组与表观调控 · 279</title></rect>
+<rect class="heat3" x="817" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 生物医学与遗传学 · 191</title></rect>
+<rect class="heat3" x="845" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 微生物组与宏基因组 · 140</title></rect>
+<rect class="heat3" x="873" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 单细胞与空间组学 · 127</title></rect>
 <path class="axis" d="M906 439L922 455" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat3" x="929" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 结构生物学 · 154</title></rect>
-<rect class="heat1" x="957" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 生态学与生物多样性 · 24</title></rect>
-<rect class="heat2" x="985" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 系统与合成生物学 · 99</title></rect>
+<rect class="heat3" x="929" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 结构生物学 · 155</title></rect>
+<rect class="heat2" x="957" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 生态学与生物多样性 · 25</title></rect>
+<rect class="heat3" x="985" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 系统与合成生物学 · 103</title></rect>
 <rect class="heat1" x="1013" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 进化与系统发育 · 19</title></rect>
-<rect class="heat2" x="1041" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 生物 AI 与机器学习 · 90</title></rect>
+<rect class="heat2" x="1041" y="434" width="26.00" height="26"><title>蛋白质组与代谢组 × 生物 AI 与机器学习 · 88</title></rect>
 <text class="muted" x="32" y="480" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
 <text class="ink" x="66" y="481" font-size="16.5" text-anchor="start">结构生物学</text>
-<rect class="bar" x="299" y="469" width="23.51" height="12"><title>结构生物学</title></rect>
-<text class="ink" x="555" y="481" font-size="17" text-anchor="end" font-weight="600">3,876</text>
-<text class="muted" x="644" y="481" font-size="16" text-anchor="end">4.8%</text>
+<rect class="bar" x="299" y="469" width="23.58" height="12"><title>结构生物学</title></rect>
+<text class="ink" x="555" y="481" font-size="17" text-anchor="end" font-weight="600">3,886</text>
+<text class="muted" x="644" y="481" font-size="16" text-anchor="end">4.9%</text>
 <text class="muted" x="942" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">10</text>
-<rect class="heat5" x="677" y="462" width="26.00" height="26"><title>结构生物学 × 生物信息基础设施 · 857</title></rect>
+<rect class="heat5" x="677" y="462" width="26.00" height="26"><title>结构生物学 × 生物信息基础设施 · 861</title></rect>
 <rect class="heat4" x="705" y="462" width="26.00" height="26"><title>结构生物学 × 综合、教育与实验室工具 · 372</title></rect>
-<rect class="heat3" x="733" y="462" width="26.00" height="26"><title>结构生物学 × 生物影像与神经科学 · 112</title></rect>
-<rect class="heat3" x="761" y="462" width="26.00" height="26"><title>结构生物学 × 基因组学与序列分析 · 118</title></rect>
-<rect class="heat3" x="789" y="462" width="26.00" height="26"><title>结构生物学 × 转录组与表观调控 · 113</title></rect>
-<rect class="heat3" x="817" y="462" width="26.00" height="26"><title>结构生物学 × 生物医学与遗传学 · 228</title></rect>
+<rect class="heat3" x="733" y="462" width="26.00" height="26"><title>结构生物学 × 生物影像与神经科学 · 116</title></rect>
+<rect class="heat3" x="761" y="462" width="26.00" height="26"><title>结构生物学 × 基因组学与序列分析 · 123</title></rect>
+<rect class="heat3" x="789" y="462" width="26.00" height="26"><title>结构生物学 × 转录组与表观调控 · 112</title></rect>
+<rect class="heat3" x="817" y="462" width="26.00" height="26"><title>结构生物学 × 生物医学与遗传学 · 231</title></rect>
 <rect class="heat1" x="845" y="462" width="26.00" height="26"><title>结构生物学 × 微生物组与宏基因组 · 24</title></rect>
-<rect class="heat1" x="873" y="462" width="26.00" height="26"><title>结构生物学 × 单细胞与空间组学 · 20</title></rect>
-<rect class="heat3" x="901" y="462" width="26.00" height="26"><title>结构生物学 × 蛋白质组与代谢组 · 154</title></rect>
+<rect class="heat1" x="873" y="462" width="26.00" height="26"><title>结构生物学 × 单细胞与空间组学 · 21</title></rect>
+<rect class="heat3" x="901" y="462" width="26.00" height="26"><title>结构生物学 × 蛋白质组与代谢组 · 155</title></rect>
 <path class="axis" d="M934 467L950 483" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat1" x="957" y="462" width="26.00" height="26"><title>结构生物学 × 生态学与生物多样性 · 9</title></rect>
-<rect class="heat2" x="985" y="462" width="26.00" height="26"><title>结构生物学 × 系统与合成生物学 · 75</title></rect>
-<rect class="heat1" x="1013" y="462" width="26.00" height="26"><title>结构生物学 × 进化与系统发育 · 23</title></rect>
-<rect class="heat3" x="1041" y="462" width="26.00" height="26"><title>结构生物学 × 生物 AI 与机器学习 · 161</title></rect>
+<rect class="heat1" x="957" y="462" width="26.00" height="26"><title>结构生物学 × 生态学与生物多样性 · 8</title></rect>
+<rect class="heat2" x="985" y="462" width="26.00" height="26"><title>结构生物学 × 系统与合成生物学 · 78</title></rect>
+<rect class="heat1" x="1013" y="462" width="26.00" height="26"><title>结构生物学 × 进化与系统发育 · 24</title></rect>
+<rect class="heat3" x="1041" y="462" width="26.00" height="26"><title>结构生物学 × 生物 AI 与机器学习 · 163</title></rect>
 <text class="muted" x="32" y="508" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">11</text>
 <text class="ink" x="66" y="509" font-size="16.5" text-anchor="start">生态学与生物多样性</text>
-<rect class="bar" x="299" y="497" width="19.75" height="12"><title>生态学与生物多样性</title></rect>
-<text class="ink" x="555" y="509" font-size="17" text-anchor="end" font-weight="600">3,256</text>
-<text class="muted" x="644" y="509" font-size="16" text-anchor="end">4.1%</text>
+<rect class="bar" x="299" y="497" width="19.61" height="12"><title>生态学与生物多样性</title></rect>
+<text class="ink" x="555" y="509" font-size="17" text-anchor="end" font-weight="600">3,232</text>
+<text class="muted" x="644" y="509" font-size="16" text-anchor="end">4.0%</text>
 <text class="muted" x="970" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">11</text>
-<rect class="heat4" x="677" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 生物信息基础设施 · 367</title></rect>
-<rect class="heat4" x="705" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 综合、教育与实验室工具 · 452</title></rect>
-<rect class="heat2" x="733" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 生物影像与神经科学 · 95</title></rect>
-<rect class="heat2" x="761" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 基因组学与序列分析 · 50</title></rect>
-<rect class="heat2" x="789" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 转录组与表观调控 · 40</title></rect>
+<rect class="heat4" x="677" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 生物信息基础设施 · 362</title></rect>
+<rect class="heat4" x="705" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 综合、教育与实验室工具 · 454</title></rect>
+<rect class="heat2" x="733" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 生物影像与神经科学 · 96</title></rect>
+<rect class="heat2" x="761" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 基因组学与序列分析 · 49</title></rect>
+<rect class="heat2" x="789" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 转录组与表观调控 · 42</title></rect>
 <rect class="heat2" x="817" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 生物医学与遗传学 · 50</title></rect>
-<rect class="heat3" x="845" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 微生物组与宏基因组 · 168</title></rect>
-<rect class="heat1" x="873" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 单细胞与空间组学 · 16</title></rect>
-<rect class="heat1" x="901" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 蛋白质组与代谢组 · 24</title></rect>
-<rect class="heat1" x="929" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 结构生物学 · 9</title></rect>
+<rect class="heat3" x="845" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 微生物组与宏基因组 · 166</title></rect>
+<rect class="heat1" x="873" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 单细胞与空间组学 · 15</title></rect>
+<rect class="heat2" x="901" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 蛋白质组与代谢组 · 25</title></rect>
+<rect class="heat1" x="929" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 结构生物学 · 8</title></rect>
 <path class="axis" d="M962 495L978 511" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat1" x="985" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 系统与合成生物学 · 22</title></rect>
-<rect class="heat2" x="1013" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 进化与系统发育 · 98</title></rect>
-<rect class="heat2" x="1041" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 生物 AI 与机器学习 · 74</title></rect>
+<rect class="heat2" x="1013" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 进化与系统发育 · 99</title></rect>
+<rect class="heat2" x="1041" y="490" width="26.00" height="26"><title>生态学与生物多样性 × 生物 AI 与机器学习 · 75</title></rect>
 <text class="muted" x="32" y="536" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">12</text>
 <text class="ink" x="66" y="537" font-size="16.5" text-anchor="start">系统与合成生物学</text>
-<rect class="bar" x="299" y="525" width="18.24" height="12"><title>系统与合成生物学</title></rect>
-<text class="ink" x="555" y="537" font-size="17" text-anchor="end" font-weight="600">3,007</text>
+<rect class="bar" x="299" y="525" width="18.32" height="12"><title>系统与合成生物学</title></rect>
+<text class="ink" x="555" y="537" font-size="17" text-anchor="end" font-weight="600">3,020</text>
 <text class="muted" x="644" y="537" font-size="16" text-anchor="end">3.8%</text>
 <text class="muted" x="998" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">12</text>
-<rect class="heat5" x="677" y="518" width="26.00" height="26"><title>系统与合成生物学 × 生物信息基础设施 · 673</title></rect>
-<rect class="heat4" x="705" y="518" width="26.00" height="26"><title>系统与合成生物学 × 综合、教育与实验室工具 · 374</title></rect>
-<rect class="heat2" x="733" y="518" width="26.00" height="26"><title>系统与合成生物学 × 生物影像与神经科学 · 80</title></rect>
-<rect class="heat2" x="761" y="518" width="26.00" height="26"><title>系统与合成生物学 × 基因组学与序列分析 · 65</title></rect>
-<rect class="heat3" x="789" y="518" width="26.00" height="26"><title>系统与合成生物学 × 转录组与表观调控 · 193</title></rect>
-<rect class="heat3" x="817" y="518" width="26.00" height="26"><title>系统与合成生物学 × 生物医学与遗传学 · 127</title></rect>
-<rect class="heat2" x="845" y="518" width="26.00" height="26"><title>系统与合成生物学 × 微生物组与宏基因组 · 91</title></rect>
-<rect class="heat2" x="873" y="518" width="26.00" height="26"><title>系统与合成生物学 × 单细胞与空间组学 · 69</title></rect>
-<rect class="heat2" x="901" y="518" width="26.00" height="26"><title>系统与合成生物学 × 蛋白质组与代谢组 · 99</title></rect>
-<rect class="heat2" x="929" y="518" width="26.00" height="26"><title>系统与合成生物学 × 结构生物学 · 75</title></rect>
+<rect class="heat5" x="677" y="518" width="26.00" height="26"><title>系统与合成生物学 × 生物信息基础设施 · 676</title></rect>
+<rect class="heat4" x="705" y="518" width="26.00" height="26"><title>系统与合成生物学 × 综合、教育与实验室工具 · 379</title></rect>
+<rect class="heat2" x="733" y="518" width="26.00" height="26"><title>系统与合成生物学 × 生物影像与神经科学 · 77</title></rect>
+<rect class="heat2" x="761" y="518" width="26.00" height="26"><title>系统与合成生物学 × 基因组学与序列分析 · 68</title></rect>
+<rect class="heat3" x="789" y="518" width="26.00" height="26"><title>系统与合成生物学 × 转录组与表观调控 · 196</title></rect>
+<rect class="heat3" x="817" y="518" width="26.00" height="26"><title>系统与合成生物学 × 生物医学与遗传学 · 129</title></rect>
+<rect class="heat2" x="845" y="518" width="26.00" height="26"><title>系统与合成生物学 × 微生物组与宏基因组 · 85</title></rect>
+<rect class="heat2" x="873" y="518" width="26.00" height="26"><title>系统与合成生物学 × 单细胞与空间组学 · 72</title></rect>
+<rect class="heat3" x="901" y="518" width="26.00" height="26"><title>系统与合成生物学 × 蛋白质组与代谢组 · 103</title></rect>
+<rect class="heat2" x="929" y="518" width="26.00" height="26"><title>系统与合成生物学 × 结构生物学 · 78</title></rect>
 <rect class="heat1" x="957" y="518" width="26.00" height="26"><title>系统与合成生物学 × 生态学与生物多样性 · 22</title></rect>
 <path class="axis" d="M990 523L1006 539" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <rect class="heat2" x="1013" y="518" width="26.00" height="26"><title>系统与合成生物学 × 进化与系统发育 · 25</title></rect>
-<rect class="heat2" x="1041" y="518" width="26.00" height="26"><title>系统与合成生物学 × 生物 AI 与机器学习 · 41</title></rect>
+<rect class="heat2" x="1041" y="518" width="26.00" height="26"><title>系统与合成生物学 × 生物 AI 与机器学习 · 44</title></rect>
 <text class="muted" x="32" y="564" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
 <text class="ink" x="66" y="565" font-size="16.5" text-anchor="start">进化与系统发育</text>
-<rect class="bar" x="299" y="553" width="18.01" height="12"><title>进化与系统发育</title></rect>
-<text class="ink" x="555" y="565" font-size="17" text-anchor="end" font-weight="600">2,968</text>
+<rect class="bar" x="299" y="553" width="18.07" height="12"><title>进化与系统发育</title></rect>
+<text class="ink" x="555" y="565" font-size="17" text-anchor="end" font-weight="600">2,979</text>
 <text class="muted" x="644" y="565" font-size="16" text-anchor="end">3.7%</text>
 <text class="muted" x="1026" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">13</text>
-<rect class="heat5" x="677" y="546" width="26.00" height="26"><title>进化与系统发育 × 生物信息基础设施 · 746</title></rect>
-<rect class="heat3" x="705" y="546" width="26.00" height="26"><title>进化与系统发育 × 综合、教育与实验室工具 · 198</title></rect>
+<rect class="heat5" x="677" y="546" width="26.00" height="26"><title>进化与系统发育 × 生物信息基础设施 · 745</title></rect>
+<rect class="heat3" x="705" y="546" width="26.00" height="26"><title>进化与系统发育 × 综合、教育与实验室工具 · 199</title></rect>
 <rect class="heat2" x="733" y="546" width="26.00" height="26"><title>进化与系统发育 × 生物影像与神经科学 · 25</title></rect>
 <rect class="heat4" x="761" y="546" width="26.00" height="26"><title>进化与系统发育 × 基因组学与序列分析 · 269</title></rect>
-<rect class="heat2" x="789" y="546" width="26.00" height="26"><title>进化与系统发育 × 转录组与表观调控 · 49</title></rect>
-<rect class="heat3" x="817" y="546" width="26.00" height="26"><title>进化与系统发育 × 生物医学与遗传学 · 159</title></rect>
-<rect class="heat3" x="845" y="546" width="26.00" height="26"><title>进化与系统发育 × 微生物组与宏基因组 · 247</title></rect>
-<rect class="heat2" x="873" y="546" width="26.00" height="26"><title>进化与系统发育 × 单细胞与空间组学 · 33</title></rect>
+<rect class="heat2" x="789" y="546" width="26.00" height="26"><title>进化与系统发育 × 转录组与表观调控 · 48</title></rect>
+<rect class="heat3" x="817" y="546" width="26.00" height="26"><title>进化与系统发育 × 生物医学与遗传学 · 160</title></rect>
+<rect class="heat3" x="845" y="546" width="26.00" height="26"><title>进化与系统发育 × 微生物组与宏基因组 · 249</title></rect>
+<rect class="heat2" x="873" y="546" width="26.00" height="26"><title>进化与系统发育 × 单细胞与空间组学 · 30</title></rect>
 <rect class="heat1" x="901" y="546" width="26.00" height="26"><title>进化与系统发育 × 蛋白质组与代谢组 · 19</title></rect>
-<rect class="heat1" x="929" y="546" width="26.00" height="26"><title>进化与系统发育 × 结构生物学 · 23</title></rect>
-<rect class="heat2" x="957" y="546" width="26.00" height="26"><title>进化与系统发育 × 生态学与生物多样性 · 98</title></rect>
+<rect class="heat1" x="929" y="546" width="26.00" height="26"><title>进化与系统发育 × 结构生物学 · 24</title></rect>
+<rect class="heat2" x="957" y="546" width="26.00" height="26"><title>进化与系统发育 × 生态学与生物多样性 · 99</title></rect>
 <rect class="heat2" x="985" y="546" width="26.00" height="26"><title>进化与系统发育 × 系统与合成生物学 · 25</title></rect>
 <path class="axis" d="M1018 551L1034 567" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<rect class="heat2" x="1041" y="546" width="26.00" height="26"><title>进化与系统发育 × 生物 AI 与机器学习 · 28</title></rect>
+<rect class="heat2" x="1041" y="546" width="26.00" height="26"><title>进化与系统发育 × 生物 AI 与机器学习 · 29</title></rect>
 <text class="muted" x="32" y="592" font-size="14" text-anchor="start" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
 <text class="ink" x="66" y="593" font-size="16.5" text-anchor="start">生物 AI 与机器学习</text>
-<rect class="bar" x="299" y="581" width="16.02" height="12"><title>生物 AI 与机器学习</title></rect>
-<text class="ink" x="555" y="593" font-size="17" text-anchor="end" font-weight="600">2,641</text>
+<rect class="bar" x="299" y="581" width="16.20" height="12"><title>生物 AI 与机器学习</title></rect>
+<text class="ink" x="555" y="593" font-size="17" text-anchor="end" font-weight="600">2,670</text>
 <text class="muted" x="644" y="593" font-size="16" text-anchor="end">3.3%</text>
 <text class="muted" x="1054" y="191" font-size="14" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace">14</text>
-<rect class="heat4" x="677" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 生物信息基础设施 · 443</title></rect>
-<rect class="heat4" x="705" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 综合、教育与实验室工具 · 341</title></rect>
-<rect class="heat3" x="733" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 生物影像与神经科学 · 237</title></rect>
+<rect class="heat4" x="677" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 生物信息基础设施 · 447</title></rect>
+<rect class="heat4" x="705" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 综合、教育与实验室工具 · 352</title></rect>
+<rect class="heat3" x="733" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 生物影像与神经科学 · 236</title></rect>
 <rect class="heat2" x="761" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 基因组学与序列分析 · 52</title></rect>
-<rect class="heat2" x="789" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 转录组与表观调控 · 85</title></rect>
-<rect class="heat3" x="817" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 生物医学与遗传学 · 169</title></rect>
-<rect class="heat2" x="845" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 微生物组与宏基因组 · 65</title></rect>
-<rect class="heat3" x="873" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 单细胞与空间组学 · 142</title></rect>
-<rect class="heat2" x="901" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 蛋白质组与代谢组 · 90</title></rect>
-<rect class="heat3" x="929" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 结构生物学 · 161</title></rect>
-<rect class="heat2" x="957" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 生态学与生物多样性 · 74</title></rect>
-<rect class="heat2" x="985" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 系统与合成生物学 · 41</title></rect>
-<rect class="heat2" x="1013" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 进化与系统发育 · 28</title></rect>
+<rect class="heat2" x="789" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 转录组与表观调控 · 86</title></rect>
+<rect class="heat3" x="817" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 生物医学与遗传学 · 167</title></rect>
+<rect class="heat2" x="845" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 微生物组与宏基因组 · 69</title></rect>
+<rect class="heat3" x="873" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 单细胞与空间组学 · 148</title></rect>
+<rect class="heat2" x="901" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 蛋白质组与代谢组 · 88</title></rect>
+<rect class="heat3" x="929" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 结构生物学 · 163</title></rect>
+<rect class="heat2" x="957" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 生态学与生物多样性 · 75</title></rect>
+<rect class="heat2" x="985" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 系统与合成生物学 · 44</title></rect>
+<rect class="heat2" x="1013" y="574" width="26.00" height="26"><title>生物 AI 与机器学习 × 进化与系统发育 · 29</title></rect>
 <path class="axis" d="M1046 579L1062 595" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <path class="rule" d="M32 620L1068 620" fill="none" stroke="currentColor" stroke-width="1"/>
 <text class="ink" x="32" y="651" font-size="16" text-anchor="start" font-weight="600">共同收录条数</text>
@@ -314,5 +314,5 @@
 <text class="muted" x="474" y="651" font-size="15" text-anchor="start">250–499</text>
 <rect class="heat5" x="560" y="637" width="16.00" height="16"></rect>
 <text class="muted" x="583" y="651" font-size="15" text-anchor="start">≥500</text>
-<text class="accent" x="676" y="651" font-size="16" text-anchor="start" font-weight="600">最大交集 · 01 × 04 · 3,067 条</text>
+<text class="accent" x="676" y="651" font-size="16" text-anchor="start" font-weight="600">最大交集 · 01 × 04 · 3,068 条</text>
 </svg>

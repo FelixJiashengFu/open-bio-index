@@ -1,258 +1,107 @@
 {
-  "generated_at": "2026-12-18T16:43:21Z",
-  "mode": "full",
-  "reclassified": true,
+  "generated_at": "2026-12-18T19:36:13Z",
+  "mode": "weekly",
+  "reclassified": false,
   "total_repos": 80000,
-  "github_count": 57617,
-  "non_github_count": 22383,
-  "github_before_reclassify": 115392,
-  "github_purged_count": 1216,
-  "carried_over_non_github": 0,
+  "github_count": 57513,
+  "non_github_count": 22487,
+  "github_before_reclassify": 66187,
+  "github_purged_count": 0,
+  "carried_over_non_github": 14081,
   "carried_over_purged": 0,
-  "filtered_out_count": 60731,
+  "filtered_out_count": 10717,
   "top_reject_reasons": {
-    "longtail_budget": 53110,
-    "owner_flood": 3449,
-    "non_github_no_bio_evidence": 2701,
-    "no_bio_evidence": 1000,
-    "trap:generic_ml": 110,
-    "insufficient_evidence": 95,
-    "trap:genetic algorithm": 28,
-    "awesome_non_bio": 19,
-    "trap:genetic algorithms": 16,
-    "trap:evolution api": 13,
-    "trap:evolutionary algorithm": 13,
-    "trap:evolutionary algorithms": 13,
-    "trap:evolutionary_computing": 13,
-    "trap:yolo": 13,
-    "trap:neuroevolution": 11,
-    "empty_record": 8,
-    "trap:whatsapp api": 8,
-    "trap:chatbot": 7,
-    "trap:differential evolution": 6,
-    "trap:genetic programming": 6,
-    "trap:blockchain": 5,
-    "trap:object detection": 5,
+    "longtail_budget": 8336,
+    "non_github_no_bio_evidence": 1909,
+    "owner_flood": 338,
+    "trap:generic_ml": 40,
+    "trap:genetic algorithm": 14,
+    "trap:evolutionary algorithm": 8,
+    "trap:yolo": 7,
+    "trap:evolution api": 5,
+    "trap:evolutionary algorithms": 5,
+    "trap:evolutionary_computing": 5,
     "trap:samsung galaxy": 5,
-    "trap:evolutionary computation": 4,
-    "trap:artificial life": 3
+    "trap:whatsapp api": 5,
+    "trap:genetic algorithms": 4,
+    "journal_not_software": 3,
+    "trap:differential evolution": 3,
+    "empty_record": 2,
+    "trap:blockchain": 2,
+    "trap:game of life": 2,
+    "trap:neuroevolution": 2,
+    "trap:react components": 2,
+    "trap:agent framework": 1,
+    "trap:antivirus": 1,
+    "trap:artificial life": 1,
+    "trap:browser extension": 1,
+    "trap:cellular automaton": 1
   },
-  "top_dropped_github_samples": [
-    {
-      "full_name": "huggingface/datasets",
-      "stars": 22265,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "dagster-io/dagster",
-      "stars": 16562,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "open-mmlab/mmsegmentation",
-      "stars": 9994,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "PaddlePaddle/PaddleSeg",
-      "stars": 9424,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "mage-ai/mage-ai",
-      "stars": 8858,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "maziyarpanahi/openmed",
-      "stars": 6265,
-      "reason": "trap:generic_ml"
-    },
-    {
-      "full_name": "synthetic-sciences/openscience",
-      "stars": 4494,
-      "reason": "trap:generic_ml"
-    },
-    {
-      "full_name": "kizniche/Mycodo",
-      "stars": 3312,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "sunlabuiuc/PyHealth",
-      "stars": 1729,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "soroushchehresa/awesome-coronavirus",
-      "stars": 1573,
-      "reason": "awesome_non_bio"
-    },
-    {
-      "full_name": "patrick-llgc/Learning-Deep-Learning",
-      "stars": 1282,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "heathersherry/Knowledge-Graph-Tutorials-and-Papers",
-      "stars": 1084,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "modenaxe/awesome-biomechanics",
-      "stars": 1045,
-      "reason": "awesome_non_bio"
-    },
-    {
-      "full_name": "epam/ketcher",
-      "stars": 962,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "MolecularAI/REINVENT4",
-      "stars": 933,
-      "reason": "awesome_non_bio"
-    },
-    {
-      "full_name": "TheBrainLab/Awesome-Spiking-Neural-Networks",
-      "stars": 867,
-      "reason": "awesome_non_bio"
-    },
-    {
-      "full_name": "pracdata/awesome-open-source-data-engineering",
-      "stars": 635,
-      "reason": "awesome_non_bio"
-    },
-    {
-      "full_name": "csinva/csinva.github.io",
-      "stars": 621,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "BLAST-WarpX/warpx",
-      "stars": 517,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "theyosh/TerrariumPI",
-      "stars": 478,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "epam/Indigo",
-      "stars": 415,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "tmhglnd/mercury",
-      "stars": 382,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "Borda/pyImSegm",
-      "stars": 378,
-      "reason": "awesome_non_bio"
-    },
-    {
-      "full_name": "amanchadha/coursera-ai-for-medicine-specialization",
-      "stars": 365,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "dataplane-app/dataplane",
-      "stars": 358,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "ENHANCE-PET/MOOSE",
-      "stars": 358,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "markovmodel/PyEMMA",
-      "stars": 341,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "jiaxiaogang/HE",
-      "stars": 338,
-      "reason": "no_bio_evidence"
-    },
-    {
-      "full_name": "ucdavis/erplab",
-      "stars": 317,
-      "reason": "insufficient_evidence"
-    },
-    {
-      "full_name": "ProjectNeura/MIPCandy",
-      "stars": 295,
-      "reason": "no_bio_evidence"
-    }
-  ],
+  "top_dropped_github_samples": [],
   "hygiene": {
-    "unspecified_license_count": 33131,
-    "unspecified_license_pct": 41.41,
-    "other_language_count": 13760,
-    "other_language_pct": 17.2,
+    "unspecified_license_count": 33227,
+    "unspecified_license_pct": 41.53,
+    "other_language_count": 13816,
+    "other_language_pct": 17.27,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
     "unique_full_names": 80000
   },
   "platforms": {
-    "github": 57617,
+    "github": 57513,
     "gitlab": 201,
-    "bioconductor": 1296,
-    "conda-pypi": 5396,
-    "biotools": 7975,
-    "workflows": 3545,
+    "bioconductor": 1312,
+    "conda-pypi": 5434,
+    "biotools": 7978,
+    "workflows": 3576,
     "julia-matlab": 5,
-    "zenodo": 1882,
+    "zenodo": 1884,
     "huggingface": 1216,
-    "journals": 105,
+    "journals": 119,
     "sourceforge": 739,
     "academic-web": 23
   },
   "domains": {
-    "genomics-sequence": 9531,
-    "transcriptomics-regulation": 7527,
-    "single-cell-spatial": 4661,
-    "proteomics-metabolomics": 3904,
-    "structural-biology": 3876,
-    "evolution-phylogenetics": 2968,
-    "microbiome-metagenomics": 5086,
-    "ecology-biodiversity": 3256,
-    "systems-synthetic-biology": 3007,
-    "biomedical-genetics": 6816,
-    "imaging-neuroscience": 12116,
-    "ml-ai-biology": 2641,
-    "bioinfo-infrastructure": 25149,
-    "general-education": 17554
+    "genomics-sequence": 9557,
+    "transcriptomics-regulation": 7575,
+    "single-cell-spatial": 4745,
+    "proteomics-metabolomics": 3917,
+    "structural-biology": 3886,
+    "evolution-phylogenetics": 2979,
+    "microbiome-metagenomics": 5075,
+    "ecology-biodiversity": 3232,
+    "systems-synthetic-biology": 3020,
+    "biomedical-genetics": 6792,
+    "imaging-neuroscience": 12075,
+    "ml-ai-biology": 2670,
+    "bioinfo-infrastructure": 25240,
+    "general-education": 17433
   },
   "thinnest_subcategories": [
     {
       "id": "bio-foundation-models",
-      "count": 119
+      "count": 120
     },
     {
       "id": "genomic-deep-learning",
-      "count": 119
+      "count": 121
     },
     {
       "id": "movement-telemetry",
-      "count": 141
+      "count": 142
     },
     {
       "id": "trajectory-velocity",
-      "count": 191
+      "count": 193
     },
     {
       "id": "tree-visualization",
-      "count": 194
+      "count": 199
     },
     {
       "id": "phylodynamics",
-      "count": 242
+      "count": 240
     },
     {
       "id": "binning-mags",
@@ -260,16 +109,16 @@
     },
     {
       "id": "cytometry",
-      "count": 257
+      "count": 253
     },
     {
       "id": "species-distribution",
-      "count": 282
+      "count": 279
     },
     {
       "id": "behavior-pose",
-      "count": 283
+      "count": 280
     }
   ],
-  "repos_json_bytes": 26044158
+  "repos_json_bytes": 24154057
 }
