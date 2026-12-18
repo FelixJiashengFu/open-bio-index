@@ -233,8 +233,15 @@ def main() -> int:
     if bad_homepages:
         fail(f"Found {len(bad_homepages)} malformed homepages: {bad_homepages[:10]}")
     lic_names = [str(x.get("name") or "") for x in (meta.get("licenses") or []) if x.get("name")]
-    if len(lic_names) != len({n.lower() for n in lic_names}):
-        fail(f"Case-duplicate licenses in meta.json: {lic_names}")
+    lic_seen: dict[str, str] = {}
+    lic_dupes = []
+    for n in lic_names:
+        if n.lower() in lic_seen:
+            lic_dupes.append((lic_seen[n.lower()], n))
+        else:
+            lic_seen[n.lower()] = n
+    if lic_dupes:
+        fail(f"Case-duplicate licenses in meta.json: {lic_dupes[:20]}")
     lang_names = [str(x.get("name") or "") for x in (meta.get("languages") or []) if x.get("name")]
     if len(lang_names) != len({n.lower() for n in lang_names}) or "FORTRAN" in lang_names:
         fail(f"Case-duplicate or non-canonical language names: {lang_names[:20]}")

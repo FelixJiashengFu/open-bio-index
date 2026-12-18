@@ -1021,9 +1021,15 @@ def build_outputs(
     filtered_out = 0
     reject_reasons: dict[str, int] = {}
 
+    # A curated seed that GitHub renamed or transferred is stored under its new slug, so look it up both ways
+    seeds_by_key = dict(seeds_map)
+    for old_key, new_key in state.aliases.items():
+        if old_key in seeds_map and new_key not in seeds_by_key:
+            seeds_by_key[new_key] = seeds_map[old_key]
+
     for key, repo in state.repos.items():
         sigs = state.signals.get(key, set())
-        seed_entry = seeds_map.get(key)
+        seed_entry = seeds_by_key.get(key)
         accepted, rel_score, reason = score_biology_relevance(repo, sigs, seed_entry=seed_entry, bio_orgs=bio_orgs)
         if not accepted:
             filtered_out += 1

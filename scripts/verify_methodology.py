@@ -344,8 +344,16 @@ def main() -> int:
     )
 
     # 20. 100% seed recall & flagship benchmark verification
-    all_seed_hits = sum(1 for s in seeds if s["repo"].lower() in seen_names)
-    bench_missing = [b for b in BENCHMARK_TOOLS if b.lower() not in seen_names]
+    # A seed or benchmark that GitHub renamed or transferred is indexed under its new slug
+    aliases_path = ROOT / ".cache" / "gh_aliases.json"
+    gh_aliases = json.loads(aliases_path.read_text(encoding="utf-8")) if aliases_path.exists() else {}
+
+    def indexed(slug: str) -> bool:
+        k = slug.lower()
+        return k in seen_names or gh_aliases.get(k) in seen_names
+
+    all_seed_hits = sum(1 for s in seeds if indexed(s["repo"]))
+    bench_missing = [b for b in BENCHMARK_TOOLS if not indexed(b)]
     check(
         20,
         f">=95% seed recall & {len(BENCHMARK_TOOLS)} flagship benchmarks",

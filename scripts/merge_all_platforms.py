@@ -606,6 +606,10 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
     # Load GitHub & non-GitHub seeds maps (for seed signal verification and classification guarantees)
     gh_seeds_list = _load_json_list(DATA_DIR / "seeds.json")
     gh_seeds_map = {str(s.get("repo") or "").lower(): s for s in gh_seeds_list if s.get("repo")}
+    # A seed that GitHub renamed or transferred is indexed under its new slug (qiime2/qiime2 -> rachis-org/rachis)
+    for old_slug, new_slug in load_gh_aliases().items():
+        if old_slug in gh_seeds_map and new_slug not in gh_seeds_map:
+            gh_seeds_map[new_slug] = gh_seeds_map[old_slug]
     for sk in gh_seeds_map:
         if sk in gh_records:
             gh_records[sk]["src_mask"] |= SOURCE_BIT["seed"]
@@ -1092,22 +1096,25 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
     plat_counts = [0] * len(PLATFORMS)
     channel_stats = {s: 0 for s in SOURCES}
 
-    # Free-text registries spell the same language differently ("OpenFOAM" / "openfoam"): fold case
-    # variants onto the spelling most records use, so meta.languages has one entry per language
-    casing_votes: dict[str, dict[str, int]] = {}
-    for r in verified_records:
-        lang = r["language"] or "Other"
-        votes = casing_votes.setdefault(lang.lower(), {})
-        votes[lang] = votes.get(lang, 0) + 1
-    canonical_casing = {
-        low: sorted(votes.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] for low, votes in casing_votes.items()
-    }
+    # Free-text registries spell the same language or license differently ("Nextflow" / "nextflow",
+    # "polyform-noncommercial-1.0.0" / "PolyForm-Noncommercial-1.0.0"): fold case variants onto the
+    # spelling most records use, so meta.languages and meta.licenses have one entry per value
+    def fold_casing(field: str, default: str) -> dict[str, str]:
+        votes_by_key: dict[str, dict[str, int]] = {}
+        for rec in verified_records:
+            val = rec[field] or default
+            votes = votes_by_key.setdefault(val.lower(), {})
+            votes[val] = votes.get(val, 0) + 1
+        return {low: sorted(v.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] for low, v in votes_by_key.items()}
 
+    canonical_casing = fold_casing("language", "Other")
+    canonical_license = fold_casing("license", "")
     for r in verified_records:
         lang = canonical_casing[(r["language"] or "Other").lower()]
         r["language"] = lang
         lang_counts[lang] = lang_counts.get(lang, 0) + 1
-        lic = r["license"] or ""
+        lic = canonical_license[(r["license"] or "").lower()]
+        r["license"] = lic
         lic_counts[lic] = lic_counts.get(lic, 0) + 1
         for di in range(len(DOMAINS)):
             if r["dom_mask"] & (1 << di):
