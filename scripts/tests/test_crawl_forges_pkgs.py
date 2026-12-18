@@ -26,32 +26,32 @@ class CrawlForgesTests(unittest.TestCase):
 
     def test_gitlab_com_filters_unstarred_and_traps(self):
         page = [
-            {"path_with_namespace": "QEF/q-e", "description": "Quantum ESPRESSO electronic structure", "star_count": 300, "forks_count": 200},
+            {"path_with_namespace": "sbt/miniasm", "description": "Long-read genome assembler", "star_count": 300, "forks_count": 200},
             {"path_with_namespace": "me/empty", "description": "scratch", "star_count": 0, "forks_count": 0},
-            {"path_with_namespace": "x/the-quantum-ad-list", "description": "Quantum Ad-List ad blocking", "star_count": 5, "forks_count": 1},
+            {"path_with_namespace": "x/the-genome-ad-list", "description": "Genome Ad-List ad blocking", "star_count": 5, "forks_count": 1},
         ]
-        with mock.patch.object(cfp, "GITLAB_COM_TOPICS", ["physics"]), \
+        with mock.patch.object(cfp, "GITLAB_COM_TOPICS", ["genomics"]), \
              mock.patch.object(cfp, "http_get_json", return_value=page):
             recs = cfp.crawl_gitlab_com("weekly")
-        self.assertEqual([r["full_name"] for r in recs], ["gitlab:QEF/q-e"])
+        self.assertEqual([r["full_name"] for r in recs], ["gitlab:sbt/miniasm"])
 
     def test_sourceforge_directory_parsing(self):
         block = (
             '<li itemprop="itemListElement" class="project-oss  ">'
-            '<a href="/projects/elk/" class="result-heading-title"><h3>Elk</h3></a>'
-            '<p class="subtitle">All-electron full-potential LAPW code</p>'
-            '<div class="description">Elk computes electronic structure of crystalline solids.</div>'
+            '<a href="/projects/mothur/" class="result-heading-title"><h3>Mothur</h3></a>'
+            '<p class="subtitle">Microbial community analysis</p>'
+            '<div class="description">Mothur analyzes 16S rRNA amplicon sequences from microbial communities.</div>'
             '<span class="count">1,234 weekly downloads</span>'
             '</li>'
         )
-        with mock.patch.object(cfp, "SOURCEFORGE_DIRS", {"physics": 1}), \
+        with mock.patch.object(cfp, "SOURCEFORGE_DIRS", {"bioinformatics": 1}), \
              mock.patch.object(cfp, "http_get_text", return_value=f"<ul>{block}</ul>"):
             recs = cfp.crawl_sourceforge("full")
-        self.assertEqual(recs[0]["id"], "sf:elk")
+        self.assertEqual(recs[0]["id"], "sf:mothur")
         self.assertEqual(recs[0]["platform"], "sourceforge")
-        self.assertEqual(recs[0]["full_name"], "sf:Elk")
+        self.assertEqual(recs[0]["full_name"], "sf:Mothur")
         self.assertEqual(recs[0]["downloads"], 1234)
-        self.assertIn("crystalline", recs[0]["description"])
+        self.assertIn("16S rRNA", recs[0]["description"])
 
 
 if __name__ == "__main__":

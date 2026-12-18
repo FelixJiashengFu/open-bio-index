@@ -108,14 +108,14 @@ class NormalizersTests(unittest.TestCase):
 
     def test_language_context_inference(self):
         self.assertEqual(normalize_language("", install_cmd="install.packages(\"FITSio\")"), "R")
-        self.assertEqual(normalize_language("", install_cmd="pip install uproot"), "Python")
+        self.assertEqual(normalize_language("", install_cmd="pip install pysam"), "Python")
         self.assertEqual(normalize_language("", install_cmd="cargo add hepmc3"), "Rust")
         self.assertEqual(normalize_language("", install_cmd="npm install astronomy-engine"), "JavaScript")
         self.assertEqual(normalize_language("", install_cmd="julia -e 'using Pkg; Pkg.add(\"ITensors\")'"), "Julia")
         self.assertEqual(normalize_language("", url="https://juliahub.com/ui/Packages/General/ITensors"), "Julia")
         self.assertEqual(normalize_language("", url="https://pypi.org/project/pyhf/"), "Python")
-        self.assertEqual(normalize_language("", topics=["physics", "fortran"]), "Fortran")
-        self.assertEqual(normalize_language("", topics=["physics"]), "Other")
+        self.assertEqual(normalize_language("", topics=["genomics", "fortran"]), "Fortran")
+        self.assertEqual(normalize_language("", topics=["genomics"]), "Other")
 
     def test_homepage_sanitization(self):
         self.assertEqual(normalize_homepage("www.k-dense.ai"), "https://www.k-dense.ai")
@@ -133,8 +133,8 @@ class NormalizersTests(unittest.TestCase):
 
     def test_extract_github_slug_and_doi_and_normalize_url(self):
         self.assertEqual(extract_github_slug("https://github.com/PySCF/pyscf.git"), "pyscf/pyscf")
-        self.assertEqual(extract_github_slug("https://www.github.com/Qiskit/qiskit/releases/tag/v1"), "qiskit/qiskit")
-        self.assertIsNone(extract_github_slug("https://github.com/topics/physics"))
+        self.assertEqual(extract_github_slug("https://www.github.com/Bioconductor/BiocManager/releases/tag/v1"), "bioconductor/biocmanager")
+        self.assertIsNone(extract_github_slug("https://github.com/topics/genomics"))
         self.assertIsNone(extract_github_slug("https://gitlab.com/ase/ase"))
         self.assertEqual(extract_doi("https://doi.org/10.1186/S13321-024-00800-1."), "10.1186/s13321-024-00800-1")
         self.assertEqual(extract_doi("DOI: 10.1021/acs.jcim.3c00100"), "10.1021/acs.jcim.3c00100")
@@ -154,8 +154,8 @@ class GenericPageQueryTests(unittest.TestCase):
     def test_query_identified_pages_stay_distinct(self) -> None:
         from normalizers import normalize_url
 
-        a = normalize_url("https://packages.spack.io/package.html?name=py-uproot")
-        b = normalize_url("https://packages.spack.io/package.html?name=abinit&utm_source=feed")
+        a = normalize_url("https://packages.spack.io/package.html?name=py-pysam")
+        b = normalize_url("https://packages.spack.io/package.html?name=bwa&utm_source=feed")
         self.assertNotEqual(a, b)
-        self.assertEqual(b, "https://packages.spack.io/package.html?name=abinit")
+        self.assertEqual(b, "https://packages.spack.io/package.html?name=bwa")
         self.assertEqual(normalize_url("https://github.com/a/b?tab=readme"), "https://github.com/a/b")

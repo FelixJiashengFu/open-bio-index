@@ -20,34 +20,34 @@ def _pkg(name, ecosystem, **kw):
 
 class CrawlEcosystemsTests(unittest.TestCase):
     def test_ecosystems_keyword_index_maps_registries_and_filters_noise(self):
-        page = {"name": "physics", "packages": [
-            _pkg("uproot", "pypi", description="ROOT I/O in pure Python and NumPy", repository_url="https://github.com/scikit-hep/uproot5",
-                 downloads=900000, keywords_array=["hep", "root"],
+        page = {"name": "genomics", "packages": [
+            _pkg("pysam", "pypi", description="Python interface to SAMtools and htslib", repository_url="https://github.com/pysam-developers/pysam",
+                 downloads=900000, keywords_array=["bam", "htslib"],
                  repo_metadata={"stargazers_count": 260, "forks_count": 80, "language": "Python"}),
-            _pkg("ITensors", "julia", description="Tensor network library", repository_url="https://github.com/ITensor/ITensors.jl"),
+            _pkg("BioSequences", "julia", description="Biological sequences for Julia", repository_url="https://github.com/BioJulia/BioSequences.jl"),
             _pkg("placeholder", "pypi"),
-            _pkg("wp-physics-theme", "npm", description="WordPress theme", downloads=500),
+            _pkg("wp-genomics-theme", "npm", description="WordPress theme", downloads=500),
             _pkg("some-hf-model", "huggingface", description="model", downloads=999),
         ]}
 
         def fake_json(url, **kw):
-            return page if "keywords/physics?" in url and "page=1" in url else {"packages": []}
+            return page if "keywords/genomics?" in url and "page=1" in url else {"packages": []}
 
-        with mock.patch.object(eco, "ECOSYSTEM_KEYWORDS", ["physics"]), \
+        with mock.patch.object(eco, "ECOSYSTEM_KEYWORDS", ["genomics"]), \
              mock.patch.object(eco, "http_get_json", side_effect=fake_json):
             recs = eco.crawl_ecosystems("weekly")
         by_id = {r["id"]: r for r in recs}
-        self.assertIn("pypi:uproot", by_id)
-        self.assertIn("julia:itensors", by_id)
+        self.assertIn("pypi:pysam", by_id)
+        self.assertIn("julia:biosequences", by_id)
         self.assertNotIn("pypi:placeholder", by_id)
-        self.assertNotIn("npm:wp-physics-theme", by_id)
+        self.assertNotIn("npm:wp-genomics-theme", by_id)
         self.assertFalse(any(r["id"].startswith("huggingface:") for r in recs))
-        up = by_id["pypi:uproot"]
+        up = by_id["pypi:pysam"]
         self.assertEqual(up["platform"], "conda-pypi")
         self.assertEqual(up["source"], "pypi")
-        self.assertEqual(up["github_url"], "https://github.com/scikit-hep/uproot5")
-        self.assertEqual(up["install_cmd"], "pip install uproot")
-        self.assertEqual(by_id["julia:itensors"]["platform"], "julia-matlab")
+        self.assertEqual(up["github_url"], "https://github.com/pysam-developers/pysam")
+        self.assertEqual(up["install_cmd"], "pip install pysam")
+        self.assertEqual(by_id["julia:biosequences"]["platform"], "julia-matlab")
 
     def test_spack_filter_keeps_biology_codes_only(self):
         pkgs = [
@@ -64,21 +64,21 @@ class CrawlEcosystemsTests(unittest.TestCase):
 
     def test_debian_blend_task_page_parsing(self):
         html = (
-            '<table class="project" summary="root-system">'
-            '<div class="pkgdesc"><div>ROOT data analysis framework</div></div>'
-            '<span><a href="https://root.cern">Homepage</a></span>'
-            '<td colspan="2" class="project-description"><span>Object-oriented framework for large-scale HEP data analysis.</span>'
+            '<table class="project" summary="samtools">'
+            '<div class="pkgdesc"><div>Processing sequence alignments in SAM and BAM formats</div></div>'
+            '<span><a href="https://www.htslib.org">Homepage</a></span>'
+            '<td colspan="2" class="project-description"><span>Utilities for manipulating alignments in the SAM format.</span>'
             '<div class="published">Please cite</div></td></table></td>'
         )
-        with mock.patch.object(eco, "DEBIAN_TASKS", [("science", "highenergy-physics")]), \
+        with mock.patch.object(eco, "DEBIAN_TASKS", [("med", "bio")]), \
              mock.patch.object(eco, "http_get_text", return_value=html):
             recs = eco.crawl_debian("full")
         self.assertEqual(len(recs), 1)
         r = recs[0]
-        self.assertEqual(r["id"], "debian:root-system")
-        self.assertEqual(r["homepage"], "https://root.cern")
-        self.assertIn("HEP data analysis", r["description"])
-        self.assertEqual(r["install_cmd"], "sudo apt install root-system")
+        self.assertEqual(r["id"], "debian:samtools")
+        self.assertEqual(r["homepage"], "https://www.htslib.org")
+        self.assertIn("SAM format", r["description"])
+        self.assertEqual(r["install_cmd"], "sudo apt install samtools")
 
     def test_matlab_connector_fails_fast_when_api_is_down(self):
         with mock.patch.object(eco, "http_get_json", side_effect=RuntimeError("HTTP 500")):

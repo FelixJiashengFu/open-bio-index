@@ -11,17 +11,17 @@ import crawl_github_bio as cgp  # noqa: E402
 def _node(slug: str, stars: int = 2500, created: str = "2014-01-01T00:00:00Z") -> dict:
     return {
         "nameWithOwner": slug,
-        "description": "ROOT I/O in pure Python and NumPy for particle physics",
+        "description": "Single-cell analysis in Python, scalable to millions of cells",
         "stargazerCount": stars,
         "forkCount": 80,
         "isArchived": False,
         "isFork": False,
         "createdAt": created,
         "pushedAt": "2026-12-01T00:00:00Z",
-        "homepageUrl": "http:/uproot.readthedocs.io",
+        "homepageUrl": "http:/scanpy.readthedocs.io",
         "primaryLanguage": {"name": "Python"},
         "licenseInfo": {"spdxId": "BSD-3-Clause"},
-        "repositoryTopics": {"nodes": [{"topic": {"name": "particle-physics"}}]},
+        "repositoryTopics": {"nodes": [{"topic": {"name": "single-cell"}}]},
         "latestRelease": {"tagName": "v5.6.0", "publishedAt": "2026-10-01T00:00:00Z"},
     }
 
@@ -32,25 +32,25 @@ class FakeGraphQLClient:
 
     def graphql(self, query: str):
         self.queries.append(query)
-        return {"data": {"r0": _node("scikit-hep/uproot5")}}
+        return {"data": {"r0": _node("scverse/scanpy")}}
 
 
 class GitHubCrawlerHardeningTests(unittest.TestCase):
     def test_valid_slug_filter_blocks_malformed_graphql_injection(self):
         client = FakeGraphQLClient()
         state = cgp.CrawlerState()
-        cgp.hydrate_slugs_graphql(client, ['bad/slug"inject', "missing-slash", "scikit-hep/uproot5"], state, default_signal="seed")
+        cgp.hydrate_slugs_graphql(client, ['bad/slug"inject', "missing-slash", "scverse/scanpy"], state, default_signal="seed")
         self.assertEqual(len(client.queries), 1)
         self.assertNotIn("inject", client.queries[0])
-        self.assertIn("scikit-hep/uproot5", state.repos)
-        self.assertEqual(state.repos["scikit-hep/uproot5"]["homepage"], "http://uproot.readthedocs.io")
+        self.assertIn("scverse/scanpy", state.repos)
+        self.assertEqual(state.repos["scverse/scanpy"]["homepage"], "http://scanpy.readthedocs.io")
 
     def test_mega_orgs_excluded_from_auto_expand(self):
         client = FakeGraphQLClient()
         state = cgp.CrawlerState()
         for idx in range(5):
-            state.add_repo({"full_name": f"microsoft/tool-{idx}", "stars": 100, "topics": ["physics"],
-                            "description": "physics simulation tool"}, "readme")
+            state.add_repo({"full_name": f"microsoft/tool-{idx}", "stars": 100, "topics": ["genomics"],
+                            "description": "genomics analysis tool"}, "readme")
         called = []
         client.request_json = lambda *a, **kw: called.append(a)
         client.graphql = lambda *a, **kw: called.append(a) or {"data": {}}
@@ -58,12 +58,12 @@ class GitHubCrawlerHardeningTests(unittest.TestCase):
         self.assertEqual(called, [])
 
     def test_extract_github_slugs_from_abstract_text(self):
-        text = ("Code at https://github.com/foo/bar-qcd. and github.com/Baz/qux_v2), see also "
-                "https://github.com/topics/physics and https://github.com/foo/bar-qcd/tree/main")
+        text = ("Code at https://github.com/foo/bar-rnaseq. and github.com/Baz/qux_v2), see also "
+                "https://github.com/topics/genomics and https://github.com/foo/bar-rnaseq/tree/main")
         slugs = cgp.extract_github_slugs(text)
-        self.assertIn("foo/bar-qcd", slugs)
+        self.assertIn("foo/bar-rnaseq", slugs)
         self.assertIn("Baz/qux_v2", slugs)
-        self.assertEqual(len([s for s in slugs if s.lower() == "foo/bar-qcd"]), 1)
+        self.assertEqual(len([s for s in slugs if s.lower() == "foo/bar-rnaseq"]), 1)
         self.assertFalse(any(s.startswith("topics/") for s in slugs))
 
     def test_parse_arxiv_feed_rejoins_wrapped_urls(self):
@@ -96,14 +96,14 @@ class GitHubCrawlerHardeningTests(unittest.TestCase):
             if "created:" not in q:
                 return 1500, [], "c1"  # whole range: over the cap
             if "2008-01-01..2016" in q or "2008-01-01..2017" in q:
-                return 600, [{"full_name": f"a/early-{len(calls)}", "stars": 3, "description": "plasma code"}], None
-            return 900, [{"full_name": f"b/late-{len(calls)}", "stars": 3, "description": "plasma code"}], None
+                return 600, [{"full_name": f"a/early-{len(calls)}", "stars": 3, "description": "phylogenetics code"}], None
+            return 900, [{"full_name": f"b/late-{len(calls)}", "stars": 3, "description": "phylogenetics code"}], None
 
         orig = cgp.run_graphql_search_all
         cgp.run_graphql_search_all = fake_search
         try:
             state = cgp.CrawlerState()
-            cgp.exhaustive_search(object(), "topic:plasma fork:false", state, "topic",
+            cgp.exhaustive_search(object(), "topic:phylogenetics fork:false", state, "topic",
                                   lo=date(2008, 1, 1), hi=date(2026, 12, 1))
         finally:
             cgp.run_graphql_search_all = orig
