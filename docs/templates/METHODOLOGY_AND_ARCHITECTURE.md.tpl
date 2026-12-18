@@ -180,7 +180,7 @@ A curated signal is a seed, a JOSS paper, a biology-org membership, or an arXiv 
 
 ## 7. Columnar bitmask encoding and client-side retrieval (`loadCatalog.ts`, `searchEngine.ts`)
 
-The browser filters all {{total}} entries instantly with no backend server. `public/data/repos.json` packs each record into a **{{fields_n}}-element tuple**. Language (`langIdx`) and license (`licIdx`) are dictionary-encoded, and `flags`, `domMask` and `srcMask` are integer bitmasks. Measured on the live catalog:
+The browser filters all {{total}} entries instantly with no backend server. `public/data/repos.json` packs each record into a **{{fields_n}}-element tuple**. Language (`langIdx`) and license (`licIdx`) are dictionary-encoded, and `flags`, `domMask` and `srcMask` are integer bitmasks. To keep the file small enough for a phone and every query fast, the merge caps the catalog at 80,000 entries (`MAX_CATALOG_ENTRIES` in [`merge_all_platforms.py`](../scripts/merge_all_platforms.py)). When the crawl finds more, it drops only GitHub repositories with 9 stars or fewer that were found by topic, README or organization search alone, weakest first. Seeds, curated lists, registry packages, papers and every non-GitHub entry are always kept. Measured on the live catalog:
 
 - Columnar `repos.json` is **`{{repos_mb}} MB`**, compared with **`{{keyed_mb}} MB`** as keyed-object JSON. That is a **{{compression}}× compression ratio** (**{{savings_pct}}% smaller**, about `{{repos_gz_mb}} MB` over gzip).
 - Client hydration ([`hydrateCatalog`](../src/data/loadCatalog.ts)) does the following:

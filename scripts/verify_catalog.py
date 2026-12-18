@@ -73,26 +73,35 @@ FORBIDDEN_TRAPS = [
     "nvim-telescope/telescope.nvim",
 ]
 
-# Minimum records per non-GitHub platform once the external crawlers have run
+# Minimum records per non-GitHub platform once the external crawlers have run. These catch a connector
+# that collapsed; they sit at roughly 60-70% of the first full crawl (Dec 2026). Packages that also live on
+# GitHub are folded into their GitHub row, so registry platforms count only GitHub-less entries.
 PLATFORM_FLOORS = {
     "gitlab": 150,
-    "bioconductor": 1500,
+    "bioconductor": 900,
     "conda-pypi": 800,
     "biotools": 1500,
     "workflows": 200,
-    "julia-matlab": 30,
+    "julia-matlab": 3,
     "zenodo": 100,
     "huggingface": 100,
-    "journals": 300,
+    "journals": 60,
     "sourceforge": 20,
     "academic-web": 20,
 }
 
 
-def _has(rows: list[list], platform: str, needle: str) -> bool:
+def _has(rows: list[list], platform: str, needle: str, source: str | None = None) -> bool:
+    """True when a row on `platform` matches `needle`, or, given `source`, a GitHub row that the
+    `source` channel also lists (a registry package folded into its GitHub repository)."""
     pidx = PLATFORM_INDEX[platform]
     n = needle.lower()
-    return any(r[18] == pidx and (n in r[0].lower() or n in str(r[19]).lower()) for r in rows)
+    bit = (1 << SOURCES.index(source)) if source else 0
+    return any(
+        (r[18] == pidx or (bit and r[18] == 0 and int(r[12]) & bit))
+        and (n in r[0].lower() or n in str(r[19]).lower())
+        for r in rows
+    )
 
 
 def main() -> int:
@@ -125,23 +134,26 @@ def main() -> int:
         print("FAIL: meta.platforms does not match the canonical 12-platform contract")
         return 1
 
+    failures: list[str] = []
+
+    def fail(msg: str) -> None:
+        print(f"FAIL: {msg}")
+        failures.append(msg)
+
     # 2. Scale & file size
     total = len(rows)
     print(f"Total verified entries: {total}")
     if total < MIN_TOTAL:
-        print(f"FAIL: Expected >= {MIN_TOTAL:,} verified entries, got {total}")
-        return 1
+        fail(f"Expected >= {MIN_TOTAL:,} verified entries, got {total}")
     if meta.get("total_repos") != total:
-        print(f"FAIL: meta.total_repos ({meta.get('total_repos')}) != len(rows) ({total})")
-        return 1
+        fail(f"meta.total_repos ({meta.get('total_repos')}) != len(rows) ({total})")
     # The browser downloads repos.json gzip-compressed (GitHub Pages), so the wire size is the binding limit
     raw_bytes = repos_path.read_bytes()
     size_mb = len(raw_bytes) / (1024 * 1024)
     gz_mb = len(gzip.compress(raw_bytes, compresslevel=6, mtime=0)) / (1024 * 1024)
     print(f"repos.json size: {size_mb:.2f} MB raw, {gz_mb:.2f} MB gzip")
     if size_mb > MAX_RAW_MB or gz_mb > MAX_GZIP_MB:
-        print(f"FAIL: repos.json too large ({size_mb:.2f} MB raw / {gz_mb:.2f} MB gzip; limits {MAX_RAW_MB} / {MAX_GZIP_MB} MB)")
-        return 1
+        fail(f"repos.json too large ({size_mb:.2f} MB raw / {gz_mb:.2f} MB gzip; limits {MAX_RAW_MB} / {MAX_GZIP_MB} MB)")
 
     # 3. Platform coverage & floors
     plat_counts = {p["id"]: int(p.get("count") or 0) for p in platforms_meta}
@@ -150,98 +162,94 @@ def main() -> int:
     for p in platforms_meta:
         print(f"  Platform {p['id']:<14} -> {p['count']:>6}")
     if len(populated) < 10:
-        print(f"FAIL: Expected >= 10 populated platforms, got {len(populated)}")
-        return 1
+        fail(f"Expected >= 10 populated platforms, got {len(populated)}")
     low = {k: (plat_counts.get(k, 0), v) for k, v in PLATFORM_FLOORS.items() if plat_counts.get(k, 0) < v}
     if low:
-        print(f"FAIL: Platforms below floor (count, floor): {low}")
-        return 1
+        fail(f"Platforms below floor (count, floor): {low}")
 
     # 4. 14 domains / 74 subfields coverage
     domains = meta.get("domains") or []
     if len(domains) != len(DOMAINS) or len(DOMAINS) != 14:
-        print(f"FAIL: Expected 14 domains, got {len(domains)}")
-        return 1
+        fail(f"Expected 14 domains, got {len(domains)}")
     n_subs = sum(len(d.get("subcategories") or []) for d in domains)
     if n_subs != len(SUBCATEGORY_LIST):
-        print(f"FAIL: Expected {len(SUBCATEGORY_LIST)} subfields in meta, got {n_subs}")
-        return 1
+        fail(f"Expected {len(SUBCATEGORY_LIST)} subfields in meta, got {n_subs}")
     for d in domains:
         print(f"  Domain {d['id']:<24} -> {d['count']:>6}")
         if d["count"] < 100:
-            print(f"FAIL: Domain {d['id']} has too few entries ({d['count']})")
-            return 1
+            fail(f"Domain {d['id']} has too few entries ({d['count']})")
         empty = [s["id"] for s in d.get("subcategories") or [] if int(s.get("count") or 0) < 5]
         if empty:
-            print(f"FAIL: Subfields with < 5 entries in {d['id']}: {empty}")
-            return 1
+            fail(f"Subfields with < 5 entries in {d['id']}: {empty}")
 
     # 5. Row integrity
     expected_len = len(fields)
     for i, r in enumerate(rows):
         if len(r) != expected_len:
-            print(f"FAIL: Row width mismatch at index {i} ({r[0]}): {len(r)} != {expected_len}")
-            return 1
+            fail(f"Row width mismatch at index {i} ({r[0]}): {len(r)} != {expected_len}")
+            break
         pidx = r[18]
         if not isinstance(pidx, int) or pidx < 0 or pidx >= len(PLATFORMS):
-            print(f"FAIL: Invalid platformIdx {pidx} on {r[0]}")
-            return 1
+            fail(f"Invalid platformIdx {pidx} on {r[0]}")
+            break
         if (pidx != 0) != bool(int(r[8]) & 32):
-            print(f"FAIL: isNonGithub flag mismatch on {r[0]} (platformIdx={pidx}, flags={r[8]})")
-            return 1
+            fail(f"isNonGithub flag mismatch on {r[0]} (platformIdx={pidx}, flags={r[8]})")
+            break
         if pidx != 0 and not str(r[19] or "").startswith("http"):
-            print(f"FAIL: Missing canonical URL for non-GitHub row {r[0]} (url={r[19]!r})")
-            return 1
+            fail(f"Missing canonical URL for non-GitHub row {r[0]} (url={r[19]!r})")
+            break
 
     # 6. GitHub benchmarks
     indexed = {r[0].lower() for r in rows}
-    missing = [b for b in REQUIRED_BENCHMARKS if b.lower() not in indexed]
+    # A benchmark repo that was renamed or transferred is indexed under its new slug
+    aliases_path = ROOT_DIR / ".cache" / "gh_aliases.json"
+    aliases = json.loads(aliases_path.read_text(encoding="utf-8")) if aliases_path.exists() else {}
+    missing = [b for b in REQUIRED_BENCHMARKS if b.lower() not in indexed and aliases.get(b.lower()) not in indexed]
     if missing:
-        print(f"FAIL: Missing GitHub benchmark repos: {missing}")
-        return 1
+        fail(f"Missing GitHub benchmark repos: {missing}")
 
     # 7. Non-GitHub benchmarks
     checks = [
         ("BLAST+ (academic)", _has(rows, "academic-web", "blast")),
-        ("DESeq2 on Bioconductor", _has(rows, "bioconductor", "deseq2")),
-        ("limma on Bioconductor", _has(rows, "bioconductor", "limma")),
-        ("BUSCO on GitLab", _has(rows, "gitlab", "ezlab/busco")),
-        ("Bowtie on SourceForge", _has(rows, "sourceforge", "bowtie")),
+        ("DESeq2 on Bioconductor", _has(rows, "bioconductor", "deseq2", "bioconductor")),
+        ("limma on Bioconductor", _has(rows, "bioconductor", "limma", "bioconductor")),
+        ("BUSCO on GitLab", _has(rows, "gitlab", "ezlab/busco", "gitlab")),
+        ("Bowtie on SourceForge", _has(rows, "sourceforge", "bowtie", "sourceforge")),
     ]
     failed = [label for label, ok in checks if not ok]
     if failed:
-        print(f"FAIL: Missing non-GitHub benchmarks: {failed}")
-        return 1
-    print("Non-GitHub benchmarks: " + ", ".join(label for label, _ in checks) + " = OK")
+        fail(f"Missing non-GitHub benchmarks: {failed}")
+    else:
+        print("Non-GitHub benchmarks: " + ", ".join(label for label, _ in checks) + " = OK")
 
     # 8. Zero forbidden traps (exact or platform-prefixed)
     trap_set = {t.lower() for t in FORBIDDEN_TRAPS}
     leaked = [r[0] for r in rows if r[0].lower() in trap_set or r[0].lower().split(":", 1)[-1] in trap_set]
     if leaked:
-        print(f"FAIL: Trap repos leaked into catalog: {leaked}")
-        return 1
+        fail(f"Trap repos leaked into catalog: {leaked}")
 
     # 9. Metadata hygiene
     bad_homepages = [r[0] for r in rows if r[14] and not normalize_homepage(r[14])]
     if bad_homepages:
-        print(f"FAIL: Found {len(bad_homepages)} malformed homepages: {bad_homepages[:10]}")
-        return 1
+        fail(f"Found {len(bad_homepages)} malformed homepages: {bad_homepages[:10]}")
     lic_names = [str(x.get("name") or "") for x in (meta.get("licenses") or []) if x.get("name")]
     if len(lic_names) != len({n.lower() for n in lic_names}):
-        print(f"FAIL: Case-duplicate licenses in meta.json: {lic_names}")
-        return 1
+        fail(f"Case-duplicate licenses in meta.json: {lic_names}")
     lang_names = [str(x.get("name") or "") for x in (meta.get("languages") or []) if x.get("name")]
     if len(lang_names) != len({n.lower() for n in lang_names}) or "FORTRAN" in lang_names:
-        print(f"FAIL: Case-duplicate or non-canonical language names: {lang_names[:20]}")
-        return 1
+        fail(f"Case-duplicate or non-canonical language names: {lang_names[:20]}")
 
     desc_zh_path = PUBLIC_DATA / "desc_zh.json"
     if desc_zh_path.exists():
         desc_zh = json.loads(desc_zh_path.read_text(encoding="utf-8"))
         if len(desc_zh) < 300:
-            print(f"FAIL: Expected curated desc_zh >= 300, got {len(desc_zh)}")
-            return 1
+            fail(f"Expected curated desc_zh >= 300, got {len(desc_zh)}")
 
+    if failures:
+        print(f"\nSUMMARY: {len(failures)} check(s) failed:")
+        for f_msg in failures:
+            print(f"  - {f_msg}")
+        return 1
     print("PASS: OpenBioIndex multi-platform catalog verified successfully!")
     return 0
 

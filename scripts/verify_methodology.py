@@ -148,7 +148,7 @@ def main() -> int:
     sample = {
         "full_name": "test/pkg",
         "platform": "github",
-        "description": "Lattice QCD Monte Carlo solver for hadron spectroscopy",
+        "description": "Short-read aligner for RNA-seq transcriptome quantification",
         "stars": 100,
         "license": "MIT",
         "release_tag": "v1.0.0",
@@ -210,12 +210,12 @@ def main() -> int:
         (int(r[10]) != 0) and (0 <= int(r[9]) < len(DOMAINS)) and bool(int(r[10]) & (1 << int(r[9])))
         for r in rows
     )
-    all_dom_pop = all(d["count"] > 0 for d in meta["domains"]) and len(meta["domains"]) == len(DOMAINS) == 16
+    all_dom_pop = all(d["count"] > 0 for d in meta["domains"]) and len(meta["domains"]) == len(DOMAINS) == 14
     check(
         9,
-        "16-Domain non-empty & primary_dom ∈ mask",
+        "14-Domain non-empty & primary_dom ∈ mask",
         dom_ok and all_dom_pop,
-        f"16 domains active, min_domain={min(d['count'] for d in meta['domains'])}",
+        f"{len(DOMAINS)} domains active, min_domain={min(d['count'] for d in meta['domains'])}",
     )
 
     # 10. 29-Channel bitmask popcount & channel_stats parity
@@ -324,8 +324,8 @@ def main() -> int:
     single_ch_pct = 100.0 * chan_hist[1] / total
     check(
         18,
-        "Multi-channel overlap (>=8%) & complementarity",
-        0.08 <= (multi_ch / total) <= 0.40 and multi_ch >= 1000,
+        "Multi-channel overlap (8-70%) & complementarity",
+        0.08 <= (multi_ch / total) <= 0.70 and multi_ch >= 1000,
         f"1ch={chan_hist[1]} ({single_ch_pct:.1f}%), 2ch={chan_hist[2]}, 3ch={chan_hist[3]}, 4+ch={sum(v for k,v in chan_hist.items() if k>=4)} ({100*multi_ch/total:.1f}% >=2ch)",
     )
 

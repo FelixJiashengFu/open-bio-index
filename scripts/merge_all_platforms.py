@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -481,6 +482,51 @@ def cap_owner_floods(
         keys.sort(key=lambda k: (-int(records[k].get("stars") or 0), int(records[k].get("pushed_days") or 0), k))
         dropped.update(keys[OWNER_FLOOD_CAP:])
     return {k: v for k, v in records.items() if k not in dropped}, dropped
+
+
+# Catalog size budget. The browser downloads repos.json in one piece and searches it in memory, so the
+# catalog has to stay within the size gates in verify_catalog.py (32 MB raw / 12 MB gzip) and the < 60 ms
+# per-query gate in verify_frontend.mjs. Biology has a very long tail of zero- and few-star GitHub repos
+# that only a broad topic or README search (or an organisation crawl) found; when the catalog is over
+# budget those are trimmed first, weakest first. Seeds, curated lists, registry- and
+# paper-linked repos, peer-reviewed entries, non-GitHub entries and anything with real traction are
+# never trimmed.
+MAX_CATALOG_ENTRIES = int(os.environ.get("MAX_CATALOG_ENTRIES", "80000"))
+LONGTAIL_MAX_STARS = 9
+_BROAD_ONLY_MASK = SOURCE_BIT["topic"] | SOURCE_BIT["readme"]
+_ORG_BROAD_MASK = _BROAD_ONLY_MASK | SOURCE_BIT["org"]
+
+
+def trim_long_tail(
+    records: list[dict[str, Any]], budget: int = MAX_CATALOG_ENTRIES
+) -> tuple[list[dict[str, Any]], int]:
+    """Drop the weakest long-tail GitHub repos until the catalog fits the budget.
+
+    Tier 0: found only by a broad topic/README search. Tier 1: found only by those searches or by
+    crawling a biology organisation. Within a tier the fewest stars, then lowest quality, then the
+    longest-idle go first. Returns the kept records and the number dropped.
+    """
+    excess = len(records) - budget
+    if excess <= 0:
+        return records, 0
+    candidates: list[tuple[int, int, float, int, str, int]] = []
+    for i, r in enumerate(records):
+        if int(r.get("platform_idx") or 0) != 0:
+            continue
+        stars = int(r.get("stars") or 0)
+        if stars > LONGTAIL_MAX_STARS or int(r.get("flags") or 0) & 8:
+            continue
+        mask = int(r.get("src_mask") or 0)
+        if mask & ~_ORG_BROAD_MASK:
+            continue
+        tier = 0 if not (mask & ~_BROAD_ONLY_MASK) else 1
+        candidates.append(
+            (tier, stars, float(r.get("quality") or 0.0), -int(r.get("pushed_days") or 0),
+             str(r.get("full_name") or "").lower(), i)
+        )
+    candidates.sort()
+    drop = {c[-1] for c in candidates[:excess]}
+    return [r for i, r in enumerate(records) if i not in drop], len(drop)
 
 
 def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> None:
@@ -1011,6 +1057,21 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
     if journal_stats["dropped_non_software"]:
         reject_reasons["journal_not_software"] = (
             reject_reasons.get("journal_not_software", 0) + journal_stats["dropped_non_software"]
+        )
+
+    # 6c. Keep the catalog within the size budget the web atlas can load
+    verified_records, longtail_dropped = trim_long_tail(verified_records)
+    if longtail_dropped:
+        filtered_out += longtail_dropped
+        reject_reasons["longtail_budget"] = reject_reasons.get("longtail_budget", 0) + longtail_dropped
+        print(
+            f"[Budget] Trimmed {longtail_dropped} low-star search-only GitHub repos to stay within "
+            f"{MAX_CATALOG_ENTRIES:,} entries"
+        )
+    if len(verified_records) > MAX_CATALOG_ENTRIES:
+        print(
+            f"::warning::Catalog has {len(verified_records):,} entries after the long-tail trim, above the "
+            f"{MAX_CATALOG_ENTRIES:,} budget; every remaining entry is protected (seed, curated, registry, paper or >9 stars)"
         )
 
     # Update repo_history for every verified record

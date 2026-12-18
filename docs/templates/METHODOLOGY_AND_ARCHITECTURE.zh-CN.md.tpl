@@ -180,7 +180,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = {{gi
 
 ## 7. 列式位掩码编码与前端检索（`loadCatalog.ts`、`searchEngine.ts`）
 
-浏览器无需后端服务器即可即时筛选全部 {{total}} 条记录。`public/data/repos.json` 把每条记录压成 **{{fields_n}} 元组**：语言（`langIdx`）与许可证（`licIdx`）用字典编码，`flags`、`domMask`、`srcMask` 是整数位掩码。在当前目录上实测：
+浏览器无需后端服务器即可即时筛选全部 {{total}} 条记录。`public/data/repos.json` 把每条记录压成 **{{fields_n}} 元组**：语言（`langIdx`）与许可证（`licIdx`）用字典编码，`flags`、`domMask`、`srcMask` 是整数位掩码。为了让手机也能顺畅加载、每次查询都够快，合并时把目录总量上限设为 80,000 条（[`merge_all_platforms.py`](../scripts/merge_all_platforms.py) 中的 `MAX_CATALOG_ENTRIES`）。抓到的条目超过上限时，只删去仅靠话题、README 或机构搜索找到、且星标不超过 9 的 GitHub 仓库，从最弱的开始删。种子、人工精选清单、登记库软件包、论文以及所有非 GitHub 条目一律保留。在当前目录上实测：
 
 - 列式 `repos.json` 为 **`{{repos_mb}} MB`**，键值对象 JSON 则为 **`{{keyed_mb}} MB`**，压缩比 **{{compression}}×**（体积减少 **{{savings_pct}}%**，gzip 传输约 `{{repos_gz_mb}} MB`）。
 - 前端加载（[`hydrateCatalog`](../src/data/loadCatalog.ts)）依次完成：
