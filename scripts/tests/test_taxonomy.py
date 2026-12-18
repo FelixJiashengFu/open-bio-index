@@ -98,6 +98,25 @@ class RelevanceTests(unittest.TestCase):
 
 
 class ClassificationTests(unittest.TestCase):
+    def test_general_dependency_in_bioconda_rejected(self):
+        # Bioconda packages general libraries too; a recipe alone does not make them biology software
+        self.assertFalse(accepted(
+            {"full_name": "tqdm/tqdm", "description": "A Fast, Extensible Progress Bar for Python and CLI",
+             "stars": 31000, "topics": ["progressbar", "cli", "python"]},
+            signals=("bioconda",),
+        ))
+        self.assertTrue(accepted(
+            {"full_name": "lh3/seqtk", "description": "Toolkit for processing sequences in FASTA/Q formats",
+             "stars": 1500, "topics": []},
+            signals=("bioconda",),
+        ))
+
+    def test_etl_data_integration_topic_is_not_biology(self):
+        self.assertFalse(accepted(
+            {"full_name": "airbytehq/airbyte", "description": "Open-source data movement for ELT pipelines",
+             "stars": 22000, "topics": ["data-integration", "etl", "pipeline", "data-engineering"]},
+        ))
+
     def test_classification_routes_to_expected_domains(self):
         cases = [
             ({"full_name": "x/varcall", "description": "Germline variant calling from BAM files producing VCF", "topics": ["variant-calling", "genomics"]}, "genomics-sequence"),

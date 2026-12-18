@@ -390,7 +390,7 @@ STRICT_BIO_TOPICS = {
     "single-cell-analysis", "single-cell-omics", "single-cell-multiomics", "scatac-seq", "cite-seq",
     "scanpy", "seurat", "anndata", "spatial-transcriptomics", "spatial-omics", "spatial-genomics",
     "visium", "merfish", "xenium", "cell-type-annotation", "cell-annotation", "batch-correction",
-    "data-integration", "trajectory-inference", "pseudotime", "rna-velocity", "cell-atlas",
+    "trajectory-inference", "pseudotime", "rna-velocity", "cell-atlas",
     "human-cell-atlas", "flow-cytometry", "cytometry", "mass-cytometry", "cytof",
     # Proteomics & metabolomics
     "proteomics", "proteome", "mass-spectrometry", "ms-proteomics", "peptide-identification",
@@ -485,6 +485,8 @@ STRICT_BIO_TOPICS = {
 }
 
 AMBIGUOUS_TOPICS = {
+    # "data-integration" names ETL tools (Airflow, Airbyte, Hudi) far more often than omics integration
+    "data-integration",
     "assembly", "evolution", "brain", "conservation", "taxonomy", "homology", "pdb", "esm", "virus", "viruses", "bam", "vcf", "msa",
     "genetic", "genetics", "gene", "genes", "cell", "cells", "evolutionary", "life", "health",
     "healthcare", "medical", "medicine", "clinical", "disease", "diseases", "covid", "covid-19",
@@ -837,13 +839,15 @@ def score_biology_relevance(
         reason = "non_github_no_bio_evidence" if platform != "github" else "no_bio_evidence"
         return False, score, reason
 
-    # A lone generic word ("protein", "cells", "dna") in a big general-purpose repo is not enough
+    # A lone generic word ("protein", "cells", "dna") in a big general-purpose repo is not enough.
+    # A Bioconda recipe alone does not count either: Bioconda also packages general dependencies
+    # (tesseract, aria2, xgboost, jemalloc) that biology tools need but that are not biology software.
     if (
         platform == "github"
         and stars >= 2000
         and not strict_topic_hits
         and len(unique_bio_hits) < 2
-        and not (norm_signals & ({"org", "joss", "seed", "arxiv", "biorxiv"} | BIO_VERTICALS))
+        and not (norm_signals & ({"org", "joss", "seed", "arxiv", "biorxiv"} | (BIO_VERTICALS - {"bioconda"})))
     ):
         return False, score, "weak_bio_evidence"
 
