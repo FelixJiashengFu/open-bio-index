@@ -337,6 +337,31 @@ def _merge_external_raw(existing: dict[str, Any], incoming: dict[str, Any]) -> d
     return merged
 
 
+# Labels a registry crawler stamps on every record it emits (every Bioconda package is "bioinformatics").
+# They say where a record was found, which srcMask already records, not what the project is about, so they
+# must not become a GitHub repo's topics: tqdm or aria2 would then carry a strict biology topic.
+REGISTRY_LABEL_TOPICS = frozenset({"bioconda", "bioinformatics"})
+
+
+def strip_registry_labels(topics: list[str] | None, *, is_github: bool) -> list[str]:
+    """Remove registry labels that earlier merges folded into a GitHub repo's topics.
+
+    Older catalogs appended the pair "bioconda", "bioinformatics" (or only "bioconda" when the repo already
+    had its own "bioinformatics" topic). A GitHub repo almost never tags itself "bioconda", so that topic and
+    an immediately following "bioinformatics" are taken as folded labels; a "bioinformatics" topic that comes
+    earlier is the repo's own and stays.
+    """
+    out = [str(t) for t in (topics or [])]
+    if not is_github:
+        return out
+    low = [t.lower() for t in out]
+    if "bioconda" not in low:
+        return out
+    i = low.index("bioconda")
+    end = i + 2 if i + 1 < len(low) and low[i + 1] == "bioinformatics" else i + 1
+    return out[:i] + out[end:]
+
+
 def _signals_from_mask(mask: int) -> set[str]:
     return {SOURCES[i] for i in range(len(SOURCES)) if int(mask) & (1 << i)}
 
@@ -390,7 +415,7 @@ def _reclassify_existing_record(
         "is_fork": False,
         "is_peer_reviewed": is_peer_reviewed,
         "homepage": hp,
-        "topics": list(rec.get("topics") or []),
+        "topics": strip_registry_labels(rec.get("topics"), is_github=is_github),
         "release_tag": str(rec.get("release_tag") or "").strip(),
     }
 
@@ -452,6 +477,7 @@ def _reclassify_existing_record(
             "sub_idxs": sub_idxs,
             "src_mask": src_mask,
             "quality": quality,
+            "topics": norm_rec["topics"],
         }
     )
     return True, "accepted", updated
@@ -560,6 +586,15 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
 
     # On weekly mode, crawl_github_bio.py --mode weekly may have overwritten public/data/repos.json
     # with GitHub-only rows. Recover previous non-GitHub rows from .cache/prev_public_* snapshot if present.
+    # GitHub rows the last catalog held but this crawl did not output are restored, except the ones the
+    # crawl looked at and rejected under the current rules (written by crawl_github_bio.py).
+    crawl_rejected: set[str] = set()
+    rejected_path = CACHE_DIR / "github_rejected.json"
+    if rejected_path.exists():
+        try:
+            crawl_rejected = {str(k).lower() for k in json.loads(rejected_path.read_text(encoding="utf-8"))}
+        except Exception as e:
+            print(f"  [Warn] Failed reading {rejected_path}: {e}")
     prev_meta_snap = CACHE_DIR / "prev_public_meta.json"
     prev_repos_snap = CACHE_DIR / "prev_public_repos.json"
     if prev_meta_snap.exists() and prev_repos_snap.exists():
@@ -570,12 +605,18 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
                 existing_non_gh[dk] = rec
                 recovered_non_gh += 1
         recovered_gh = 0
+        skipped_rejected = 0
         for gk, rec in snap_gh.items():
-            if gk not in gh_records:
-                gh_records[gk] = rec
-                recovered_gh += 1
+            if gk in gh_records:
+                continue
+            if gk in crawl_rejected:
+                skipped_rejected += 1
+                continue
+            gh_records[gk] = rec
+            recovered_gh += 1
         print(
-            f"[Load] Snapshot recovery: +{recovered_gh} github, +{recovered_non_gh} non_github "
+            f"[Load] Snapshot recovery: +{recovered_gh} github (skipped {skipped_rejected} the crawl rejected), "
+            f"+{recovered_non_gh} non_github "
             f"(totals: github={len(gh_records)}, prev_non_github={len(existing_non_gh)})"
         )
 
@@ -767,6 +808,8 @@ def merge_all_platforms(mode: str = "full", reclassify: bool | None = None) -> N
                 seen_t = {t.lower() for t in target["topics"]}
                 for t in rec["topics"]:
                     ts = str(t).strip()
+                    if ts.lower() in REGISTRY_LABEL_TOPICS:
+                        continue
                     if ts and ts.lower() not in seen_t and len(target["topics"]) < 10:
                         target["topics"].append(ts)
                         seen_t.add(ts.lower())

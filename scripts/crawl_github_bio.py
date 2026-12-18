@@ -1020,6 +1020,7 @@ def build_outputs(
     verified_records: list[dict[str, Any]] = []
     filtered_out = 0
     reject_reasons: dict[str, int] = {}
+    rejected_slugs: dict[str, str] = {}
 
     # A curated seed that GitHub renamed or transferred is stored under its new slug, so look it up both ways
     seeds_by_key = dict(seeds_map)
@@ -1035,6 +1036,7 @@ def build_outputs(
             filtered_out += 1
             r0 = reason.split(":")[0]
             reject_reasons[r0] = reject_reasons.get(r0, 0) + 1
+            rejected_slugs[key] = reason
             continue
 
         primary_dom, doms, subs, is_awesome = classify_repo(repo, sigs, seed_entry=seed_entry)
@@ -1153,6 +1155,13 @@ def build_outputs(
                 "count": dom_counts[di], "subcategories": subs_meta,
             }
         )
+
+    # The merge restores last week's GitHub rows that this crawl did not output; it must not restore the
+    # ones this crawl looked at and rejected under the current rules.
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    (CACHE_DIR / "github_rejected.json").write_text(
+        json.dumps(dict(sorted(rejected_slugs.items())), ensure_ascii=False, indent=0), encoding="utf-8"
+    )
 
     weekly_new = [r for r in verified_records if r["flags"] & 2]
     niche_gems = [r for r in verified_records if r["flags"] & 4]
