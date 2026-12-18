@@ -74,11 +74,23 @@ console.log(
   `Hydrated v${raw.v || 1} catalog: ${catalog.repos.length.toLocaleString()} entries (${populatedPlatforms.length}/${catalog.platforms.length} populated platforms, ${meta.domains.length} domains, ${catalog.subcategories.length} subcategories) in ${hydrateMs.toFixed(2)} ms`
 );
 
+// Shared CI runners pause for garbage collection or a noisy neighbour now and then, which once pushed a
+// 40 ms query to 87 ms. Each query is therefore timed three times and judged by its median run.
+function timeMedian(fn) {
+  const runs = [];
+  let result;
+  for (let k = 0; k < 3; k++) {
+    const t0 = performance.now();
+    result = fn();
+    runs.push(performance.now() - t0);
+  }
+  runs.sort((a, b) => a - b);
+  return { result, dt: runs[1] };
+}
+
 function runQuery(label, patch) {
   const filters = { ...DEFAULT_FILTERS, ...patch };
-  const t0 = performance.now();
-  const hits = filterAndSortRepos(catalog, filters);
-  const dt = performance.now() - t0;
+  const { result: hits, dt } = timeMedian(() => filterAndSortRepos(catalog, filters));
   latencies.push({ label, dt, count: hits.length });
   console.log(`  [${label}] ${hits.length.toLocaleString()} hits in ${dt.toFixed(2)} ms`);
   if (dt >= 60) {
@@ -189,9 +201,7 @@ if (meta.domains.length !== 14) {
 let minDomainHits = Infinity;
 let minDomainId = '';
 for (const dom of meta.domains) {
-  const t0 = performance.now();
-  const hits = filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, domain: dom.id });
-  const dt = performance.now() - t0;
+  const { result: hits, dt } = timeMedian(() => filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, domain: dom.id }));
   latencies.push({ label: `domain=${dom.id}`, dt, count: hits.length });
   if (hits.length === 0) {
     fail(`Domain "${dom.id}" (${dom.name_en}) has 0 active matches`);
