@@ -46,7 +46,7 @@ REQUIRED_BENCHMARKS = [
     "snakemake/snakemake",
     "galaxyproject/galaxy",
     "iqtree/iqtree2",
-    "qiime2/qiime2",
+    "rachis-org/rachis",
     "mne-tools/mne-python",
     "MouseLand/cellpose",
     "DeepLabCut/DeepLabCut",

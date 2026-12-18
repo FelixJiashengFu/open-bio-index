@@ -80,7 +80,7 @@ S_{\mathrm{rel}}(r) = \sum_{s \in \sigma(r)} w_s + w_{\mathrm{org}}\mathbf{1}_{\
 
 ## 3. 多标签位掩码分类、香农熵与学科交叉（`classify_repo`）
 
-生物工具经常跨越学科边界。例如 `scverse/scanpy` 同属 `single-cell-spatial` 与 `transcriptomics-regulation`，`facebookresearch/esm` 同属 `ml-ai-biology` 与 `structural-biology`。OpenBioIndex 用 {{domains_n}} 位掩码 $`m_i^{\mathrm{dom}}`$ 加主学科索引 $`d_i^{\star}`$ 表示学科归属，二者满足成员不变量：
+生物工具经常跨越学科边界。例如 `omicverse/omicverse` 同属 `single-cell-spatial` 与 `transcriptomics-regulation`，`nextstrain/ncov` 同属 `evolution-phylogenetics` 与 `microbiome-metagenomics`。OpenBioIndex 用 {{domains_n}} 位掩码 $`m_i^{\mathrm{dom}}`$ 加主学科索引 $`d_i^{\star}`$ 表示学科归属，二者满足成员不变量：
 
 ```math
 m_i^{\mathrm{dom}} = \sum_{d \in D_i} 2^d \neq 0,

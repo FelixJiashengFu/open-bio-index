@@ -300,7 +300,7 @@
     "note": "Haplotype-resolved assembler for HiFi reads"
   },
   {
-    "repo": "fenderglass/Flye",
+    "repo": "mikolmogorov/Flye",
     "domains": [
       "genomics-sequence"
     ],
@@ -710,7 +710,7 @@
     "note": "Single-cell regulatory network inference"
   },
   {
-    "repo": "saezlab/decoupler-py",
+    "repo": "scverse/decoupler",
     "domains": [
       "transcriptomics-regulation"
     ],
@@ -850,7 +850,7 @@
     "note": "Automated cell type annotation"
   },
   {
-    "repo": "LTLA/SingleR",
+    "repo": "SingleR-inc/SingleR",
     "domains": [
       "single-cell-spatial"
     ],
@@ -940,7 +940,7 @@
     "note": "RNA velocity generalised"
   },
   {
-    "repo": "theislab/cellrank",
+    "repo": "scverse/cellrank",
     "domains": [
       "single-cell-spatial"
     ],
@@ -1220,7 +1220,7 @@
     "note": "Cryo-EM image processing"
   },
   {
-    "repo": "cryoem-uoft/cryodrgn",
+    "repo": "ml-struct-bio/cryodrgn",
     "domains": [
       "structural-biology"
     ],
@@ -1280,7 +1280,7 @@
     "note": "Enhanced sampling plugin"
   },
   {
-    "repo": "ccsb-scripps/AutoDock-Vina",
+    "repo": "forlilab/AutoDock-Vina",
     "domains": [
       "structural-biology"
     ],
@@ -1360,7 +1360,7 @@
     "note": "Fast structure search"
   },
   {
-    "repo": "gemmi-project/gemmi",
+    "repo": "project-gemmi/gemmi",
     "domains": [
       "structural-biology"
     ],
@@ -1450,7 +1450,7 @@
     "note": "Species tree estimation"
   },
   {
-    "repo": "scapella/trimal",
+    "repo": "inab/trimal",
     "domains": [
       "evolution-phylogenetics"
     ],
@@ -1510,7 +1510,7 @@
     "note": "Exploratory analysis of genetic variation"
   },
   {
-    "repo": "popgensims/stdpopsim",
+    "repo": "popsim-consortium/stdpopsim",
     "domains": [
       "evolution-phylogenetics"
     ],
@@ -1600,7 +1600,7 @@
     "note": "Analyses of phylogenetics and evolution"
   },
   {
-    "repo": "DendroPy/dendropy",
+    "repo": "jeetsukumaran/DendroPy",
     "domains": [
       "evolution-phylogenetics"
     ],
@@ -1610,7 +1610,7 @@
     "note": "Phylogenetic computing library"
   },
   {
-    "repo": "qiime2/qiime2",
+    "repo": "rachis-org/rachis",
     "domains": [
       "microbiome-metagenomics"
     ],
@@ -1810,7 +1810,7 @@
     "note": "AMRFinderPlus"
   },
   {
-    "repo": "katholt/Kleborate",
+    "repo": "klebgenomics/Kleborate",
     "domains": [
       "microbiome-metagenomics"
     ],
@@ -1920,7 +1920,7 @@
     "note": "Maximum entropy species distribution"
   },
   {
-    "repo": "kahst/BirdNET-Analyzer",
+    "repo": "birdnet-team/BirdNET-Analyzer",
     "domains": [
       "ecology-biodiversity"
     ],
@@ -1930,7 +1930,7 @@
     "note": "Bird sound identification"
   },
   {
-    "repo": "microsoft/CameraTraps",
+    "repo": "microsoft/MegaDetector",
     "domains": [
       "ecology-biodiversity"
     ],
@@ -2140,7 +2140,7 @@
     "note": "Plasmid assembly design"
   },
   {
-    "repo": "PhysiCell-Project/PhysiCell",
+    "repo": "MathCancer/PhysiCell",
     "domains": [
       "systems-synthetic-biology"
     ],
@@ -2270,7 +2270,7 @@
     "note": "Germline and somatic variant pipeline"
   },
   {
-    "repo": "AlexandrovLab/SigProfilerExtractor",
+    "repo": "SigProfilerSuite/SigProfilerExtractor",
     "domains": [
       "biomedical-genetics"
     ],
@@ -2300,7 +2300,7 @@
     "note": "Estimate time-varying reproduction numbers"
   },
   {
-    "repo": "InstituteforDiseaseModeling/covasim",
+    "repo": "starsimhub/covasim",
     "domains": [
       "biomedical-genetics"
     ],
@@ -2470,7 +2470,7 @@
     "note": "Reading Nikon ND2 files"
   },
   {
-    "repo": "ome/ome-zarr-py",
+    "repo": "ome-zarr-py/ome-zarr-py",
     "domains": [
       "imaging-neuroscience"
     ],
@@ -2480,7 +2480,7 @@
     "note": "OME-Zarr implementation"
   },
   {
-    "repo": "AllenCell/aicsimageio",
+    "repo": "AllenCellModeling/aicsimageio",
     "domains": [
       "imaging-neuroscience"
     ],
@@ -2780,7 +2780,7 @@
     "note": "Analysis of animal motion"
   },
   {
-    "repo": "facebookresearch/esm",
+    "repo": "Biohub/esm-archive",
     "domains": [
       "ml-ai-biology"
     ],
@@ -2790,7 +2790,7 @@
     "note": "Evolutionary scale protein language models"
   },
   {
-    "repo": "evolutionaryscale/esm",
+    "repo": "Biohub/esm",
     "domains": [
       "ml-ai-biology"
     ],
@@ -3070,7 +3070,7 @@
     "note": "Fast VCF parsing"
   },
   {
-    "repo": "biocore/scikit-bio",
+    "repo": "scikit-bio/scikit-bio",
     "domains": [
       "bioinfo-infrastructure"
     ],
@@ -3270,7 +3270,7 @@
     "note": "Genomic interval representation"
   },
   {
-    "repo": "pyranges/pyranges",
+    "repo": "pyranges/pyranges0",
     "domains": [
       "bioinfo-infrastructure"
     ],
@@ -3420,7 +3420,7 @@
     "note": "Variant exploration GUI"
   },
   {
-    "repo": "rasbt/biopandas",
+    "repo": "BioPandas/biopandas",
     "domains": [
       "general-education"
     ],

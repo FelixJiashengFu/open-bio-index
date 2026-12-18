@@ -46,12 +46,12 @@ BENCHMARK_TOOLS = [
     "google-deepmind/alphafold",
     "sokrypton/ColabFold",
     "RosettaCommons/RFdiffusion",
-    "facebookresearch/esm",
+    "Biohub/esm-archive",
     "openmm/openmm",
     # Evolution, microbiome & ecology
     "iqtree/iqtree2",
     "nextstrain/augur",
-    "qiime2/qiime2",
+    "rachis-org/rachis",
     "DerrickWood/kraken2",
     "vegandevs/vegan",
     # Systems, biomedical & imaging
