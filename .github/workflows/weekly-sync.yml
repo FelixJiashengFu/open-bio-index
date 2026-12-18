@@ -74,6 +74,10 @@ jobs:
           # 4. Core GitHub crawler (hard requirement). Runs after the external crawlers so the GitHub
           #    repos they link to are hydrated as first-class records with their provenance bits.
           python -u scripts/crawl_github_bio.py --mode "$MODE"
+          # Keep the GitHub crawler's own output: the merge below overwrites public/data, and this copy
+          # lets a failed merge or verification be replayed offline from the diagnostics branch
+          cp public/data/repos.json .cache/github_crawl_repos.json
+          cp public/data/meta.json .cache/github_crawl_meta.json
 
           # 5. Cross-platform merge & catalog build + circuit breaker
           RECLASSIFY_FLAG=""
@@ -99,11 +103,34 @@ jobs:
       - name: Verify catalog, refresh figures & docs
         if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'
         run: |
-          python scripts/verify_catalog.py
-          python scripts/verify_methodology.py
+          # Run both gates before failing, so one sync reports every problem
+          status=0
+          python scripts/verify_catalog.py || status=1
+          python scripts/verify_methodology.py || status=1
+          if [ "$status" -ne 0 ]; then exit 1; fi
           python scripts/gen_visuals.py
           # Re-render README & methodology numbers from the fresh catalog
           python scripts/render_docs.py
+
+      - name: Save a failed run's data to the ci-diagnostics branch
+        # Artifacts can only be fetched through the API; a branch can be cloned anywhere, so a failed
+        # verification can be reproduced locally without re-running the multi-hour crawl.
+        if: failure() && steps.crawl.outcome == 'success'
+        run: |
+          git config user.name "openbioindex-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/diag && mkdir -p /tmp/diag/cache /tmp/diag/public-data
+          find .cache -maxdepth 1 -name '*.json' -size -90M -exec cp {} /tmp/diag/cache/ \;
+          cp public/data/*.json /tmp/diag/public-data/ 2>/dev/null || true
+          cp -r data/state /tmp/diag/state 2>/dev/null || true
+          git checkout --orphan ci-diagnostics
+          git rm -rf --cached . >/dev/null
+          git clean -fdxq -e node_modules
+          cp -r /tmp/diag/. .
+          echo "Data from run ${{ github.run_id }} ($(date -u +%FT%TZ)). Not part of the catalog." > README.md
+          git add -A
+          git commit -qm "diagnostics: data from failed sync run ${{ github.run_id }} [skip ci]"
+          git push -f origin HEAD:ci-diagnostics
 
       - name: Commit and push updated catalog data
         if: github.event_name != 'push' && inputs.crawl_mode != 'build-only'
@@ -128,6 +155,10 @@ jobs:
         run: |
           npm ci
           npm run build
+          # Search latency and bilingual checks on the fresh catalog (reported, not blocking the deploy)
+          if [ -f public/data/repos.json ]; then
+            node scripts/verify_frontend.mjs || echo "::warning::verify_frontend.mjs reported problems on the synced catalog"
+          fi
 
       - name: Check whether GitHub Pages is enabled
         id: pages
