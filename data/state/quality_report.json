@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-18T19:36:13Z",
+  "generated_at": "2026-12-18T22:18:18Z",
   "mode": "weekly",
   "reclassified": false,
   "total_repos": 80000,
-  "github_count": 57513,
-  "non_github_count": 22487,
-  "github_before_reclassify": 66187,
+  "github_count": 57492,
+  "non_github_count": 22508,
+  "github_before_reclassify": 65373,
   "github_purged_count": 0,
-  "carried_over_non_github": 14081,
+  "carried_over_non_github": 14090,
   "carried_over_purged": 0,
-  "filtered_out_count": 10717,
+  "filtered_out_count": 9898,
   "top_reject_reasons": {
-    "longtail_budget": 8336,
-    "non_github_no_bio_evidence": 1909,
-    "owner_flood": 338,
+    "longtail_budget": 7546,
+    "non_github_no_bio_evidence": 1883,
+    "owner_flood": 335,
     "trap:generic_ml": 40,
     "trap:genetic algorithm": 14,
     "trap:evolutionary algorithm": 8,
@@ -39,20 +39,20 @@
   },
   "top_dropped_github_samples": [],
   "hygiene": {
-    "unspecified_license_count": 33227,
-    "unspecified_license_pct": 41.53,
-    "other_language_count": 13816,
-    "other_language_pct": 17.27,
+    "unspecified_license_count": 33204,
+    "unspecified_license_pct": 41.51,
+    "other_language_count": 13830,
+    "other_language_pct": 17.29,
     "malformed_homepage_count": 0,
     "case_duplicate_licenses": 0,
     "case_duplicate_languages": 0,
     "unique_full_names": 80000
   },
   "platforms": {
-    "github": 57513,
+    "github": 57492,
     "gitlab": 201,
     "bioconductor": 1312,
-    "conda-pypi": 5434,
+    "conda-pypi": 5455,
     "biotools": 7978,
     "workflows": 3576,
     "julia-matlab": 5,
@@ -63,20 +63,20 @@
     "academic-web": 23
   },
   "domains": {
-    "genomics-sequence": 9557,
-    "transcriptomics-regulation": 7575,
-    "single-cell-spatial": 4745,
-    "proteomics-metabolomics": 3917,
-    "structural-biology": 3886,
-    "evolution-phylogenetics": 2979,
-    "microbiome-metagenomics": 5075,
-    "ecology-biodiversity": 3232,
-    "systems-synthetic-biology": 3020,
-    "biomedical-genetics": 6792,
-    "imaging-neuroscience": 12075,
-    "ml-ai-biology": 2670,
-    "bioinfo-infrastructure": 25240,
-    "general-education": 17433
+    "genomics-sequence": 9569,
+    "transcriptomics-regulation": 7585,
+    "single-cell-spatial": 4729,
+    "proteomics-metabolomics": 3925,
+    "structural-biology": 3892,
+    "evolution-phylogenetics": 2982,
+    "microbiome-metagenomics": 5087,
+    "ecology-biodiversity": 3240,
+    "systems-synthetic-biology": 3026,
+    "biomedical-genetics": 6812,
+    "imaging-neuroscience": 12118,
+    "ml-ai-biology": 2666,
+    "bioinfo-infrastructure": 25263,
+    "general-education": 17357
   },
   "thinnest_subcategories": [
     {
@@ -85,7 +85,7 @@
     },
     {
       "id": "genomic-deep-learning",
-      "count": 121
+      "count": 122
     },
     {
       "id": "movement-telemetry",
@@ -93,7 +93,7 @@
     },
     {
       "id": "trajectory-velocity",
-      "count": 193
+      "count": 192
     },
     {
       "id": "tree-visualization",
@@ -101,7 +101,7 @@
     },
     {
       "id": "phylodynamics",
-      "count": 240
+      "count": 241
     },
     {
       "id": "binning-mags",
@@ -109,16 +109,16 @@
     },
     {
       "id": "cytometry",
-      "count": 253
+      "count": 255
     },
     {
       "id": "species-distribution",
-      "count": 279
+      "count": 278
     },
     {
       "id": "behavior-pose",
-      "count": 280
+      "count": 281
     }
   ],
-  "repos_json_bytes": 24154057
+  "repos_json_bytes": 24018053
 }

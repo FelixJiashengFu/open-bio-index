@@ -56,17 +56,17 @@
 
 <table>
   <tr>
-    <td align="center" width="25%"><h3>80,000</h3><sub>已核验生物工具<br>57,513 个 GitHub · 22,487 个 GitHub 之外</sub></td>
+    <td align="center" width="25%"><h3>80,000</h3><sub>已核验生物工具<br>57,492 个 GitHub · 22,508 个 GitHub 之外</sub></td>
     <td align="center" width="25%"><h3>12 × 29</h3><sub>有收录的平台<br>× 发现通道</sub></td>
-    <td align="center" width="25%"><h3>33,790</h3><sub>活跃小众宝藏（&lt;60★）<br>来自 G = 0.8596 的长尾</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 检索延迟门槛<br>23.04 MB 列式索引（1.74×）</sub></td>
+    <td align="center" width="25%"><h3>33,941</h3><sub>活跃小众宝藏（&lt;60★）<br>来自 G = 0.8414 的长尾</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 检索延迟门槛<br>22.91 MB 列式索引（1.74×）</sub></td>
   </tr>
 </table>
 
 | 你想做什么 | 入口 | 能得到什么 |
 |---|---|---|
 | **交互式浏览并筛选全部 80,000 个工具** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-bio-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`-排除词`；中英同义词（如 单细胞 ↔ single-cell）；14 大学科、12 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
-| **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 29 位来源掩码、基尼系数 $`G=0.8596`$ 到 $`s^\star=2{,}153\star`$ 饱和点的推导，附 20 项核验 |
+| **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 29 位来源掩码、基尼系数 $`G=0.8414`$ 到 $`s^\star=2{,}153\star`$ 饱和点的推导，附 20 项核验 |
 | **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.74×`），外加 373 条 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
 | **推荐遗漏的生物工具或本地同步** | [提交 Issue](https://github.com/FelixJiashengFu/open-bio-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | 接受来自 12 个代码平台或注册表的推荐，并支持批量刷新 |
 
@@ -88,9 +88,9 @@
 
 | # | 平台 ID | 集成来源与覆盖范围 | 工具数 | 占比 |
 |---:|---|---|---:|---:|
-| 0 | `github` | 588 个严格话题、90 条 README 查询、266 个生物组织与课题组、15 个 awesome 清单、JOSS、arXiv q-bio 与 bioRxiv 代码链接、crates.io、npm、343 个人工种子 | **57,513** | 71.9% |
+| 0 | `github` | 588 个严格话题、90 条 README 查询、266 个生物组织与课题组、15 个 awesome 清单、JOSS、arXiv q-bio 与 bioRxiv 代码链接、crates.io、npm、343 个人工种子 | **57,492** | 71.9% |
 | 1 | `biotools` | ELIXIR bio.tools 注册表（有引用或有代码链接的工具，引用次数作为影响力信号）与 Research Software Directory | **7,978** | 10.0% |
-| 2 | `conda-pypi` | 经 ecosyste.ms 与各频道索引汇总的 Bioconda、PyPI、Spack 与 Debian Med | **5,434** | 6.8% |
+| 2 | `conda-pypi` | 经 ecosyste.ms 与各频道索引汇总的 Bioconda、PyPI、Spack 与 Debian Med | **5,455** | 6.8% |
 | 3 | `workflows` | Galaxy ToolShed 封装（按安装量）、nf-core 流程与 WorkflowHub 工作流 | **3,576** | 4.5% |
 | 4 | `zenodo` | Zenodo 上带 DOI 的科研软件存档 | **1,884** | 2.4% |
 | 5 | `bioconductor` | Bioconductor 软件与工作流包（含下载评分），以及 CRAN 中组学、系统发育、流行病学、医学影像与生态学任务视图 | **1,312** | 1.6% |
@@ -107,26 +107,26 @@
 
 ## 14 大生物学科
 
-每条记录带有 14 位学科位掩码（`domMask`）以及指向 74 个子方向的索引列表（`subIdxs`）。全库 80,000 条记录共有 **108,196** 次学科归属，平均每个工具 **1.352** 个学科；香农熵 $`H = 3.416\text{ bits}`$，达到 $`\log_2 14`$ 的 **89.7%**：
+每条记录带有 14 位学科位掩码（`domMask`）以及指向 74 个子方向的索引列表（`subIdxs`）。全库 80,000 条记录共有 **108,251** 次学科归属，平均每个工具 **1.353** 个学科；香农熵 $`H = 3.417\text{ bits}`$，达到 $`\log_2 14`$ 的 **89.7%**：
 
 <!-- oci:sort-rows col=5 -->
 
 | # | 学科 ID | 中英文范围 | 子方向 | 收录工具 | 代表性旗舰项目 |
 |---:|---|---|---:|---:|---|
-| 1 | `bioinfo-infrastructure` | 生物信息基础设施与工作流 · Bioinformatics Infrastructure & Workflows | 6 | **25,240** | `Nextflow`、`Snakemake`、`Galaxy`、`Biopython`、`pysam`、`IGV` |
-| 2 | `general-education` | 通用生物、教学与资源导航 · General Biology, Education & Curated Lists | 4 | **17,433** | `Opentrons`、`PyLabRobot`、教程、awesome 清单 |
-| 3 | `imaging-neuroscience` | 生物成像、医学影像与神经科学 · Bioimaging, Medical Imaging & Neuroscience | 6 | **12,075** | `napari`、`Fiji`、`Cellpose`、`MONAI`、`MNE-Python`、`DeepLabCut` |
-| 4 | `genomics-sequence` | 基因组与序列分析 · Genomics & Sequence Analysis | 6 | **9,557** | `minimap2`、`BWA`、`samtools`、`GATK`、`DeepVariant`、`SPAdes`、`hifiasm` |
-| 5 | `transcriptomics-regulation` | 转录组与基因调控 · Transcriptomics & Gene Regulation | 6 | **7,575** | `salmon`、`STAR`、`DESeq2`、`MACS`、`deepTools`、`ViennaRNA` |
-| 6 | `biomedical-genetics` | 医学遗传、肿瘤与流行病学 · Biomedical Genetics, Cancer & Epidemiology | 6 | **6,792** | `Hail`、`REGENIE`、`PLINK 2`、`cBioPortal`、`EpiNow2`、`MiXCR` |
-| 7 | `microbiome-metagenomics` | 微生物组、宏基因组与病毒学 · Microbiome, Metagenomics & Virology | 5 | **5,075** | `QIIME 2`、`DADA2`、`Kraken 2`、`MetaPhlAn`、`CheckM2`、`GTDB-Tk` |
-| 8 | `single-cell-spatial` | 单细胞与空间组学 · Single-Cell & Spatial Omics | 6 | **4,745** | `Scanpy`、`Seurat`、`scvi-tools`、`Squidpy`、`scVelo`、`CellRank` |
-| 9 | `proteomics-metabolomics` | 蛋白质组、代谢组与蛋白功能 · Proteomics, Metabolomics & Protein Function | 4 | **3,917** | `OpenMS`、`DIA-NN`、`FragPipe`、`MZmine`、`xcms`、`InterProScan` |
-| 10 | `structural-biology` | 结构生物学与生物分子模拟 · Structural Biology & Biomolecular Simulation | 5 | **3,886** | `AlphaFold`、`ColabFold`、`RFdiffusion`、`ProteinMPNN`、`OpenMM`、`RELION` |
-| 11 | `ecology-biodiversity` | 生态学与生物多样性 · Ecology & Biodiversity | 5 | **3,232** | `vegan`、`rgbif`、`biomod2`、`BirdNET`、`MegaDetector`、`ctmm` |
-| 12 | `systems-synthetic-biology` | 系统生物学与合成生物学 · Systems & Synthetic Biology | 5 | **3,020** | `COBRApy`、`libSBML`、`Tellurium`、`COPASI`、`PhysiCell`、`DNA Chisel` |
-| 13 | `evolution-phylogenetics` | 进化、系统发育与群体遗传 · Evolution, Phylogenetics & Population Genetics | 5 | **2,979** | `IQ-TREE`、`RAxML-NG`、`BEAST 2`、`msprime`、`SLiM`、`Nextstrain` |
-| 14 | `ml-ai-biology` | 生物学中的机器学习与人工智能 · Machine Learning & AI for Biology | 5 | **2,670** | `ESM`、`ProtTrans`、`Evo`、`scGPT`、`BioBERT`、`ProteinGym` |
+| 1 | `bioinfo-infrastructure` | 生物信息基础设施与工作流 · Bioinformatics Infrastructure & Workflows | 6 | **25,263** | `Nextflow`、`Snakemake`、`Galaxy`、`Biopython`、`pysam`、`IGV` |
+| 2 | `general-education` | 通用生物、教学与资源导航 · General Biology, Education & Curated Lists | 4 | **17,357** | `Opentrons`、`PyLabRobot`、教程、awesome 清单 |
+| 3 | `imaging-neuroscience` | 生物成像、医学影像与神经科学 · Bioimaging, Medical Imaging & Neuroscience | 6 | **12,118** | `napari`、`Fiji`、`Cellpose`、`MONAI`、`MNE-Python`、`DeepLabCut` |
+| 4 | `genomics-sequence` | 基因组与序列分析 · Genomics & Sequence Analysis | 6 | **9,569** | `minimap2`、`BWA`、`samtools`、`GATK`、`DeepVariant`、`SPAdes`、`hifiasm` |
+| 5 | `transcriptomics-regulation` | 转录组与基因调控 · Transcriptomics & Gene Regulation | 6 | **7,585** | `salmon`、`STAR`、`DESeq2`、`MACS`、`deepTools`、`ViennaRNA` |
+| 6 | `biomedical-genetics` | 医学遗传、肿瘤与流行病学 · Biomedical Genetics, Cancer & Epidemiology | 6 | **6,812** | `Hail`、`REGENIE`、`PLINK 2`、`cBioPortal`、`EpiNow2`、`MiXCR` |
+| 7 | `microbiome-metagenomics` | 微生物组、宏基因组与病毒学 · Microbiome, Metagenomics & Virology | 5 | **5,087** | `QIIME 2`、`DADA2`、`Kraken 2`、`MetaPhlAn`、`CheckM2`、`GTDB-Tk` |
+| 8 | `single-cell-spatial` | 单细胞与空间组学 · Single-Cell & Spatial Omics | 6 | **4,729** | `Scanpy`、`Seurat`、`scvi-tools`、`Squidpy`、`scVelo`、`CellRank` |
+| 9 | `proteomics-metabolomics` | 蛋白质组、代谢组与蛋白功能 · Proteomics, Metabolomics & Protein Function | 4 | **3,925** | `OpenMS`、`DIA-NN`、`FragPipe`、`MZmine`、`xcms`、`InterProScan` |
+| 10 | `structural-biology` | 结构生物学与生物分子模拟 · Structural Biology & Biomolecular Simulation | 5 | **3,892** | `AlphaFold`、`ColabFold`、`RFdiffusion`、`ProteinMPNN`、`OpenMM`、`RELION` |
+| 11 | `ecology-biodiversity` | 生态学与生物多样性 · Ecology & Biodiversity | 5 | **3,240** | `vegan`、`rgbif`、`biomod2`、`BirdNET`、`MegaDetector`、`ctmm` |
+| 12 | `systems-synthetic-biology` | 系统生物学与合成生物学 · Systems & Synthetic Biology | 5 | **3,026** | `COBRApy`、`libSBML`、`Tellurium`、`COPASI`、`PhysiCell`、`DNA Chisel` |
+| 13 | `evolution-phylogenetics` | 进化、系统发育与群体遗传 · Evolution, Phylogenetics & Population Genetics | 5 | **2,982** | `IQ-TREE`、`RAxML-NG`、`BEAST 2`、`msprime`、`SLiM`、`Nextstrain` |
+| 14 | `ml-ai-biology` | 生物学中的机器学习与人工智能 · Machine Learning & AI for Biology | 5 | **2,666** | `ESM`、`ProtTrans`、`Evo`、`scGPT`、`BioBERT`、`ProteinGym` |
 
 <!-- /oci:sort-rows -->
 
@@ -137,7 +137,7 @@
 > **完整方法论**：[**`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)（[English](docs/METHODOLOGY_AND_ARCHITECTURE.md)）推导了全部排序公式、同名陷阱守卫、去重规则与前端检索复杂度上界，并由 [`scripts/verify_methodology.py`](scripts/verify_methodology.py) 的 **20 项自动核验**支撑。
 
 <div align="center">
-<img src="docs/assets/analytics-math-panels.zh.svg" width="920" alt="GitHub 星标集中度（基尼系数 0.8596）、来源数量、影响力与活跃度得分。前 1% 的 GitHub 仓库占全部星标的 48.2%。">
+<img src="docs/assets/analytics-math-panels.zh.svg" width="920" alt="GitHub 星标集中度（基尼系数 0.8414）、来源数量、影响力与活跃度得分。前 1% 的 GitHub 仓库占全部星标的 42.0%。">
 </div>
 
 ### 1. 归一化综合质量评分（`compute_quality_and_flags`）
@@ -158,13 +158,13 @@ GitHub 影响力在 $`s^{\star} = 10^{45/13.5} - 1 \approx 2{,}153.43`$ 星处�
 
 ### 2. 星标集中度（基尼系数 $`G`$）与小众宝藏识别
 
-把全部 $`N = 57{,}513`$ 个 GitHub 生物仓库按星标排序，基尼系数显示出极强的偏斜：
+把全部 $`N = 57{,}492`$ 个 GitHub 生物仓库按星标排序，基尼系数显示出极强的偏斜：
 
 ```math
-G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8596 \qquad (\text{top }1\% = 48.2\%\text{ of stars},\;\; s < 60\text{ accounts for }88.2\%).
+G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8414 \qquad (\text{top }1\% = 42.0\%\text{ of stars},\;\; s < 60\text{ accounts for }88.4\%).
 ```
 
-只按星标排序会埋没专业课题组代码。OpenBioIndex 用下面的规则找出 **33,790 个活跃小众宝藏**（占全库 `42.2%`）：
+只按星标排序会埋没专业课题组代码。OpenBioIndex 用下面的规则找出 **33,941 个活跃小众宝藏**（占全库 `42.4%`）：
 
 ```math
 \mathrm{IsNicheGem}(r) \iff \neg\mathrm{archived} \;\land\; s < 60 \;\land\; (\Delta t \le 365 \lor \mathrm{has\_release}) \;\land\; S_{\mathrm{rel}} \ge 35.
@@ -174,8 +174,8 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8596
 
 每条记录带有 29 位来源掩码 $`\sigma_i`$：
 
-- **62,039 条（`77.5%`）** 只被一个通道发现（$`\operatorname{popcount}(\sigma_i)=1`$）。
-- **17,961 条（`22.5%`）** 被 2 至 12 个独立通道交叉确认：2 个通道 `12,502` 条、3 个通道 `3,582` 条、4 个及以上 `1,877` 条。
+- **62,019 条（`77.5%`）** 只被一个通道发现（$`\operatorname{popcount}(\sigma_i)=1`$）。
+- **17,981 条（`22.5%`）** 被 2 至 12 个独立通道交叉确认：2 个通道 `12,521` 条、3 个通道 `3,582` 条、4 个及以上 `1,878` 条。
 
 ---
 
@@ -193,7 +193,7 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8596
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | 跨平台仓库名/DOI/主页去重，SPDX/语言/URL 规范化，生成 21 列 JSON |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 结构、规范度与基准门禁，以及 20 项数学、守恒与实证核验 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | 确定性中英文 SVG 图（`docs/assets/`）、从模板渲染 README、MathJax 与链接检查 |
-| [`data/`](data/) · [`public/data/`](public/data/) | 343 个 GitHub 种子、30 个非 GitHub 种子、588 个严格话题、`repos.json`（`23.04 MB`）、`meta.json`、`desc_zh.json`（`373` 条人工中文简介） |
+| [`data/`](data/) · [`public/data/`](public/data/) | 343 个 GitHub 种子、30 个非 GitHub 种子、588 个严格话题、`repos.json`（`22.91 MB`）、`meta.json`、`desc_zh.json`（`373` 条人工中文简介） |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 网页图谱（洞察视图、洛伦兹曲线与许可证分析、结构化与中英同义词检索）；WebGL2 玻璃控件来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)（MIT，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)） |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml)（Python、MathJax、SVG 与 Vite 校验）和 [`weekly-sync.yml`](.github/workflows/weekly-sync.yml)（每周一 `03:00 UTC` 同步并部署 Pages） |
 
