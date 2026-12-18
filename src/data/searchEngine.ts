@@ -1,5 +1,5 @@
 import type { FilterState, RepoRecord } from '../types/catalog';
-import type { LoadedCatalog } from './loadCatalog';
+import type { LoadedCatalog, SearchLabels, SearchTextChunk } from './loadCatalog';
 
 const SYSTEMS_LANGS = new Set(['rust', 'julia', 'c++', 'c', 'zig', 'fortran']);
 
@@ -181,6 +181,85 @@ export const DEFAULT_FILTERS: FilterState = {
   pageSize: 30,
 };
 
+interface CompiledTermGroup {
+  /** Variants left after dropping any that contain a shorter variant */
+  minimal: string[];
+  textHit: Uint8Array;
+  domBits: number;
+  subHit: Uint8Array;
+  anySub: boolean;
+  platHit: Uint8Array;
+  srcBits: number;
+  langHit: Uint8Array;
+}
+
+/** Sets out[id] = 1 for every record whose own text contains needle: one native scan per chunk. */
+function markTextHits(chunks: SearchTextChunk[], needle: string, out: Uint8Array): void {
+  const wideNeedle = /[^\u0000-\u00ff]/.test(needle);
+  for (let c = 0; c < chunks.length; c++) {
+    const { text, starts, ids, wide } = chunks[c];
+    if (wideNeedle && !wide) continue;
+    const last = starts.length - 1;
+    let pos = text.indexOf(needle);
+    while (pos !== -1) {
+      let lo = 0;
+      let hi = last;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (starts[mid] <= pos) lo = mid;
+        else hi = mid - 1;
+      }
+      out[ids[lo]] = 1;
+      if (lo === last) break;
+      pos = text.indexOf(needle, starts[lo + 1]);
+    }
+  }
+}
+
+function anyVariantIn(label: string, variants: string[]): boolean {
+  for (let v = 0; v < variants.length; v++) {
+    if (label.includes(variants[v])) return true;
+  }
+  return false;
+}
+
+function compileTermGroup(
+  variants: string[],
+  labels: SearchLabels,
+  chunks: SearchTextChunk[],
+  size: number,
+): CompiledTermGroup {
+  // A variant that contains another variant only matches records the shorter one already matches
+  const minimal = variants.filter((v, i) => !variants.some((u, j) => j !== i && u !== v && v.includes(u)));
+  const textHit = new Uint8Array(size);
+  for (const v of minimal) markTextHits(chunks, v, textHit);
+  let domBits = 0;
+  labels.domains.forEach((d, i) => {
+    if (anyVariantIn(d, variants)) domBits |= 1 << i;
+  });
+  const subHit = new Uint8Array(labels.subs.length);
+  let anySub = false;
+  labels.subs.forEach((sub, i) => {
+    if (anyVariantIn(sub, variants)) {
+      subHit[i] = 1;
+      anySub = true;
+    }
+  });
+  const platHit = new Uint8Array(labels.platforms.length);
+  labels.platforms.forEach((p, i) => {
+    if (anyVariantIn(p, variants)) platHit[i] = 1;
+  });
+  let srcBits = 0;
+  for (const entry of labels.registrySources) {
+    if (anyVariantIn(entry.token, variants)) srcBits |= entry.bit;
+  }
+  const langHit = new Uint8Array(labels.langs.length);
+  labels.langs.forEach((l, i) => {
+    if (anyVariantIn(l, variants)) langHit[i] = 1;
+  });
+  return { minimal, textHit, domBits, subHit, anySub, platHit, srcBits, langHit };
+}
+
 export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState): RepoRecord[] {
   const pq = parseSearchQuery(filters.q, catalog);
   if (pq.opDomainImpossible) return [];
@@ -217,6 +296,14 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   const termGroupCount = pq.termGroups.length;
   const negCount = pq.negTerms.length;
   const hasStarOp = pq.starsMin >= 0 || pq.starsMax < Infinity;
+  const compiled = pq.termGroups.map((variants) =>
+    compileTermGroup(variants, catalog.searchLabels, catalog.searchText, list.length),
+  );
+  let negHit: Uint8Array | null = null;
+  if (negCount > 0) {
+    negHit = new Uint8Array(list.length);
+    for (const neg of pq.negTerms) markTextHits(catalog.searchText, neg, negHit);
+  }
 
   for (let i = 0; i < list.length; i++) {
     const r = list[i];
@@ -282,35 +369,29 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     if (filters.freshness === '180d' && r.pushedDays > 180) continue;
     if (filters.freshness === '365d' && r.pushedDays > 365) continue;
 
-    if (negCount > 0) {
-      let hitNeg = false;
-      for (let n = 0; n < negCount; n++) {
-        const neg = pq.negTerms[n];
-        if (
-          r.fullNameLower.includes(neg) ||
-          r.descLower.includes(neg) ||
-          r.topicsLower.includes(neg)
-        ) {
-          hitNeg = true;
-          break;
-        }
-      }
-      if (hitNeg) continue;
-    }
+    if (negHit !== null && negHit[r.id] === 1) continue;
 
-    // Multi-term keyword + bilingual synonym match across pre-joined searchAllLower haystack
+    // Multi-term keyword + bilingual synonym match: label hits (domain, subfield, platform, registry,
+    // language) are bitmask tests compiled once per query; only the record's own text is scanned
     if (termGroupCount > 0) {
-      const hay = r.searchAllLower;
+      const effDom = r.domMask !== 0 ? r.domMask : 1 << r.primaryDomIdx;
       let matchedAll = true;
       for (let g = 0; g < termGroupCount; g++) {
-        const variants = pq.termGroups[g];
-        let matchedGroup = false;
-        for (let v = 0; v < variants.length; v++) {
-          if (hay.includes(variants[v])) {
-            matchedGroup = true;
-            break;
+        const cg = compiled[g];
+        let matchedGroup =
+          (cg.domBits & effDom) !== 0 ||
+          cg.platHit[r.platformIdx] === 1 ||
+          (cg.srcBits & r.srcMask) !== 0 ||
+          cg.langHit[r.langIdx] === 1;
+        if (!matchedGroup && cg.anySub) {
+          for (let k = 0; k < r.subIdxs.length; k++) {
+            if (cg.subHit[r.subIdxs[k]] === 1) {
+              matchedGroup = true;
+              break;
+            }
           }
         }
+        if (!matchedGroup && cg.textHit[r.id] === 1) matchedGroup = true;
         if (!matchedGroup) {
           matchedAll = false;
           break;
@@ -336,18 +417,29 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     for (let i = 0; i < out.length; i++) {
       const r = out[i];
       let b = 0;
+      // Names with spaces are paper or record titles (Zenodo, swMATH): a hit there is not a name hit
+      const titleLike = r.fullNameLower.includes(' ');
       if (r.fullNameLower === qJoined || r.fullNameLower.endsWith(slashQ)) {
-        b += 60;
-      } else if (r.fullNameLower.includes(qJoined)) {
+        // A generic word ("blast") names many abandoned repos: only established ones take the top slot
+        if (r.quality >= 50) b += 60;
+      } else if (!titleLike && r.fullNameLower.includes(qJoined)) {
         b += 40;
       }
       let nameHits = 0;
       let directAll = true;
+      // Synonyms count as direct hits: a tool described as "single-cell" ranks for 单细胞
       for (let t = 0; t < termGroupCount; t++) {
-        const primary = pq.termGroups[t][0];
-        if (r.fullNameLower.includes(primary)) {
+        const cg = compiled[t];
+        let inName = false;
+        for (let v = 0; v < cg.minimal.length && !titleLike; v++) {
+          if (r.fullNameLower.includes(cg.minimal[v])) {
+            inName = true;
+            break;
+          }
+        }
+        if (inName) {
           nameHits++;
-        } else if (!r.descLower.includes(primary) && !r.topicsLower.includes(primary) && !r.langLower.includes(primary)) {
+        } else if (cg.textHit[r.id] !== 1 && cg.langHit[r.langIdx] !== 1) {
           directAll = false;
         }
       }
