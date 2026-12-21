@@ -45,10 +45,10 @@ OpenBioIndex 是一个确定性的生物软件发现、去重与检索系统，�
 c_i = \operatorname{popcount}(\sigma_i) \ge 1.
 ```
 
-当前目录共有 **80,000** 个已核验工具：GitHub 上 **57,492** 个，GitHub 之外 **22,508** 个。捕获-再捕获重数 $`c_i`$ 衡量各通道的互补程度：
+当前目录共有 **80,000** 个已核验工具：GitHub 上 **57,357** 个，GitHub 之外 **22,643** 个。捕获-再捕获重数 $`c_i`$ 衡量各通道的互补程度：
 
-- **62,019 个工具（`77.5%`）** 只被单一通道发现（$`c_i = 1`$），少了这个通道就会漏掉。例如只在 Bioconductor 发布的 R 包、Galaxy 封装，以及只有 bio.tools 条目或课题组页面的工具。
-- **17,981 个工具（`22.5%`）** 被两个或更多通道确认：$`c_i=2`$ 的 12,521 个，$`c_i=3`$ 的 3,582 个，$`c_i \ge 4`$ 的 1,878 个。
+- **61,935 个工具（`77.4%`）** 只被单一通道发现（$`c_i = 1`$），少了这个通道就会漏掉。例如只在 Bioconductor 发布的 R 包、Galaxy 封装，以及只有 bio.tools 条目或课题组页面的工具。
+- **18,065 个工具（`22.6%`）** 被两个或更多通道确认：$`c_i=2`$ 的 12,564 个，$`c_i=3`$ 的 3,616 个，$`c_i \ge 4`$ 的 1,885 个。
 
 外部爬虫找到的 GitHub 链接还会回流给 GitHub 爬虫（`channel_external_links`）。因此被 bio.tools、Bioconductor、PyPI 或 Zenodo 链接的 GitHub 仓库，会在其规范卡片上保留这些来源位。
 
@@ -90,15 +90,15 @@ m_i^{\mathrm{dom}} = \sum_{d \in D_i} 2^d \neq 0,
 \bigl(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}\bigr) \neq 0.
 ```
 
-全部 **80,000** 条记录与 **74 个子方向**中，学科归属总数为 $`\sum_{d} N_d = 108{,}251`$，即平均每个工具 **1.353** 个学科。记学科占比 $`p_d = N_d / \sum_{k} N_k`$，香农熵为：
+全部 **80,000** 条记录与 **74 个子方向**中，学科归属总数为 $`\sum_{d} N_d = 108{,}242`$，即平均每个工具 **1.353** 个学科。记学科占比 $`p_d = N_d / \sum_{k} N_k`$，香农熵为：
 
 ```math
 H(D) = -\sum_{d} p_d \log_2 p_d = 3.417\text{ bits}
 \qquad
-\left(\frac{H(D)}{\log_2 14} = 89.7\%\text{ of maximum uniformity}\right).
+\left(\frac{H(D)}{\log_2 14} = 89.8\%\text{ of maximum uniformity}\right).
 ```
 
-归一化熵达到 $`89.7\%`$，说明各学科覆盖均衡：从基因组、转录组与单细胞组学，到蛋白质组、结构生物学、进化、微生物组、生态学、系统与合成生物学、医学遗传、成像与神经科学、生物 AI、工作流基础设施，再到教学资源。
+归一化熵达到 $`89.8\%`$，说明各学科覆盖均衡：从基因组、转录组与单细胞组学，到蛋白质组、结构生物学、进化、微生物组、生态学、系统与合成生物学、医学遗传、成像与神经科学、生物 AI、工作流基础设施，再到教学资源。
 
 ---
 
@@ -140,19 +140,19 @@ R(365) = \frac{22}{e} \approx 8.093.
 - **来源分 $`P_{\mathrm{prov}} \in [0, 13]`$**：$`\min(13.0, S_{\mathrm{rel}} / 10.0)`$。
 - **归档扣分**：`is_archived` 为真时扣 `18.0` 分，第 4 项核验检查该值是否精确。
 
-全部 80,000 条记录的质量分范围为 $`[1.0, 99.8]`$，中位数 **41.6**，均值 **41.90**。
+全部 80,000 条记录的质量分范围为 $`[1.0, 100.0]`$，中位数 **41.6**，均值 **41.89**。
 
 ---
 
 ## 5. 星标长尾集中度（洛伦兹曲线、基尼系数）与小众宝藏
 
-把 GitHub 仓库按星标从小到大排列为 $`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$（$`N = 57{,}492`$），基尼系数为：
+把 GitHub 仓库按星标从小到大排列为 $`s_{(1)} \le s_{(2)} \le \dots \le s_{(N)}`$（$`N = 57{,}357`$），基尼系数为：
 
 ```math
-G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.8414.
+G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.8413.
 ```
 
-分布极度偏斜（$`G = 0.8414`$）：**前 1% 的仓库拥有 42.0% 的星标**，而 **88.4% 的 GitHub 生物仓库不足 60 星**。因此 OpenBioIndex 设有**小众宝藏**识别（`flags & 4`）：
+分布极度偏斜（$`G = 0.8413`$）：**前 1% 的仓库拥有 41.9% 的星标**，而 **88.3% 的 GitHub 生物仓库不足 60 星**。因此 OpenBioIndex 设有**小众宝藏**识别（`flags & 4`）：
 
 ```math
 \begin{aligned}
@@ -161,7 +161,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.84
 \end{aligned}
 ```
 
-人工信号指种子、JOSS 论文、生物组织成员身份，或 arXiv、bioRxiv 代码链接。对 GitHub 之外的记录，活跃窗口放宽到 $`\Delta t \le 540`$ 天；Bioconductor、工作流平台与 Zenodo 视为活跃，引用类平台（bio.tools、期刊）不参与；下载量须低于 $`d < 50{,}000`$。当前目录中共有 **33,941 个工具（`42.4%`）** 属于活跃小众宝藏。
+人工信号指种子、JOSS 论文、生物组织成员身份，或 arXiv、bioRxiv 代码链接。对 GitHub 之外的记录，活跃窗口放宽到 $`\Delta t \le 540`$ 天；Bioconductor、工作流平台与 Zenodo 视为活跃，引用类平台（bio.tools、期刊）不参与；下载量须低于 $`d < 50{,}000`$。当前目录中共有 **33,912 个工具（`42.4%`）** 属于活跃小众宝藏。
 
 ---
 
@@ -218,7 +218,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.84
 | 多标签位掩码 | $`m_i^{\mathrm{dom}} \neq 0`$，$`(m_i^{\mathrm{dom}} \mathbin{\&} 2^{d_i^\star}) \neq 0`$ | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #9、#17 |
 | 影响力饱和 | $`I_{\mathrm{GH}} = \min(45, 13.5\log_{10}(s+1))`$（$`s^\star = 2{,}153`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #1、#3 |
 | 活跃度半衰期 | $`R(\Delta t) = 22 e^{-\Delta t/365}`$（$`t_{1/2} = 253\text{ d}`$） | [`taxonomy.py`](../scripts/taxonomy.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #2、#4 |
-| 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.8414`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11、#12 |
+| 星标洛伦兹曲线与基尼系数 | $`G = \frac{\sum (2i-N-1)s_{(i)}}{N\sum s_{(i)}} = 0.8413`$ | [`InsightsView.tsx`](../src/components/InsightsView.tsx) | [`verify_methodology.py`](../scripts/verify_methodology.py) #11、#12 |
 | 划分守恒 | 平台 = 语言 = 许可证 = $`80{,}000`$ | [`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`verify_methodology.py`](../scripts/verify_methodology.py) #5–#7、#15 |
 | 规范去重 | `extract_github_slug` + DOI + 规范 URL/主页 | [`normalizers.py`](../scripts/normalizers.py)、[`merge_all_platforms.py`](../scripts/merge_all_platforms.py) | [`test_merge_dedup.py`](../scripts/tests/test_merge_dedup.py)、#13 |
 | 列式检索 | 21 列元组（`1.74×`），运算符 + 位掩码过滤（单次 < 60 ms） | [`loadCatalog.ts`](../src/data/loadCatalog.ts)、[`searchEngine.ts`](../src/data/searchEngine.ts) | [`verify_frontend.mjs`](../scripts/verify_frontend.mjs)、#19 |
