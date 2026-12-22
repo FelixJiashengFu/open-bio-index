@@ -514,7 +514,7 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   } else if (filters.sort === 'rising') {
     out.sort((a, b) => b.starsDelta - a.starsDelta || a.pushedDays - b.pushedDays || b.stars - a.stars);
   } else if (filters.sort === 'created') {
-    out.sort((a, b) => b.createdDate.localeCompare(a.createdDate) || b.stars - a.stars);
+    out.sort((a, b) => b.createdDateNum - a.createdDateNum || b.stars - a.stars);
   } else if (filters.sort === 'name') {
     // Plain code-unit order: localeCompare costs about 100 ms on 80,000 names
     out.sort((a, b) => (a.fullNameLower < b.fullNameLower ? -1 : a.fullNameLower > b.fullNameLower ? 1 : 0));
