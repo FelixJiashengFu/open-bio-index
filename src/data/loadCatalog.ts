@@ -25,6 +25,9 @@ export interface LoadedCatalog {
   searchLabels: SearchLabels;
   /** Each record's own text (name, description, topics, curated Chinese) packed for native indexOf scans */
   searchText: SearchTextChunk[];
+  /** Where record id's text sits: chunk searchText[textChunk[id]], slot textSlot[id] within it */
+  textChunk: Int32Array;
+  textSlot: Int32Array;
 }
 
 /** Records ids[k] joined by NUL; starts[k] is record k's offset in text. wide: holds chars above U+00FF. */
@@ -53,7 +56,13 @@ function asciiPunctuation(text: string): string {
   return text.replace(TYPOGRAPHIC_RE, (ch) => TYPOGRAPHIC_ASCII[ch] ?? '-');
 }
 
-function buildSearchChunks(recordText: string[]): SearchTextChunk[] {
+function buildSearchChunks(recordText: string[]): {
+  chunks: SearchTextChunk[];
+  textChunk: Int32Array;
+  textSlot: Int32Array;
+} {
+  const textChunk = new Int32Array(recordText.length);
+  const textSlot = new Int32Array(recordText.length);
   const narrow: number[] = [];
   const wide: number[] = [];
   for (let i = 0; i < recordText.length; i++) {
@@ -73,12 +82,14 @@ function buildSearchChunks(recordText: string[]): SearchTextChunk[] {
       for (let k = 0; k < ids.length; k++) {
         parts[k] = recordText[ids[k]];
         starts[k] = offset;
+        textChunk[ids[k]] = chunks.length;
+        textSlot[ids[k]] = k;
         offset += parts[k].length + 1;
       }
       chunks.push({ ids, starts, text: parts.join('\u0000'), wide: isWide });
     }
   }
-  return chunks;
+  return { chunks, textChunk, textSlot };
 }
 
 export interface SearchLabels {
@@ -349,7 +360,7 @@ export function hydrateCatalog(
   for (const r of repos) repoByNameLower.set(r.fullNameLower, r);
 
   // Records with CJK or other wide characters get their own chunks so the rest stays one-byte in V8
-  const searchText = buildSearchChunks(recordText);
+  const { chunks: searchText, textChunk, textSlot } = buildSearchChunks(recordText);
 
   return {
     meta,
@@ -371,6 +382,8 @@ export function hydrateCatalog(
       langs: langNamesLower,
     },
     searchText,
+    textChunk,
+    textSlot,
   };
 }
 
