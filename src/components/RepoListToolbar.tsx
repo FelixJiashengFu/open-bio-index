@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Download, LayoutGrid, List, SlidersHorizontal, X } from 'lucide-react';
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 import type { LoadedCatalog } from '../data/loadCatalog';
@@ -47,6 +48,8 @@ export function RepoListToolbar({
   onExportCsv,
   onExportJson,
 }: RepoListToolbarProps) {
+  const exportCapId = useId();
+  const isExportCapped = totalMatches > exportLimit;
   const chips: { key: string; label: string; clear: () => void }[] = [];
   if (filters.q) chips.push({ key: 'q', label: `"${filters.q}"`, clear: () => onUpdate({ q: '' }) });
   if (filters.domain) {
@@ -199,6 +202,11 @@ export function RepoListToolbar({
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t(lang, 'exportJson')}</span>
             </button>
+            {isExportCapped && (
+              <span id={exportCapId} className="sr-only">
+                {t(lang, 'exportCapped')}
+              </span>
+            )}
           </div>
         </div>
       </div>

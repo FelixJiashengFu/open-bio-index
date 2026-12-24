@@ -6,6 +6,7 @@ import { Divider, Rails } from './components/Frame';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { InsightsView, WeeklyView } from './components/InsightsView';
+import { LiveAnnouncerProvider, useLiveAnnouncer } from './components/LiveAnnouncer';
 import { Pagination } from './components/Pagination';
 import { RepoCard } from './components/RepoCard';
 import { RepoDrawer } from './components/RepoDrawer';
@@ -36,10 +37,12 @@ function triggerDownload(content: string, filename: string, mime: string) {
   setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
-export function App() {
+function AppContent() {
   const { dark, toggleTheme } = useTheme();
   const { catalog, changelog, loading, isHydratingFull, error, reload } = useCatalog();
   const { filters, activeTab, setActiveTab, updateFilters, resetFilters } = useUrlFilters();
+  const { announce } = useLiveAnnouncer();
+  const [retryingLoad, setRetryingLoad] = useState(false);
 
   const [lang, setLang] = useState<Lang>(() => {
     try {
@@ -159,6 +162,7 @@ export function App() {
   const runExportCsv = () => {
     if (!catalog) return;
     triggerDownload(exportReposAsCsv(catalog, filteredRepos.slice(0, EXPORT_LIMIT)), 'openbioindex-filtered.csv', 'text/csv;charset=utf-8');
+    announceExport('CSV', filteredRepos.length);
   };
 
   const runExportJson = () => {
@@ -177,6 +181,7 @@ export function App() {
       topics: r.topics,
     }));
     triggerDownload(JSON.stringify(payload, null, 2), 'openbioindex-filtered.json', 'application/json');
+    announceExport('JSON', filteredRepos.length);
   };
 
   const handleExportCsv = () => {
@@ -472,6 +477,14 @@ export function App() {
         onToggleLang={() => setLang((l) => (l === 'zh' ? 'en' : 'zh'))}
       />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <LiveAnnouncerProvider>
+      <AppContent />
+    </LiveAnnouncerProvider>
   );
 }
 
