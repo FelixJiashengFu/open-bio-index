@@ -145,7 +145,7 @@ export function FilterSidebar({
           <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
             {t(lang, 'platformFacet')}
           </h3>
-          <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
+          <div className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1">
             <button
               type="button"
               aria-pressed={!filters.platform}
@@ -255,7 +255,7 @@ export function FilterSidebar({
         <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
           {t(lang, 'languageFacet')}
         </h3>
-        <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
+        <div className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1">
           <button
             type="button"
             aria-pressed={!filters.lang}
@@ -310,7 +310,7 @@ export function FilterSidebar({
         <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
           {t(lang, 'channelFacet')}
         </h3>
-        <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
+        <div className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1">
           <button
             type="button"
             aria-pressed={!filters.source}
