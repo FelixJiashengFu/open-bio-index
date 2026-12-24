@@ -190,7 +190,7 @@ The browser filters all 80,000 entries instantly with no backend server. `public
   - packs each record's own text (name, description, topics, curated Chinese) into ~1,024-record chunks. Records with CJK or other wide characters get chunks of their own, so the rest stays one-byte in V8
   - sanitizes URLs (`safeHttpUrl`)
   - caches mask expansions
-  - merges `public/data/desc_zh.json` (`373` curated entries)
+  - merges `public/data/desc_zh.json` (`453` curated entries)
 - Query execution ([`filterAndSortRepos`](../src/data/searchEngine.ts)) parses the structured operators `lang:`, `license:`, `platform:`, `domain:`, `stars:>`, `-negation` and `"exact"`. It expands ZH↔EN biology synonym groups (单细胞 ↔ single-cell, 系统发育 ↔ phylogenetics, 宏基因组 ↔ metagenomics, …) and applies bitwise `AND` predicates (`domMask & domBit`, `srcMask & srcBit`). Each term is compiled once per query. Its matches against domain, subfield, platform, registry and language labels become bitmasks. Its matches in record text come from one native scan per chunk, not one `includes` call per record: a single spelling uses `indexOf`, and a synonym group's spellings share one regular-expression pass. A variant that contains a shorter variant is skipped, because its hits are a subset. Synonym groups hold true synonyms only, so a named tool such as Nextflow or AlphaFold is never expanded into its whole field. [`verify_frontend.mjs`](../scripts/verify_frontend.mjs) times every benchmark query and domain filter three times. It fails the build if the median run of any query takes 60 ms or more.
 
 ---

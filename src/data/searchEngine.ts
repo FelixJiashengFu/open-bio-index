@@ -1,5 +1,6 @@
 import type { FilterState, RepoRecord } from '../types/catalog';
-import type { LoadedCatalog, SearchLabels, SearchTextChunk } from './loadCatalog';
+import type { LoadedCatalog, SearchTextChunk } from './loadCatalog';
+import { parseSearchQuery } from './searchQuery';
 
 const SYSTEMS_LANGS = new Set(['rust', 'julia', 'c++', 'c', 'zig', 'fortran']);
 
@@ -63,107 +64,6 @@ for (const group of SYNONYM_GROUPS) {
     }
     SYNONYM_MAP.set(term, existing);
   }
-}
-
-interface ParsedQuery {
-  termGroups: string[][];
-  negTerms: string[];
-  opLang: string;
-  opLicense: string;
-  opPlatform: string;
-  opDomainBit: number;
-  opDomainImpossible: boolean;
-  starsMin: number;
-  starsMax: number;
-  excludeArchivedOp: boolean;
-}
-
-function parseSearchQuery(rawQ: string, catalog: LoadedCatalog): ParsedQuery {
-  const parsed: ParsedQuery = {
-    termGroups: [],
-    negTerms: [],
-    opLang: '',
-    opLicense: '',
-    opPlatform: '',
-    opDomainBit: 0,
-    opDomainImpossible: false,
-    starsMin: -1,
-    starsMax: Infinity,
-    excludeArchivedOp: false,
-  };
-  const trimmed = rawQ.trim();
-  if (!trimmed) return parsed;
-
-  const tokens: string[] = [];
-  const tokenRe = /"([^"]+)"|(\S+)/g;
-  let m: RegExpExecArray | null;
-  while ((m = tokenRe.exec(trimmed)) !== null) {
-    const val = (m[1] ?? m[2] ?? '').trim().toLowerCase();
-    if (val) tokens.push(val);
-  }
-
-  for (const tok of tokens) {
-    if (tok === '-archived' || tok === 'is:unarchived') {
-      parsed.excludeArchivedOp = true;
-      continue;
-    }
-    const colonIdx = tok.indexOf(':');
-    if (colonIdx > 0 && !tok.startsWith('-')) {
-      const op = tok.slice(0, colonIdx);
-      const val = tok.slice(colonIdx + 1);
-      if (val) {
-        if (op === 'lang' || op === 'language') {
-          parsed.opLang = val === 'cpp' ? 'c++' : val === 'js' ? 'javascript' : val === 'ts' ? 'typescript' : val;
-          continue;
-        }
-        if (op === 'license' || op === 'lic') {
-          parsed.opLicense = val;
-          continue;
-        }
-        if (op === 'platform' || op === 'plat') {
-          parsed.opPlatform = val;
-          continue;
-        }
-        if (op === 'domain' || op === 'dom') {
-          let domIdx = catalog.domainIdxById[val];
-          if (domIdx === undefined) {
-            const found = catalog.meta.domains.find(
-              (d) => d.id.includes(val) || d.name_en.toLowerCase().includes(val) || d.name_zh.toLowerCase().includes(val),
-            );
-            if (found) domIdx = catalog.domainIdxById[found.id];
-          }
-          if (domIdx !== undefined) {
-            parsed.opDomainBit = 1 << domIdx;
-          } else {
-            parsed.opDomainImpossible = true;
-          }
-          continue;
-        }
-        if (op === 'stars' || op === 'star') {
-          const sm = /^(>=|<=|>|<)?(\d+)$/.exec(val);
-          if (sm) {
-            const cmp = sm[1] || '>=';
-            const n = Number(sm[2]);
-            if (cmp === '>') parsed.starsMin = Math.max(parsed.starsMin, n + 1);
-            else if (cmp === '>=') parsed.starsMin = Math.max(parsed.starsMin, n);
-            else if (cmp === '<') parsed.starsMax = Math.min(parsed.starsMax, n - 1);
-            else if (cmp === '<=') parsed.starsMax = Math.min(parsed.starsMax, n);
-            continue;
-          }
-        }
-      }
-    }
-
-    if (tok.startsWith('-') && tok.length > 1) {
-      parsed.negTerms.push(tok.slice(1));
-      continue;
-    }
-
-    const syns = SYNONYM_MAP.get(tok);
-    parsed.termGroups.push(syns ? [tok, ...syns] : [tok]);
-  }
-
-  return parsed;
 }
 
 export const DEFAULT_FILTERS: FilterState = {
@@ -263,19 +163,64 @@ function anyVariantIn(label: string, variants: string[]): boolean {
   return false;
 }
 
+// Build the inverse chunk index only if a selective search needs it. It belongs to
+// this catalog snapshot and can be collected when a later sync replaces the catalog.
+const positions = new WeakMap<LoadedCatalog, { chunk: Int32Array; slot: Int32Array }>();
+function recordTextOf(catalog: LoadedCatalog, id: number): string {
+  let index = positions.get(catalog);
+  if (!index) {
+    const chunk = new Int32Array(catalog.repos.length);
+    const slot = new Int32Array(catalog.repos.length);
+    catalog.searchText.forEach(({ ids }, i) => {
+      ids.forEach((key, k) => {
+        chunk[key] = i;
+        slot[key] = k;
+      });
+    });
+    index = { chunk, slot };
+    positions.set(catalog, index);
+  }
+  const { text, starts } = catalog.searchText[index.chunk[id]];
+  const k = index.slot[id];
+  return text.slice(starts[k], k + 1 < starts.length ? starts[k + 1] - 1 : text.length);
+}
+
+// Reuse completed terms while the user adds words, changes facets, or backspaces.
+// Only full scans are reusable. Snapshot identity keeps preview hits isolated
+// from the full catalog, and 16 text bitmaps cost ~1.7 MB per 105k records.
+const termCache = new WeakMap<LoadedCatalog, Map<string, CompiledTermGroup>>();
+const MAX_CACHED_TERMS = 16;
+
 function compileTermGroup(
   variants: string[],
-  labels: SearchLabels,
-  chunks: SearchTextChunk[],
-  size: number,
+  catalog: LoadedCatalog,
+  candidates: RepoRecord[] | null,
 ): CompiledTermGroup {
+  const key = variants[0]; // a normalized term determines its synonym group
+  const cache = termCache.get(catalog);
+  const hit = cache?.get(key);
+  if (hit) return hit;
+  const labels = catalog.searchLabels;
   // A variant that contains another variant only matches records the shorter one already matches
   const minimal = variants.filter((v, i) => !variants.some((u, j) => j !== i && u !== v && v.includes(u)));
-  const textHit = new Uint8Array(size);
-  const narrow = minimal.filter((v) => !/[^\u0000-\u00ff]/.test(v));
-  if (narrow.length > 1) markTextHitsAny(chunks, narrow, textHit);
-  for (const v of minimal) {
-    if (narrow.length <= 1 || !narrow.includes(v)) markTextHits(chunks, v, textHit);
+  const textHit = new Uint8Array(catalog.repos.length);
+  if (candidates === null) {
+    const narrow = minimal.filter((v) => !/[^\u0000-\u00ff]/.test(v));
+    if (narrow.length > 1) markTextHitsAny(catalog.searchText, narrow, textHit);
+    for (const v of minimal) {
+      if (narrow.length <= 1 || !narrow.includes(v)) markTextHits(catalog.searchText, v, textHit);
+    }
+  } else {
+    for (let c = 0; c < candidates.length; c++) {
+      const id = candidates[c].id;
+      const text = recordTextOf(catalog, id);
+      for (let v = 0; v < minimal.length; v++) {
+        if (text.includes(minimal[v])) {
+          textHit[id] = 1;
+          break;
+        }
+      }
+    }
   }
   let domBits = 0;
   labels.domains.forEach((d, i) => {
@@ -301,75 +246,77 @@ function compileTermGroup(
   labels.langs.forEach((l, i) => {
     if (anyVariantIn(l, variants)) langHit[i] = 1;
   });
-  return { minimal, textHit, domBits, subHit, anySub, platHit, srcBits, langHit };
+  const group = { minimal, textHit, domBits, subHit, anySub, platHit, srcBits, langHit };
+  if (!candidates && key.length <= 128) {
+    const entries = cache ?? new Map<string, CompiledTermGroup>();
+    if (entries.size >= MAX_CACHED_TERMS) {
+      const first = entries.keys().next();
+      if (!first.done) entries.delete(first.value);
+    }
+    entries.set(key, group);
+    if (!cache) termCache.set(catalog, entries);
+  }
+  return group;
+}
+
+// Narrow to candidate records once they are under 1/6 of the catalog: per-record tests beat a full scan there
+const NARROW_SCAN_RATIO = 6;
+
+/** A record matches a term group through a label (field, subfield, platform, registry, language) or its text. */
+function groupMatches(cg: CompiledTermGroup, r: RepoRecord): boolean {
+  const effDom = r.domMask !== 0 ? r.domMask : 1 << r.primaryDomIdx;
+  if (
+    (cg.domBits & effDom) !== 0 ||
+    cg.platHit[r.platformIdx] === 1 ||
+    (cg.srcBits & r.srcMask) !== 0 ||
+    cg.langHit[r.langIdx] === 1
+  ) {
+    return true;
+  }
+  if (cg.anySub) {
+    for (let k = 0; k < r.subIdxs.length; k++) {
+      if (cg.subHit[r.subIdxs[k]] === 1) return true;
+    }
+  }
+  return cg.textHit[r.id] === 1;
+}
+
+// A literal phrase has to occur inside a single original field. Joined text
+// chunks alone would let "foo bar" match a name ending in foo and a description
+// starting with bar, or two unrelated topic tags.
+function containsPhrase(r: RepoRecord, value: string, catalog: LoadedCatalog): boolean {
+  return r.fullNameLower.includes(value) || r.descLower.includes(value)
+    || (r.topicsLower.includes(value) && r.topics.some(topic => topic.toLowerCase().includes(value)))
+    || !!catalog.descZhMap[r.fullNameLower]?.toLowerCase().includes(value);
 }
 
 export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState): RepoRecord[] {
-  const pq = parseSearchQuery(filters.q, catalog);
-  if (pq.opDomainImpossible) return [];
-
+  const pq = parseSearchQuery(filters.q, catalog, SYNONYM_MAP);
   const domIdx = filters.domain ? catalog.domainIdxById[filters.domain] : undefined;
-  const domBit = domIdx !== undefined ? 1 << domIdx : 0;
-
   const subIdx = filters.sub ? catalog.subIdxById[filters.sub] : undefined;
-
-  let platIdx: number | undefined;
-  if (filters.platform) {
-    platIdx = catalog.platformIdxById[filters.platform];
-    if (platIdx === undefined) return [];
-  }
-
-  let opPlatIdx: number | undefined;
-  if (pq.opPlatform) {
-    opPlatIdx = catalog.platformIdxById[pq.opPlatform];
-    if (opPlatIdx === undefined) {
-      const matchedPlat = catalog.platforms.find((p) => p.id.includes(pq.opPlatform));
-      if (matchedPlat) opPlatIdx = catalog.platformIdxById[matchedPlat.id];
-      else return [];
-    }
-  }
-
+  const platIdx = filters.platform ? catalog.platformIdxById[filters.platform] : undefined;
   const srcIdx = filters.source ? catalog.sourceIdxById[filters.source] : undefined;
+  if ((filters.domain && !Number.isInteger(domIdx)) || (filters.sub && !Number.isInteger(subIdx))
+    || (filters.platform && !Number.isInteger(platIdx)) || (filters.source && !Number.isInteger(srcIdx))) return [];
+  const domBit = domIdx !== undefined ? 1 << domIdx : 0;
   const srcBit = srcIdx !== undefined ? 1 << srcIdx : 0;
+  const langFilter = filters.lang.toLowerCase();
+  const licFilter = filters.license.toLowerCase();
 
-  const langFilter = filters.lang ? filters.lang.toLowerCase() : '';
-  const licFilter = filters.license ? filters.license.toLowerCase() : '';
-
+  // Stage 1: apply structured fields and sidebar filters before touching text.
+  // Reuse this private result array for successive intersections, preserving
+  // catalog order for quality sorting. Never compact catalog.repos itself.
   const out: RepoRecord[] = [];
   const list = catalog.repos;
-  const termGroupCount = pq.termGroups.length;
-  const negCount = pq.negTerms.length;
-  const hasStarOp = pq.starsMin >= 0 || pq.starsMax < Infinity;
-  const compiled = pq.termGroups.map((variants) =>
-    compileTermGroup(variants, catalog.searchLabels, catalog.searchText, list.length),
-  );
-  let negHit: Uint8Array | null = null;
-  if (negCount > 0) {
-    negHit = new Uint8Array(list.length);
-    const narrowNeg = pq.negTerms.filter((v) => !/[^\u0000-\u00ff]/.test(v));
-    if (narrowNeg.length > 1) markTextHitsAny(catalog.searchText, narrowNeg, negHit);
-    for (const neg of pq.negTerms) {
-      if (narrowNeg.length <= 1 || !narrowNeg.includes(neg)) markTextHits(catalog.searchText, neg, negHit);
-    }
-  }
-
-  for (let i = 0; i < list.length; i++) {
+  nextRecord: for (let i = 0; i < list.length; i++) {
     const r = list[i];
-
-    if ((filters.hideArchived || pq.excludeArchivedOp) && r.isArchived) continue;
-    if (domBit && (r.domMask & domBit) === 0) continue;
-    if (pq.opDomainBit && (r.domMask & pq.opDomainBit) === 0) continue;
+    if (filters.hideArchived && r.isArchived) continue;
+    if (domBit && ((r.domMask || (1 << r.primaryDomIdx)) & domBit) === 0) continue;
     if (subIdx !== undefined && !r.subIdxs.includes(subIdx)) continue;
     if (platIdx !== undefined && r.platformIdx !== platIdx) continue;
-    if (opPlatIdx !== undefined && r.platformIdx !== opPlatIdx) continue;
     if (srcBit && (r.srcMask & srcBit) === 0) continue;
     if (langFilter && r.langLower !== langFilter) continue;
-    if (pq.opLang && (pq.opLang.length < 3 ? r.langLower !== pq.opLang : !r.langLower.includes(pq.opLang))) continue;
     if (licFilter && r.licenseLower !== licFilter) continue;
-    if (pq.opLicense && r.licenseLower !== pq.opLicense && !r.licenseLower.includes(pq.opLicense)) continue;
-    // `stars` holds citations for papers: star filters only apply to repository stars / likes.
-    const sv = r.metric === 'citations' ? -1 : r.stars;
-    if (hasStarOp && (sv < 0 || sv < pq.starsMin || sv > pq.starsMax)) continue;
 
     // Quick preset
     switch (filters.preset) {
@@ -396,7 +343,8 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
         break;
     }
 
-    // Star buckets
+    // Star buckets exclude citation counts.
+    const sv = r.metric === 'citations' ? -1 : r.stars;
     switch (filters.stars) {
       case '500+':
         if (sv < 500) continue;
@@ -417,38 +365,50 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     if (filters.freshness === '180d' && r.pushedDays > 180) continue;
     if (filters.freshness === '365d' && r.pushedDays > 365) continue;
 
-    if (negHit !== null && negHit[r.id] === 1) continue;
-
-    // Multi-term keyword + bilingual synonym match: label hits (domain, subfield, platform, registry,
-    // language) are bitmask tests compiled once per query; only the record's own text is scanned
-    if (termGroupCount > 0) {
-      const effDom = r.domMask !== 0 ? r.domMask : 1 << r.primaryDomIdx;
-      let matchedAll = true;
-      for (let g = 0; g < termGroupCount; g++) {
-        const cg = compiled[g];
-        let matchedGroup =
-          (cg.domBits & effDom) !== 0 ||
-          cg.platHit[r.platformIdx] === 1 ||
-          (cg.srcBits & r.srcMask) !== 0 ||
-          cg.langHit[r.langIdx] === 1;
-        if (!matchedGroup && cg.anySub) {
-          for (let k = 0; k < r.subIdxs.length; k++) {
-            if (cg.subHit[r.subIdxs[k]] === 1) {
-              matchedGroup = true;
-              break;
-            }
-          }
-        }
-        if (!matchedGroup && cg.textHit[r.id] === 1) matchedGroup = true;
-        if (!matchedGroup) {
-          matchedAll = false;
-          break;
-        }
-      }
-      if (!matchedAll) continue;
+    for (const test of pq.metadata) {
+      if (!test(r)) continue nextRecord;
     }
-
     out.push(r);
+  }
+
+  // Stage 2: test only the survivors once metadata or earlier terms have
+  // sufficiently narrowed the search. Broad queries still use native chunk scans.
+  const compiled: CompiledTermGroup[] = [];
+  const termGroupCount = pq.termGroups.length;
+  for (const variants of pq.termGroups) {
+    if (!out.length) return [];
+    const narrow = out.length * NARROW_SCAN_RATIO < list.length;
+    const group = compileTermGroup(variants, catalog, narrow ? out : null);
+    compiled.push(group);
+    let kept = 0;
+    for (const r of out) {
+      if (groupMatches(group, r)) out[kept++] = r;
+    }
+    out.length = kept;
+  }
+
+  for (const { value, negated } of pq.phrases) {
+    let kept = 0;
+    for (const r of out) {
+      if (containsPhrase(r, value, catalog) !== negated) out[kept++] = r;
+    }
+    out.length = kept;
+  }
+
+  if (pq.negTerms.length && out.length) {
+    let kept = 0;
+    if (out.length * NARROW_SCAN_RATIO < list.length) {
+      for (const r of out) {
+        if (!anyVariantIn(recordTextOf(catalog, r.id), pq.negTerms)) out[kept++] = r;
+      }
+    } else {
+      const negHit = new Uint8Array(list.length);
+      for (const term of pq.negTerms) markTextHits(catalog.searchText, term, negHit);
+      for (const r of out) {
+        if (!negHit[r.id]) out[kept++] = r;
+      }
+    }
+    out.length = kept;
   }
 
   // Sort
@@ -514,7 +474,8 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   } else if (filters.sort === 'rising') {
     out.sort((a, b) => b.starsDelta - a.starsDelta || a.pushedDays - b.pushedDays || b.stars - a.stars);
   } else if (filters.sort === 'created') {
-    out.sort((a, b) => b.createdDate.localeCompare(a.createdDate) || b.stars - a.stars);
+    // Dates are ISO YYYY-MM-DD, with the empty string for an unknown date.
+    out.sort((a, b) => a.createdDate === b.createdDate ? b.stars - a.stars : a.createdDate < b.createdDate ? 1 : -1);
   } else if (filters.sort === 'name') {
     // Plain code-unit order: localeCompare costs about 100 ms on 80,000 names
     out.sort((a, b) => (a.fullNameLower < b.fullNameLower ? -1 : a.fullNameLower > b.fullNameLower ? 1 : 0));
@@ -523,30 +484,76 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   return out;
 }
 
-export function findSimilarRepos(catalog: LoadedCatalog, target: RepoRecord, limit = 6): RepoRecord[] {
-  const targetSubSet = new Set(target.subIdxs);
-  const scored: { repo: RepoRecord; sim: number }[] = [];
+// Build posting lists lazily. Most users never request related tools, and a
+// preview catalog must not contribute candidates to the full catalog.
+interface RelatedIndex {
+  domains: number[][];
+  subs: number[][];
+}
+const relatedIndexes = new WeakMap<LoadedCatalog, RelatedIndex>();
 
+function relatedIndex(catalog: LoadedCatalog): RelatedIndex {
+  const cached = relatedIndexes.get(catalog);
+  if (cached) return cached;
+  const domains: number[][] = [];
+  const subs: number[][] = [];
   for (const r of catalog.repos) {
-    if (r.id === target.id) continue;
-    let sim = 0;
-    if (r.primaryDomIdx === target.primaryDomIdx) sim += 3;
-    for (const s of r.subIdxs) {
-      if (targetSubSet.has(s)) sim += 4;
-    }
-    if (sim > 0) {
-      scored.push({ repo: r, sim: sim * 10 + Math.min(10, Math.log10(r.stars + 1) * 2) });
+    (domains[r.primaryDomIdx] ??= []).push(r.id);
+    for (const sub of r.subIdxs) (subs[sub] ??= []).push(r.id);
+  }
+  const index = { domains, subs };
+  relatedIndexes.set(catalog, index);
+  return index;
+}
+
+/** Keep a bounded top list, using shared topics and subfields before quality. */
+export function findSimilarRepos(catalog: LoadedCatalog, target: RepoRecord, limit = 6): RepoRecord[] {
+  if (!Number.isFinite(limit) || limit < 1) return [];
+  limit = Math.floor(limit);
+
+  const { domains, subs } = relatedIndex(catalog);
+  const overlap = new Uint8Array(catalog.repos.length);
+  const ids: number[] = [];
+  for (const sub of new Set(target.subIdxs)) {
+    for (const id of subs[sub] ?? []) {
+      if (overlap[id]++ === 0) ids.push(id);
     }
   }
+  for (const id of domains[target.primaryDomIdx] ?? []) {
+    if (!overlap[id]) ids.push(id);
+  }
 
-  scored.sort((a, b) => b.sim - a.sim);
-  return scored.slice(0, limit).map((x) => x.repo);
+  const tags = new Set(target.topics.filter(t => t !== target.langLower && t !== target.platformId));
+  const top: { repo: RepoRecord; score: number }[] = [];
+  for (const id of ids) {
+    const r = catalog.repos[id];
+    if (r.id === target.id || r.isArchived) continue;
+
+    let shared = 0;
+    if (tags.size) {
+      for (const tag of r.topics) if (tags.has(tag)) shared++;
+    }
+    // Saturate overlap so heavily tagged projects do not dominate the list.
+    const score = (r.primaryDomIdx === target.primaryDomIdx ? 4 : 0)
+      + Math.min(3, overlap[id]) * 6 + Math.min(4, shared) * 3
+      + (target.langLower !== 'other' && r.langLower === target.langLower ? 1 : 0) + r.quality / 100;
+    if (top.length === limit && score < top[limit - 1].score) continue;
+    if (r.fullNameLower === target.fullNameLower || (target.url && r.url === target.url)) continue;
+    let at = top.length;
+    while (at > 0 && score > top[at - 1].score) at--;
+    if (at === limit) continue;
+    top.splice(at, 0, { repo: r, score });
+    if (top.length > limit) top.pop();
+  }
+  return top.map(hit => hit.repo);
 }
 
 /**
  * CSV for spreadsheets. Descriptions and names are crawled third-party text, so a cell that starts
  * with = + - @ (or a tab/CR) is prefixed with ' to stop Excel/Sheets from running it as a formula.
  * A UTF-8 BOM makes Excel read Chinese and other non-ASCII text correctly.
+ * Keep the original column order and put each counter in its own unit. A blank
+ * cell means that metric does not apply, whereas a recorded zero stays zero.
  */
 export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): string {
   const esc = (raw: string) => {
@@ -554,7 +561,7 @@ export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): s
     return `"${v.replace(/"/g, '""')}"`;
   };
   const lines = [
-    'full_name,platform,url,stars,forks,language,license,primary_domain,release_tag,install_cmd,pushed_days_ago,description',
+    'full_name,platform,url,stars,forks,language,license,primary_domain,release_tag,install_cmd,pushed_days_ago,description,metric,citations,likes',
   ];
   for (const r of repos) {
     const dom = catalog.domainIdByIdx[r.primaryDomIdx] || '';
@@ -563,7 +570,7 @@ export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): s
         esc(r.fullName),
         esc(r.platformId),
         esc(r.url),
-        r.stars,
+        r.metric === 'stars' ? r.stars : '',
         r.forks,
         esc(r.language),
         esc(r.license),
@@ -572,6 +579,9 @@ export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): s
         esc(r.installCmd),
         r.pushedDays,
         esc(r.desc),
+        r.metric,
+        r.metric === 'citations' ? r.stars : '',
+        r.metric === 'likes' ? r.stars : '',
       ].join(',')
     );
   }

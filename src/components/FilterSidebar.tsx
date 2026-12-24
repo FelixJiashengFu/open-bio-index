@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { useModalDialog } from '../hooks/useModalDialog';
 import { RotateCcw, X } from 'lucide-react';
 import { SOURCE_LABELS, t } from '../i18n/translations';
 import type {
@@ -36,24 +37,22 @@ export function FilterSidebar({
 }: FilterSidebarProps) {
   const [showAllLangs, setShowAllLangs] = useState(false);
   const [showAllChannels, setShowAllChannels] = useState(false);
-  const mobileCloseRef = useRef<HTMLButtonElement>(null);
+  const mobileDialog = useModalDialog(mobileOpen, onCloseMobile);
+  const desktopRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!mobileOpen) return;
-    const prevFocus = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    mobileCloseRef.current?.focus();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCloseMobile();
+    // Match Tailwind's lg breakpoint. A hidden modal would leave the page inert.
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const dismissOnDesktop = () => {
+      if (!desktop.matches) return;
+      onCloseMobile();
+      // The mobile trigger is now hidden, so return focus to the desktop filters.
+      requestAnimationFrame(() => desktopRef.current?.querySelector('button')?.focus({ preventScroll: true }));
     };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-      prevFocus?.focus();
-    };
+    dismissOnDesktop();
+    desktop.addEventListener('change', dismissOnDesktop);
+    return () => desktop.removeEventListener('change', dismissOnDesktop);
   }, [mobileOpen, onCloseMobile]);
 
   const presets: { id: QuickPreset; label: string }[] = [
@@ -92,8 +91,8 @@ export function FilterSidebar({
 
   const content = (
     <div className="space-y-6 text-[13px]">
-      <div className="flex items-center justify-between">
-        <span className="px-2.5 font-semibold text-sm">{t(lang, 'filtersBtn')}</span>
+      <div className="sticky top-0 z-10 flex items-center justify-between bg-[var(--bg-surface)] py-2 lg:static lg:py-0 lg:bg-transparent">
+        <h2 className="px-2.5 font-semibold text-sm">{t(lang, 'filtersBtn')}</h2>
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -105,11 +104,11 @@ export function FilterSidebar({
             <span>{t(lang, 'resetFilters')}</span>
           </button>
           <button
-            ref={mobileCloseRef}
+            data-dialog-close
             type="button"
             onClick={onCloseMobile}
             aria-label={t(lang, 'close')}
-            className="lg:hidden p-1.5 rounded-full border cursor-pointer"
+            className="lg:hidden p-3 rounded-full border cursor-pointer"
             style={{ borderColor: 'var(--border-default)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -406,11 +405,11 @@ export function FilterSidebar({
         </div>
         <p className="leading-relaxed">{t(lang, 'searchTipsBody')}</p>
         <div className="flex flex-wrap gap-1 font-mono-num text-[10px]">
-          {['lang:python', 'stars:>500', 'license:mit', 'platform:gitlab', '-archived', '单细胞 / single-cell'].map((ex) => (
+          {['lang:python', 'stars:>500', 'license:mit', 'platform:gitlab', '-archived', lang === 'zh' ? '单细胞' : 'single-cell'].map((ex) => (
             <button
               key={ex}
               type="button"
-              onClick={() => onUpdate({ q: ex.includes('/') ? '核磁' : ex })}
+              onClick={() => onUpdate({ q: ex })}
               className="px-1.5 py-0.5 rounded border hover:bg-[var(--accent-primary-soft)] cursor-pointer"
               style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
             >
@@ -425,7 +424,7 @@ export function FilterSidebar({
   return (
     <>
       {/* Desktop Sticky Sidebar */}
-      <aside aria-label={t(lang, 'filtersBtn')} className="hidden lg:block w-60 shrink-0">
+      <aside ref={desktopRef} aria-label={t(lang, 'filtersBtn')} className="hidden lg:block w-60 shrink-0">
         <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2 pb-4">
           {content}
           <a
@@ -448,12 +447,11 @@ export function FilterSidebar({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div
+        <dialog
+          {...mobileDialog}
           id="mobile-filter-drawer"
-          role="dialog"
-          aria-modal="true"
           aria-label={t(lang, 'filtersBtn')}
-          className="fixed inset-0 z-50 lg:hidden flex"
+          className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-inherit open:flex backdrop:bg-transparent"
         >
           <div
             className="fixed inset-0 bg-black/45"
@@ -461,7 +459,7 @@ export function FilterSidebar({
             aria-hidden="true"
           />
           <div
-            className="relative w-72 max-w-[85vw] h-full p-4 overflow-y-auto border-r z-10 rounded-r-3xl"
+            className="relative w-72 max-w-[85vw] h-full p-4 overflow-y-auto overscroll-contain scroll-pt-16 border-r z-10 rounded-r-3xl"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-default)',
@@ -469,7 +467,7 @@ export function FilterSidebar({
           >
             {content}
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

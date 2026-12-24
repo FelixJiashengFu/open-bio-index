@@ -190,7 +190,7 @@ G = \frac{\sum_{i=1}^{N} (2i - N - 1)\,s_{(i)}}{N \sum_{i=1}^{N} s_{(i)}} = 0.84
   - 把每条记录自身的文本（名称、简介、话题、人工中文简介）按约 1,024 条一组打包。含中日韩或其他宽字符的记录单独成组，其余文本在 V8 中保持单字节存储
   - 清洗 URL（`safeHttpUrl`）
   - 缓存掩码展开结果
-  - 合并 `public/data/desc_zh.json`（`373` 条人工中文简介）
+  - 合并 `public/data/desc_zh.json`（`453` 条人工中文简介）
 - 查询（[`filterAndSortRepos`](../src/data/searchEngine.ts)）解析 `lang:`、`license:`、`platform:`、`domain:`、`stars:>`、`-排除词`、`"精确短语"` 等结构化运算符，展开中英生物同义词组（单细胞 ↔ single-cell、系统发育 ↔ phylogenetics、宏基因组 ↔ metagenomics……），再执行按位 `AND` 过滤（`domMask & domBit`、`srcMask & srcBit`）。每个检索词每次查询只编译一次：命中学科、子方向、平台、登记源与语言标签的部分转成位掩码；命中记录文本的部分对每个分组做一次原生扫描，而不是对每条记录各调用一次 `includes`：单个写法用 `indexOf`，同一同义词组的多个写法合并成一次正则扫描。若某个同义词包含另一个更短的同义词，其命中必为子集，直接跳过。同义词组只收真正的同义词，所以 Nextflow、AlphaFold 这类具体工具名不会被扩展成整个领域。[`verify_frontend.mjs`](../scripts/verify_frontend.mjs) 把每条基准查询与学科过滤各计时三次，任何查询的中位耗时达到 60 ms 即判构建失败。
 
 ---

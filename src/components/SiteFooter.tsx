@@ -23,6 +23,8 @@ export function SiteFooter({ lang, version, meta, onChangeTab, onToggleLang }: S
       title: t(lang, 'footerExplore'),
       links: [
         { label: t(lang, 'tabCatalog'), onClick: go('catalog') },
+        { label: zh ? '精选专题' : 'Collections', onClick: go('collections') },
+        { label: zh ? '我的收藏' : 'Library', onClick: go('library') },
         { label: t(lang, 'tabWeekly'), onClick: go('weekly') },
         { label: t(lang, 'tabInsights'), onClick: go('insights') },
       ],

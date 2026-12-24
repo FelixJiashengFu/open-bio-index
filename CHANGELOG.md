@@ -2,6 +2,16 @@
 
 All notable releases and catalog milestones of **OpenBioIndex** are documented here.
 
+## [Unreleased]
+
+### Discovery and comparison
+- Updated the renamed OmniPath seed and its Chinese description to the canonical repository.
+- Added 16 bilingual collections featuring 64 tools, plus 80 curated Chinese summaries.
+- Added literal phrases, field and presence filters, negative conditions, interactive search examples and faster selective queries.
+- Added local bookmarks, notes, saved searches, four-way comparisons and shareable links.
+- Added a small first-load preview, a standalone offline build and keyboard-accessible drawers.
+- Changed exports to separate stars, paper citations and model likes.
+
 ## [v1.0.0] — 2026-12-17
 
 First release of OpenBioIndex, the biology counterpart of [OpenChemIndex](https://github.com/FelixJiashengFu/open-chem-index) and [OpenPhysIndex](https://github.com/FelixJiashengFu/open-phys-index).

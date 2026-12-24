@@ -2,40 +2,47 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchCatalogData, type LoadedCatalog } from '../data/loadCatalog';
 import type { WeeklyChangelog } from '../types/catalog';
 
-export function useCatalog() {
-  const [catalog, setCatalog] = useState<LoadedCatalog | null>(null);
-  const [changelog, setChangelog] = useState<WeeklyChangelog | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const abortRef = useRef<AbortController | null>(null);
+interface CatalogState {
+  catalog: LoadedCatalog | null;
+  changelog: WeeklyChangelog | null;
+  previewing: boolean;
+  error: string | null;
+}
 
-  const load = useCallback(async () => {
+const EMPTY: CatalogState = { catalog: null, changelog: null, previewing: false, error: null };
+
+export function useCatalog(enablePreview = true) {
+  const [state, setState] = useState<CatalogState>(EMPTY);
+  const abortRef = useRef<AbortController | null>(null);
+  const previewOnMount = useRef(enablePreview);
+
+  const load = useCallback(async (requestPreview: boolean) => {
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
-    setLoading(true);
-    setError(null);
+    setState(EMPTY);
     try {
-      const data = await fetchCatalogData(controller.signal);
+      const data = await fetchCatalogData(controller.signal, requestPreview ? (catalog) => {
+        setState({ ...EMPTY, catalog, previewing: true });
+      } : undefined);
       if (controller.signal.aborted) return;
-      setCatalog(data.catalog);
-      setChangelog(data.changelog);
+      setState({ ...EMPTY, ...data });
     } catch (e) {
       if (controller.signal.aborted) return;
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      if (!controller.signal.aborted) {
-        setLoading(false);
-      }
+      setState({ ...EMPTY, error: e instanceof Error ? e.message : String(e) });
     }
   }, []);
 
   useEffect(() => {
-    load();
+    void load(previewOnMount.current);
     return () => {
       abortRef.current?.abort();
     };
   }, [load]);
 
-  return { catalog, changelog, loading, error, reload: load };
+  const reload = useCallback(() => load(enablePreview), [load, enablePreview]);
+  // Navigating while the full catalog is pending must neither restart its download
+  // nor expose a partial result to a search, export, shared link or insights page.
+  const visible = state.previewing && !enablePreview ? EMPTY : state;
+  return { ...visible, loading: !visible.catalog && visible.error === null, reload };
 }

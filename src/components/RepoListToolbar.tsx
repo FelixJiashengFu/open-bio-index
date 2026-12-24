@@ -5,6 +5,7 @@ import { SOURCE_LABELS, t } from '../i18n/translations';
 import type { FilterState, Lang, QuickPreset, SortKey, ViewMode } from '../types/catalog';
 
 interface RepoListToolbarProps {
+  busy: boolean;
   totalMatches: number;
   exportLimit: number;
   filters: FilterState;
@@ -30,6 +31,7 @@ const PRESET_LABEL_KEYS: Record<Exclude<QuickPreset, 'all'>, Parameters<typeof t
 };
 
 export function RepoListToolbar({
+  busy,
   totalMatches,
   exportLimit,
   filters,
@@ -91,7 +93,7 @@ export function RepoListToolbar({
 
   return (
     <div className="space-y-2.5 mb-4 min-w-0">
-      <div className="flex flex-wrap items-center justify-between gap-2 py-1">
+      <div className="catalog-toolbar flex flex-wrap items-center justify-between gap-2 py-1">
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
@@ -163,9 +165,10 @@ export function RepoListToolbar({
             ]}
           />
 
-          <div className="hidden sm:flex items-center gap-1">
+          <div className="flex flex-wrap items-center gap-1">
             <button
               type="button"
+              disabled={busy || !totalMatches}
               onClick={onExportCsv}
               title={totalMatches > exportLimit ? t(lang, 'exportCapped') : undefined}
               className="press inline-flex h-8 items-center gap-1.5 px-3 rounded-full border text-[13px] font-medium hover:bg-[var(--accent-primary-soft)] cursor-pointer"
@@ -176,6 +179,7 @@ export function RepoListToolbar({
             </button>
             <button
               type="button"
+              disabled={busy || !totalMatches}
               onClick={onExportJson}
               title={totalMatches > exportLimit ? t(lang, 'exportCapped') : undefined}
               className="press inline-flex h-8 items-center gap-1.5 px-3 rounded-full border text-[13px] font-medium hover:bg-[var(--accent-primary-soft)] cursor-pointer"
@@ -188,6 +192,9 @@ export function RepoListToolbar({
         </div>
       </div>
 
+      {totalMatches > exportLimit && (
+        <p className="text-xs text-right" style={{ color: 'var(--text-muted)' }}>{t(lang, 'exportCapped')}</p>
+      )}
       {chips.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
           {chips.map((c) => (

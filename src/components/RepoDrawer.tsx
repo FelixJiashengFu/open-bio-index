@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { ToolActions, Share } from './ToolActions';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useModalDialog } from '../hooks/useModalDialog';
 import { ArrowUpRight, Check, Copy, ExternalLink, GitFork, Star, Terminal, X } from 'lucide-react';
 import { MetricIcon, metricGlyph, metricLabel } from './MetricValue';
 import { getBilingualDescription } from '../data/bilingualDesc';
@@ -33,48 +35,13 @@ export function RepoDrawer({
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
-  const isOpen = repo !== null;
+  const dialog = useModalDialog(repo !== null, onClose);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const prevFocus = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeBtnRef.current?.focus();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-        return;
-      }
-      if (e.key === 'Tab' && panelRef.current) {
-        const focusable = panelRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
-        if (focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-      prevFocus?.focus();
-    };
-  }, [isOpen, onClose]);
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!repo) return;
     setCopiedCmd(null);
     panelRef.current?.scrollTo({ top: 0 });
+    closeBtnRef.current?.focus({ preventScroll: true });
   }, [repo?.id]);
 
   const similar = useMemo(() => (repo ? findSimilarRepos(catalog, repo, 6) : []), [catalog, repo]);
@@ -119,11 +86,15 @@ export function RepoDrawer({
   const secondaryDesc = lang === 'zh' ? (bi.en && bi.en !== primaryDesc ? bi.en : '') : bi.zh && bi.zh !== primaryDesc ? bi.zh : '';
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={repo.fullName}>
+    <dialog
+      {...dialog}
+      aria-label={repo.fullName}
+      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-inherit open:flex justify-end backdrop:bg-transparent"
+    >
       <div className="fixed inset-0 bg-black/40 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
-        className="relative z-10 w-full max-w-xl h-full overflow-y-auto border-l p-5 sm:p-7 space-y-6 sm:rounded-l-3xl"
+        className="relative z-10 w-full max-w-xl h-full overflow-y-auto overscroll-contain border-l p-5 sm:p-7 space-y-6 sm:rounded-l-3xl"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: 'var(--border-default)',
@@ -165,7 +136,7 @@ export function RepoDrawer({
                   <span className="px-1 py-px rounded text-[9px] font-mono-num shrink-0 border" style={{ borderColor: 'var(--border-default)' }}>
                     {lang === 'zh' ? 'EN' : '中'}
                   </span>
-                  <span>{secondaryDesc}</span>
+                  <span lang={lang === 'zh' ? 'en' : 'zh-CN'}>{secondaryDesc}</span>
                 </p>
               )}
             </div>
@@ -175,7 +146,7 @@ export function RepoDrawer({
             type="button"
             onClick={onClose}
             aria-label={t(lang, 'close')}
-            className="press p-2 rounded-full border shrink-0 cursor-pointer hover:bg-[var(--accent-primary-soft)]"
+            className="press p-3 rounded-full border shrink-0 cursor-pointer hover:bg-[var(--accent-primary-soft)]"
             style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -212,6 +183,11 @@ export function RepoDrawer({
           )}
         </div>
 
+        <div className="flex flex-wrap gap-2">
+          <ToolActions repo={repo} />
+          <Share key={repo.fullName} params={new URLSearchParams({ tool: repo.fullName })} />
+        </div>
+
         {/* Metrics */}
         <div
           className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl border text-xs font-mono-num"
@@ -220,14 +196,14 @@ export function RepoDrawer({
           {!repo.isNonGithub ? (
             <>
               <div className="min-w-0">
-                <div style={{ color: 'var(--text-muted)' }}>Stars</div>
+                <div style={{ color: 'var(--text-muted)' }}>{lang === 'zh' ? '星标' : 'Stars'}</div>
                 <div className="mt-0.5 font-semibold flex items-center gap-1">
                   <Star className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-amber)' }} aria-hidden="true" />
                   {repo.stars.toLocaleString()}
                 </div>
               </div>
               <div className="min-w-0">
-                <div style={{ color: 'var(--text-muted)' }}>Forks</div>
+                <div style={{ color: 'var(--text-muted)' }}>{lang === 'zh' ? '派生仓库' : 'Forks'}</div>
                 <div className="mt-0.5 font-semibold flex items-center gap-1">
                   <GitFork className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   {repo.forks.toLocaleString()}
@@ -264,11 +240,11 @@ export function RepoDrawer({
             </>
           )}
           <div className="min-w-0">
-            <div style={{ color: 'var(--text-muted)' }}>Language</div>
+            <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'languageFacet')}</div>
             <div className="mt-0.5 font-semibold truncate">{repo.language}</div>
           </div>
           <div className="min-w-0">
-            <div style={{ color: 'var(--text-muted)' }}>License</div>
+            <div style={{ color: 'var(--text-muted)' }}>{t(lang, 'licenseFacet')}</div>
             <div className="mt-0.5 font-semibold truncate">{repo.license || '—'}</div>
           </div>
         </div>
@@ -416,6 +392,6 @@ export function RepoDrawer({
           </div>
         )}
       </div>
-    </div>
+    </dialog>
   );
 }

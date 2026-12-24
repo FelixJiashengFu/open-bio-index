@@ -76,6 +76,17 @@
 
 ---
 
+## 找工具与做对比
+
+从「精选专题」打开「植物标本」，点「对比本组」即可查看四个工具的适用场景、平台、许可证、版本和收录来源。全站有 16 个双语专题。也可以从不同搜索结果或详情中自选最多四项进行对比。缺失的字段代表本期没有对应信息，使用前请核对上游项目的当前版本与许可。
+
+- 试试 `topic:visualization has:license`，筛出带指定标签并且有许可信息的记录。用 `"species distribution"` 在单个字段内匹配连续短语。`name:` 匹配名称片段，`source:biotools` 限定收录来源，`-lang:java` 排除指定语言。多个条件用空格隔开。
+- `has:zh` 查找已收录人工中文简介的工具。还可使用 `has:release`、`has:homepage`、`has:topics` 和 `has:install`。按 **Ctrl/⌘ + K** 聚焦搜索框，点「搜索语法」可以直接试用示例。
+- 「保存搜索」保留筛选和排序，「收藏」按名称跨周跟踪工具。收藏、搜索和笔记保存在当前浏览器，清除存储或更换设备后可能无法访问。导出 CSV 或 JSON 时不会包含私人笔记。
+- 网页版的「复制链接」可以分享查询、详情、专题或对比。比如 `?tab=collections&set=botanical-records&ui=zh` 可打开上述专题。收件人看到的记录取决于打开链接时的目录快照。
+
+导出文件将星标、论文引用和点赞分列，`metric` 标出适用的指标。其余指标在 CSV 中留空，在 JSON 中设为 `null`。
+
 ## 生态全景（12 大代码与科研平台）
 
 <div align="center">
@@ -208,6 +219,12 @@ npm ci
 npm run dev      # 本地 Vite 开发服务器
 npm run build    # 生产构建 -> dist/
 ```
+
+### 单文件离线版
+
+安装依赖后运行 `npm run offline`，双击 `.cache/open-bio-index-offline.html` 即可断网检索。这份快照内嵌完整目录和界面。访问外部项目需要网络，离线版隐藏了分享链接按钮。浏览器可能限制本地文件保存收藏。
+
+网页构建会从本周目录生成前 120 条预览。首页加载完整目录时只展示少量预览，带查询条件的链接跳过预览。运行 `npm test` 验证构建、加载、搜索与本地收藏，运行 `python scripts/check_collections.py --strict` 核对专题中的所有项目。
 
 ### 完整多平台爬取（需 `gh auth login` 或 `GITHUB_TOKEN`）
 

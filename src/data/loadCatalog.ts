@@ -350,6 +350,14 @@ async function fetchJsonWithRetry<T>(
   options?: { signal?: AbortSignal; optional?: boolean },
   retries = 2,
 ): Promise<T | null> {
+  // A single-file export must never try to fetch local files or use the network.
+  if (typeof document !== 'undefined' && document.documentElement.hasAttribute('data-offline-catalog')) {
+    options?.signal?.throwIfAborted();
+    const data = document.getElementById('offline-' + url.split('/').pop());
+    if (data?.textContent) return JSON.parse(data.textContent) as T;
+    if (options?.optional) return null;
+    throw new Error('Missing embedded catalog data: ' + url);
+  }
   let lastError: unknown;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
@@ -374,23 +382,51 @@ async function fetchJsonWithRetry<T>(
   throw lastError instanceof Error ? lastError : new Error(String(lastError));
 }
 
-export async function fetchCatalogData(signal?: AbortSignal): Promise<{
+interface CatalogPreview extends RawReposJson {
+  generated_at: string;
+  descZhMap: Record<string, string>;
+}
+
+export async function fetchCatalogData(
+  signal?: AbortSignal,
+  onPreview?: (catalog: LoadedCatalog) => void,
+): Promise<{
   catalog: LoadedCatalog;
   changelog: WeeklyChangelog | null;
 }> {
-  const [meta, rawRepos, changelog, descZhMap] = await Promise.all([
-    fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal }),
-    fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal }),
-    fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', { signal, optional: true }),
-    fetchJsonWithRetry<Record<string, string>>('./data/desc_zh.json', { signal, optional: true }),
-  ]);
-
-  if (!meta || !rawRepos) {
-    throw new Error('Failed to load catalog metadata or repository rows');
+  const metadata = fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal });
+  // No waterfall: request the small prefix first, sharing metadata with the full load.
+  // A slow, stale, malformed or missing preview must never delay or replace the result.
+  let finished = false;
+  if (onPreview) {
+    void Promise.all([
+      metadata,
+      fetchJsonWithRetry<CatalogPreview>('./data/repos_top.json', { signal, optional: true }, 0),
+    ]).then(([meta, preview]) => {
+      if (finished || signal?.aborted || !meta || !preview ||
+          preview.generated_at !== meta.generated_at || preview.v !== meta.v ||
+          !Array.isArray(preview.rows) || preview.rows.length !== Math.min(120, meta.total_repos) ||
+          !preview.rows.every(row => Array.isArray(row) && row.length >= 18 && typeof row[0] === 'string')) return;
+      onPreview(hydrateCatalog(meta, preview, preview.descZhMap));
+    }).catch(() => { /* Only failure of the full load is actionable. */ });
   }
 
-  return {
-    catalog: hydrateCatalog(meta, rawRepos, descZhMap ?? {}),
-    changelog,
-  };
+  try {
+    const [meta, rawRepos, changelog, descZhMap] = await Promise.all([
+      metadata,
+      fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal }),
+      fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', { signal, optional: true }),
+      fetchJsonWithRetry<Record<string, string>>('./data/desc_zh.json', { signal, optional: true }),
+    ]);
+    signal?.throwIfAborted();
+    if (!meta || !rawRepos || rawRepos.v !== meta.v || rawRepos.rows.length !== meta.total_repos) {
+      throw new Error('Catalog metadata and repository rows do not match');
+    }
+    return {
+      catalog: hydrateCatalog(meta, rawRepos, descZhMap ?? {}),
+      changelog: changelog?.generated_at === meta.generated_at ? changelog : null,
+    };
+  } finally {
+    finished = true;
+  }
 }

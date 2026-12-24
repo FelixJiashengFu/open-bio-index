@@ -76,6 +76,17 @@ Three engineering guarantees:
 
 ---
 
+## Find and compare software
+
+Open **Collections** and try **Botanical collections**. Each of the 16 bilingual collections explains when to use four tools. **Compare set** puts them side by side. You can also pick up to four tools from different results or from a detail panel. Missing values reflect this snapshot. Check upstream for the current version and license.
+
+- Search for `topic:visualization has:license` to require a tag and a recorded license. Use `"species distribution"` for a literal phrase in a single field. `name:` matches part of a name, `source:biotools` selects a discovery channel, and `-lang:java` excludes a language. Spaces combine conditions.
+- Use `has:zh` for curated Chinese descriptions. Other presence checks include `has:release`, `has:homepage`, `has:topics` and `has:install`. Press **Ctrl/⌘ + K** to focus search or choose **Search syntax** to try a query.
+- **Save search** keeps filters and sorting. **Save** bookmarks a tool by name across weekly refreshes. Your browser stores these lists and notes locally. Changing devices or clearing storage can remove access. The CSV and JSON exports exclude private notes.
+- **Copy link** shares the current search, detail, collection or comparison on the hosted site. For example, `?tab=collections&set=botanical-records&ui=en` opens the collection above. The shared view uses the recipient’s current snapshot.
+
+CSV and JSON exports separate stars, citations and likes. The `metric` field identifies the applicable unit. Inapplicable counters are empty in CSV and `null` in JSON.
+
 ## Ecosystem Panorama (12 Platforms)
 
 <div align="center">
@@ -208,6 +219,12 @@ npm ci
 npm run dev      # local Vite dev server
 npm run build    # production bundle -> dist/
 ```
+
+### Single-file offline edition
+
+After installing dependencies, run `npm run offline` and open `.cache/open-bio-index-offline.html`. The snapshot embeds the entire catalog and interface. External project pages need a connection. Link sharing is hidden offline and local-file storage depends on the browser.
+
+The web build generates a 120-record preview from the current snapshot. Only a small sample is shown while the full catalog loads. Filtered links skip the preview. Run `npm test` to check the production build, loading, search and saved selections. Run `python scripts/check_collections.py --strict` to verify every featured tool.
 
 ### Full multi-platform crawl (needs `gh auth login` or `GITHUB_TOKEN`)
 
