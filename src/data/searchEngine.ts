@@ -1,5 +1,6 @@
 import type { FilterState, RepoRecord } from '../types/catalog';
 import type { LoadedCatalog, SearchTextChunk } from './loadCatalog';
+import { safeHttpUrl } from './safeUrl';
 import { parseSearchQuery } from './searchQuery';
 
 const SYSTEMS_LANGS = new Set(['rust', 'julia', 'c++', 'c', 'zig', 'fortran']);
@@ -165,26 +166,11 @@ function anyVariantIn(label: string, variants: string[]): boolean {
   return false;
 }
 
-// Build the inverse chunk index only if a selective search needs it. It belongs to
-// this catalog snapshot and can be collected when a later sync replaces the catalog.
-const positions = new WeakMap<LoadedCatalog, { chunk: Int32Array; slot: Int32Array }>();
 function recordTextOf(catalog: LoadedCatalog, id: number): string {
-  let index = positions.get(catalog);
-  if (!index) {
-    const chunk = new Int32Array(catalog.repos.length);
-    const slot = new Int32Array(catalog.repos.length);
-    catalog.searchText.forEach(({ ids }, i) => {
-      ids.forEach((key, k) => {
-        chunk[key] = i;
-        slot[key] = k;
-      });
-    });
-    index = { chunk, slot };
-    positions.set(catalog, index);
-  }
-  const { text, starts } = catalog.searchText[index.chunk[id]];
-  const k = index.slot[id];
-  return text.slice(starts[k], k + 1 < starts.length ? starts[k + 1] - 1 : text.length);
+  const chunk = catalog.searchText[catalog.textChunk[id]];
+  const k = catalog.textSlot[id];
+  const end = k + 1 < chunk.starts.length ? chunk.starts[k + 1] - 1 : chunk.text.length;
+  return chunk.text.slice(chunk.starts[k], end);
 }
 
 // Reuse completed terms while the user adds words, changes facets, or backspaces.
@@ -196,7 +182,7 @@ const MAX_CACHED_TERMS = 16;
 function compileTermGroup(
   variants: string[],
   catalog: LoadedCatalog,
-  candidates: RepoRecord[] | null,
+  candidates: Int32Array | null,
 ): CompiledTermGroup {
   const key = variants[0]; // a normalized term determines its synonym group
   const cache = termCache.get(catalog);
@@ -207,16 +193,25 @@ function compileTermGroup(
   const minimal = variants.filter((v, i) => !variants.some((u, j) => j !== i && u !== v && v.includes(u)));
   const textHit = new Uint8Array(catalog.repos.length);
   if (candidates === null) {
+    const chunks = catalog.searchText;
     const narrow = minimal.filter((v) => !/[^\u0000-\u00ff]/.test(v));
-    if (narrow.length > 1) markTextHitsAny(catalog.searchText, narrow, textHit);
+    if (narrow.length > 1) markTextHitsAny(chunks, narrow, textHit);
     for (const v of minimal) {
-      if (narrow.length <= 1 || !narrow.includes(v)) markTextHits(catalog.searchText, v, textHit);
+      if (narrow.length <= 1 || !narrow.includes(v)) markTextHits(chunks, v, textHit);
     }
   } else {
+    const isWide = minimal.map((v) => /[^\u0000-\u00ff]/.test(v));
+    const chunks = catalog.searchText;
+    const textChunk = catalog.textChunk;
+    const textSlot = catalog.textSlot;
     for (let c = 0; c < candidates.length; c++) {
-      const id = candidates[c].id;
-      const text = recordTextOf(catalog, id);
+      const id = candidates[c];
+      const chunk = chunks[textChunk[id]];
+      const k = textSlot[id];
+      const end = k + 1 < chunk.starts.length ? chunk.starts[k + 1] - 1 : chunk.text.length;
+      const text = chunk.text.slice(chunk.starts[k], end);
       for (let v = 0; v < minimal.length; v++) {
+        if (isWide[v] && !chunk.wide) continue;
         if (text.includes(minimal[v])) {
           textHit[id] = 1;
           break;
@@ -250,10 +245,15 @@ function compileTermGroup(
     if (anyVariantIn(entry.token, variants)) srcBits |= entry.bit;
   }
   const langHit = new Uint8Array(labels.langs.length);
-  labels.langs.forEach((l, i) => {
-    if (anyVariantIn(l, variants)) langHit[i] = 1;
-  });
-  const group = { minimal, textHit, domBits, subHit, anySub, platHit, srcBits, langHit };
+  let anyLang = false;
+  for (let i = 0; i < labels.langs.length; i++) {
+    if (anyVariantIn(labels.langs[i], variants)) {
+      langHit[i] = 1;
+      anyLang = true;
+    }
+  }
+  const anyLabel = domBits !== 0 || anySub || srcBits !== 0 || anyPlat || anyLang;
+  const group = { minimal, textHit, domBits, subHit, anySub, platHit, srcBits, langHit, anyLabel };
   if (!candidates && key.length <= 128) {
     const entries = cache ?? new Map<string, CompiledTermGroup>();
     if (entries.size >= MAX_CACHED_TERMS) {
@@ -268,6 +268,12 @@ function compileTermGroup(
 
 // Narrow to candidate records once they are under 1/6 of the catalog: per-record tests beat a full scan there
 const NARROW_SCAN_RATIO = 6;
+
+let candidateScratch = new Int32Array(0);
+function getCandidateBuffer(len: number): Int32Array {
+  if (candidateScratch.length < len) candidateScratch = new Int32Array(len);
+  return candidateScratch;
+}
 
 /** A record matches a term group through a label (field, subfield, platform, registry, language) or its text. */
 function groupMatches(cg: CompiledTermGroup, r: RepoRecord): boolean {
@@ -310,11 +316,14 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   const langFilter = filters.lang.toLowerCase();
   const licFilter = filters.license.toLowerCase();
 
-  // Stage 1: apply structured fields and sidebar filters before touching text.
-  // Reuse this private result array for successive intersections, preserving
-  // catalog order for quality sorting. Never compact catalog.repos itself.
-  const out: RepoRecord[] = [];
+  // Apply all structured constraints first. Keep only ids in this synchronous,
+  // reusable scratch buffer; result arrays and cached bitmaps never alias it.
   const list = catalog.repos;
+  const ids = getCandidateBuffer(list.length);
+  let count = 0;
+  const langs = catalog.searchLabels.langs;
+  const langPos = langFilter && langFilter !== 'other' ? langs.indexOf(langFilter) : -1;
+  const langIdx = langPos >= 0 && langs.lastIndexOf(langFilter) === langPos ? langPos : -1;
   nextRecord: for (let i = 0; i < list.length; i++) {
     const r = list[i];
     if (filters.hideArchived && r.isArchived) continue;
@@ -322,7 +331,7 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     if (subIdx !== undefined && !r.subIdxs.includes(subIdx)) continue;
     if (platIdx !== undefined && r.platformIdx !== platIdx) continue;
     if (srcBit && (r.srcMask & srcBit) === 0) continue;
-    if (langFilter && r.langLower !== langFilter) continue;
+    if (langIdx >= 0 ? r.langIdx !== langIdx : langFilter && r.langLower !== langFilter) continue;
     if (licFilter && r.licenseLower !== licFilter) continue;
 
     // Quick preset
@@ -375,48 +384,60 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
     for (const test of pq.metadata) {
       if (!test(r)) continue nextRecord;
     }
-    out.push(r);
+    ids[count++] = r.id;
   }
+  if (!count) return [];
 
-  // Stage 2: test only the survivors once metadata or earlier terms have
-  // sufficiently narrowed the search. Broad queries still use native chunk scans.
+  // Tighten candidates after every term; broad groups use joined chunk scans.
+  // Selective groups only examine survivors and must not enter the full-hit cache.
   const compiled: CompiledTermGroup[] = [];
   const termGroupCount = pq.termGroups.length;
   for (const variants of pq.termGroups) {
-    if (!out.length) return [];
-    const narrow = out.length * NARROW_SCAN_RATIO < list.length;
-    const group = compileTermGroup(variants, catalog, narrow ? out : null);
+    const narrow = count * NARROW_SCAN_RATIO < list.length;
+    const group = compileTermGroup(variants, catalog, narrow ? ids.subarray(0, count) : null);
     compiled.push(group);
     let kept = 0;
-    for (const r of out) {
-      if (groupMatches(group, r)) out[kept++] = r;
+    for (let i = 0; i < count; i++) {
+      const id = ids[i];
+      if (group.anyLabel ? groupMatches(group, list[id]) : group.textHit[id] === 1) ids[kept++] = id;
     }
-    out.length = kept;
+    if (!kept) return [];
+    count = kept;
   }
 
   for (const { value, negated } of pq.phrases) {
     let kept = 0;
-    for (const r of out) {
-      if (containsPhrase(r, value, catalog) !== negated) out[kept++] = r;
+    for (let i = 0; i < count; i++) {
+      const id = ids[i];
+      if (containsPhrase(list[id], value, catalog) !== negated) ids[kept++] = id;
     }
-    out.length = kept;
+    if (!kept) return [];
+    count = kept;
   }
 
-  if (pq.negTerms.length && out.length) {
+  if (pq.negTerms.length) {
     let kept = 0;
-    if (out.length * NARROW_SCAN_RATIO < list.length) {
-      for (const r of out) {
-        if (!anyVariantIn(recordTextOf(catalog, r.id), pq.negTerms)) out[kept++] = r;
+    if (count * NARROW_SCAN_RATIO < list.length) {
+      for (let i = 0; i < count; i++) {
+        const id = ids[i];
+        if (!anyVariantIn(recordTextOf(catalog, id), pq.negTerms)) ids[kept++] = id;
       }
     } else {
       const negHit = new Uint8Array(list.length);
-      for (const term of pq.negTerms) markTextHits(catalog.searchText, term, negHit);
-      for (const r of out) {
-        if (!negHit[r.id]) out[kept++] = r;
+      const narrowNeg = pq.negTerms.filter((v) => !/[^\u0000-\u00ff]/.test(v));
+      if (narrowNeg.length > 1) markTextHitsAny(catalog.searchText, narrowNeg, negHit);
+      for (const neg of pq.negTerms) {
+        if (narrowNeg.length <= 1 || !narrowNeg.includes(neg)) markTextHits(catalog.searchText, neg, negHit);
+      }
+      for (let i = 0; i < count; i++) {
+        const id = ids[i];
+        if (!negHit[id]) ids[kept++] = id;
       }
     }
-    out.length = kept;
+    count = kept;
   }
+  const out: RepoRecord[] = new Array(count);
+  for (let i = 0; i < count; i++) out[i] = list[ids[i]];
 
   // Sort
   if (filters.sort === 'quality') {
@@ -481,8 +502,7 @@ export function filterAndSortRepos(catalog: LoadedCatalog, filters: FilterState)
   } else if (filters.sort === 'rising') {
     out.sort((a, b) => b.starsDelta - a.starsDelta || a.pushedDays - b.pushedDays || b.stars - a.stars);
   } else if (filters.sort === 'created') {
-    // Dates are ISO YYYY-MM-DD, with the empty string for an unknown date.
-    out.sort((a, b) => a.createdDate === b.createdDate ? b.stars - a.stars : a.createdDate < b.createdDate ? 1 : -1);
+    out.sort((a, b) => b.createdDateNum - a.createdDateNum || b.stars - a.stars);
   } else if (filters.sort === 'name') {
     // Plain code-unit order: localeCompare costs about 100 ms on 80,000 names
     out.sort((a, b) => (a.fullNameLower < b.fullNameLower ? -1 : a.fullNameLower > b.fullNameLower ? 1 : 0));
@@ -576,7 +596,7 @@ export function exportReposAsCsv(catalog: LoadedCatalog, repos: RepoRecord[]): s
       [
         esc(r.fullName),
         esc(r.platformId),
-        esc(r.url),
+        esc(safeHttpUrl(r.url)),
         r.metric === 'stars' ? r.stars : '',
         r.forks,
         esc(r.language),

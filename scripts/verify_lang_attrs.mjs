@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderToStaticMarkup as render } from 'react-dom/server';
 import { build } from 'esbuild';
 
 const root = process.cwd();
@@ -13,6 +13,7 @@ export { hydrateCatalog } from './src/data/loadCatalog.ts';
 export { getBilingualDescription } from './src/data/bilingualDesc.ts';
 export { t, toBcp47 } from './src/i18n/translations.ts';
 export { BilingualDescription, resolveBilingualDescription } from './src/components/BilingualDescription.tsx';
+export { SelectionContext } from './src/components/ToolActions.tsx';
 export { RepoRow } from './src/components/RepoRow.tsx';
 export { RepoCard } from './src/components/RepoCard.tsx';
 export { RepoDrawer } from './src/components/RepoDrawer.tsx';
@@ -58,7 +59,13 @@ export async function verifyLangAttributes() {
       WeeklyView,
       SiteFooter,
       Header,
+      SelectionContext,
     } = mod;
+    const renderToStaticMarkup = child => render(React.createElement(
+      SelectionContext.Provider,
+      { value: { lang: child.props.lang, library: { names: [] }, picked: [] } },
+      child
+    ));
 
     // 1. toBcp47 helper
     assert(toBcp47('zh') === 'zh-CN', `Expected toBcp47('zh') === 'zh-CN', got ${toBcp47('zh')}`);

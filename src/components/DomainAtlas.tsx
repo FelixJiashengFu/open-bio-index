@@ -33,6 +33,7 @@ export function DomainAtlas({
       aria-label={t(lang, 'allDomains')}
       className="relative max-w-[1360px] w-full mx-auto px-4 sm:px-8 pt-5"
     >
+      <h2 className="sr-only">{t(lang, 'filterByDomain')}</h2>
       <div className="domain-options flex flex-wrap gap-2">
         <button
           type="button"
@@ -46,7 +47,7 @@ export function DomainAtlas({
           }}
         >
           <span className="text-[13px] font-semibold whitespace-nowrap">{t(lang, 'allDomains')}</span>
-          <span className="text-[11px] font-mono-num shrink-0 opacity-70">
+          <span className="text-[11px] font-mono-num shrink-0 opacity-85">
             {totalRepos.toLocaleString()}
           </span>
         </button>
@@ -74,7 +75,7 @@ export function DomainAtlas({
                   {lang === 'zh' ? dom.name_zh : dom.name_en}
                 </span>
               </span>
-              <span className="text-[11px] font-mono-num shrink-0" style={{ color: active ? 'inherit' : 'var(--text-muted)', opacity: active ? 0.75 : 1 }}>
+              <span className="text-[11px] font-mono-num shrink-0" style={{ color: active ? 'inherit' : 'var(--text-muted)', opacity: active ? 0.9 : 1 }}>
                 {dom.count.toLocaleString()}
               </span>
             </button>

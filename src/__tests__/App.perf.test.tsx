@@ -28,6 +28,7 @@ vi.mock('../hooks/useCatalog', () => ({
     catalog: mockCatalog,
     changelog: null,
     loading: false,
+    previewing: false,
     error: null,
     reload: vi.fn(),
   }),
@@ -320,8 +321,10 @@ describe('Catalog UI performance optimizations', () => {
 
   it('reuses cached WeakMap analytics when InsightsView unmounts and remounts with the same catalog', () => {
     const catalog = buildTestCatalog(40);
-    const filterSpy = vi.spyOn(catalog.repos, 'filter');
-    const mapSpy = vi.spyOn(catalog.repos, 'map');
+    // Monitor a real data read, regardless of whether aggregation uses arrays or typed buffers.
+    const quality = catalog.repos[0].quality;
+    const readQuality = vi.fn(() => quality);
+    Object.defineProperty(catalog.repos[0], 'quality', { configurable: true, get: readQuality });
 
     const props = {
       catalog,
@@ -337,16 +340,14 @@ describe('Catalog UI performance optimizations', () => {
     act(() => {
       root.render(<InsightsView {...props} />);
     });
-    expect(filterSpy).toHaveBeenCalledTimes(1);
-    expect(mapSpy).toHaveBeenCalledTimes(1);
+    expect(readQuality).toHaveBeenCalled();
     const firstAnalytics = getCatalogAnalytics(catalog);
 
     // Unmount and remount with the same catalog reference
     act(() => {
       root.unmount();
     });
-    filterSpy.mockClear();
-    mapSpy.mockClear();
+    readQuality.mockClear();
 
     root = createRoot(container);
     act(() => {
@@ -354,8 +355,7 @@ describe('Catalog UI performance optimizations', () => {
     });
 
     // Cached analytics reused without scanning or resorting catalog.repos
-    expect(filterSpy).toHaveBeenCalledTimes(0);
-    expect(mapSpy).toHaveBeenCalledTimes(0);
+    expect(readQuality).not.toHaveBeenCalled();
     expect(getCatalogAnalytics(catalog)).toBe(firstAnalytics);
 
     // A distinct catalog reference computes its own analytics object

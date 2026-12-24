@@ -2,7 +2,18 @@
 
 All notable releases and catalog milestones of **OpenBioIndex** are documented here.
 
-## [Unreleased]
+## [v2.0.0] — 2026-12-23
+
+### Export migration
+
+Web exports now identify each record's engagement unit in `metric`. Read the matching `stars`, `citations` or `likes` field. Other units are null in JSON and blank in CSV. Importers that assumed a numeric `stars` value on every row must handle this change. The compact catalog remains at schema v2.
+
+### Performance, accessibility and data quality
+
+- Ship 200 active records for the initial preview, then resolve searches and exports against the complete snapshot.
+- Precompute chart data, reuse analytics between visits, and avoid repeated full scans during typing and pagination.
+- Add screen-reader chart tables, localized metric and description labels, visible focus indicators and keyboard navigation in dialogs.
+- Validate catalog links and installation text. Separate read-only collection and build steps from publication jobs.
 
 ### Discovery and comparison
 - Updated the renamed OmniPath seed and its Chinese description to the canonical repository.

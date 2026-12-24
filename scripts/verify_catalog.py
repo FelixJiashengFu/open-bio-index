@@ -172,6 +172,12 @@ def main() -> int:
     top_data = json.loads(top_raw_bytes.decode("utf-8"))
     top_rows = top_data.get("rows") or []
     top_fields = top_data.get("fields") or []
+    desc_path = PUBLIC_DATA / "desc_zh.json"
+    translations = json.loads(desc_path.read_text(encoding="utf-8")) if desc_path.exists() else {}
+    names = [str(row[0]).lower() for row in top_rows]
+    expected_zh = {key: translations[key] for key in names if key in translations}
+    if top_data.get("generated_at") != meta.get("generated_at") or top_data.get("descZhMap") != expected_zh:
+        fail("repos_top.json contains outdated metadata or translations")
     if top_data.get("v") != 2 or top_fields != fields:
         fail(f"repos_top.json schema mismatch (v={top_data.get('v')}, fields={len(top_fields)})")
     expected_top_rows = [r for r in rows if (int(r[8]) & 1) == 0][:TOP_SHARD_ROWS]
@@ -280,11 +286,8 @@ def main() -> int:
     if len(lang_names) != len({n.lower() for n in lang_names}) or "FORTRAN" in lang_names:
         fail(f"Case-duplicate or non-canonical language names: {lang_names[:20]}")
 
-    desc_zh_path = PUBLIC_DATA / "desc_zh.json"
-    if desc_zh_path.exists():
-        desc_zh = json.loads(desc_zh_path.read_text(encoding="utf-8"))
-        if len(desc_zh) < 300:
-            fail(f"Expected curated desc_zh >= 300, got {len(desc_zh)}")
+    if desc_path.exists() and len(translations) < 300:
+        fail(f"Expected curated desc_zh >= 300, got {len(translations)}")
 
     if failures:
         print(f"\nSUMMARY: {len(failures)} check(s) failed:")

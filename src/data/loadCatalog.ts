@@ -1,4 +1,4 @@
-import { safeHttpUrl, safeInstallCmd } from './safeUrl';
+import { fastHttpUrl, safeInstallCmd } from './safeUrl';
 import type {
   CatalogMeta,
   PlatformMeta,
@@ -249,7 +249,7 @@ export function hydrateCatalog(
     const srcMask = Number(row[12] || 0);
     const topics = Array.isArray(row[13]) ? (row[13] as string[]) : [];
     const rawHomepage = String(row[14] || '');
-    const homepage = rawHomepage.trim();
+    const homepage = fastHttpUrl(rawHomepage);
     const releaseTag = String(row[15] || '');
     const starsDelta = Number(row[16] || 0);
     const quality = Number(row[17] || 0);
@@ -261,7 +261,7 @@ export function hydrateCatalog(
     const rawUrl = row.length > 19 ? String(row[19] || '') : '';
     const installCmd = row.length > 20 ? safeInstallCmd(String(row[20] || '')) : '';
     const fallbackUrl = platformIdx === 0 ? `https://github.com/${fullName}` : homepage;
-    const url = safeHttpUrl(rawUrl) || safeHttpUrl(fallbackUrl);
+    const url = fastHttpUrl(rawUrl, fallbackUrl);
     const isNonGithub = (flags & 32) !== 0 || platformIdx !== 0;
     const platformId = platformMeta.id;
     const metric: RepoMetric =
@@ -429,45 +429,86 @@ interface CatalogPreview extends RawReposJson {
   descZhMap: Record<string, string>;
 }
 
+type DescriptionMap = Record<string, string>;
+type CatalogData = Omit<InitialCatalogData, 'isPartial'>;
+
+function fetchPreview(signal?: AbortSignal) {
+  return fetchJsonWithRetry<CatalogPreview>('./data/repos_top.json', { signal, optional: true }, 0);
+}
+
+function hydratePreview(meta: CatalogMeta | null, preview: CatalogPreview | null) {
+  if (!meta || !preview || preview.generated_at !== meta.generated_at || preview.v !== meta.v ||
+      !Array.isArray(preview.rows) || preview.rows.length !== Math.min(200, meta.total_repos) ||
+      !Array.isArray(preview.fields) || preview.fields.length !== 21 ||
+      !preview.rows.every(row => Array.isArray(row) && row.length === preview.fields.length &&
+        typeof row[0] === 'string' && !(Number(row[8]) & 1))) return null;
+  return hydrateCatalog(meta, preview, preview.descZhMap);
+}
+
+// Callers can choose a small first page only, or request it in parallel with the
+// full catalog. Both paths use the same snapshot checks and optional resources.
+function fetchContext(signal?: AbortSignal) {
+  const metadata = fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal });
+  const context = Promise.all([
+    metadata,
+    fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', { signal, optional: true }),
+    fetchJsonWithRetry<DescriptionMap>('./data/desc_zh.json', { signal, optional: true }),
+  ]).then(([meta, changelog, descZhMap]) => {
+    if (!meta) throw new Error('Failed to load catalog metadata');
+    return {
+      meta,
+      changelog: changelog?.generated_at === meta.generated_at ? changelog : null,
+      descZhMap: descZhMap ?? {},
+    };
+  });
+  return { metadata, context };
+}
+
+function hydrateFull(meta: CatalogMeta, raw: RawReposJson | null, descZhMap: DescriptionMap) {
+  if (!raw || raw.v !== meta.v || !Array.isArray(raw.rows) || raw.rows.length !== meta.total_repos) {
+    throw new Error('Catalog metadata and repository rows do not match');
+  }
+  return hydrateCatalog(meta, raw, descZhMap);
+}
+
+export async function fetchFullCatalogData(
+  meta: CatalogMeta,
+  descZhMap: DescriptionMap = {},
+  signal?: AbortSignal,
+): Promise<LoadedCatalog> {
+  const raw = await fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal });
+  signal?.throwIfAborted();
+  return hydrateFull(meta, raw, descZhMap);
+}
+
+export async function fetchInitialCatalogData(signal?: AbortSignal): Promise<InitialCatalogData> {
+  const [{ meta, changelog, descZhMap }, preview] = await Promise.all([fetchContext(signal).context, fetchPreview(signal)]);
+  signal?.throwIfAborted();
+  const catalog = hydratePreview(meta, preview);
+  if (catalog) return { catalog, changelog, isPartial: true };
+  return { catalog: await fetchFullCatalogData(meta, descZhMap, signal), changelog, isPartial: false };
+}
+
 export async function fetchCatalogData(
   signal?: AbortSignal,
   onPreview?: (catalog: LoadedCatalog) => void,
-): Promise<{
-  catalog: LoadedCatalog;
-  changelog: WeeklyChangelog | null;
-}> {
-  const metadata = fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal });
-  // No waterfall: request the small prefix first, sharing metadata with the full load.
-  // A slow, stale, malformed or missing preview must never delay or replace the result.
+): Promise<CatalogData> {
+  const { metadata, context } = fetchContext(signal);
   let finished = false;
   if (onPreview) {
-    void Promise.all([
-      metadata,
-      fetchJsonWithRetry<CatalogPreview>('./data/repos_top.json', { signal, optional: true }, 0),
-    ]).then(([meta, preview]) => {
-      if (finished || signal?.aborted || !meta || !preview ||
-          preview.generated_at !== meta.generated_at || preview.v !== meta.v ||
-          !Array.isArray(preview.rows) || preview.rows.length !== Math.min(120, meta.total_repos) ||
-          !preview.rows.every(row => Array.isArray(row) && row.length >= 18 && typeof row[0] === 'string')) return;
-      onPreview(hydrateCatalog(meta, preview, preview.descZhMap));
-    }).catch(() => { /* Only failure of the full load is actionable. */ });
+    void Promise.all([metadata, fetchPreview(signal)]).then(([meta, preview]) => {
+      if (finished || signal?.aborted) return;
+      const catalog = hydratePreview(meta, preview);
+      if (catalog) onPreview(catalog);
+    }).catch(() => { /* A missing, stale or malformed preview must never delay the full catalog. */ });
   }
 
   try {
-    const [meta, rawRepos, changelog, descZhMap] = await Promise.all([
-      metadata,
-      fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal }),
-      fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', { signal, optional: true }),
-      fetchJsonWithRetry<Record<string, string>>('./data/desc_zh.json', { signal, optional: true }),
+    const [{ meta, changelog, descZhMap }, raw] = await Promise.all([
+      context, fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal }),
     ]);
     signal?.throwIfAborted();
-    if (!meta || !rawRepos || rawRepos.v !== meta.v || rawRepos.rows.length !== meta.total_repos) {
-      throw new Error('Catalog metadata and repository rows do not match');
-    }
-    return {
-      catalog: hydrateCatalog(meta, rawRepos, descZhMap ?? {}),
-      changelog: changelog?.generated_at === meta.generated_at ? changelog : null,
-    };
+    return { catalog: hydrateFull(meta, raw, descZhMap), changelog };
   } finally {
     finished = true;
   }

@@ -10,7 +10,6 @@ import { Divider, Rails } from './components/Frame';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { InsightsView, WeeklyView } from './components/InsightsView';
-import { LiveAnnouncerProvider, useLiveAnnouncer } from './components/LiveAnnouncer';
 import { Pagination } from './components/Pagination';
 import { RepoCard } from './components/RepoCard';
 import { RepoDrawer } from './components/RepoDrawer';
@@ -22,7 +21,9 @@ import { exportReposAsCsv, filterAndSortRepos } from './data/searchEngine';
 import { useCatalog } from './hooks/useCatalog';
 import { useTheme } from './hooks/useTheme';
 import { DEFAULT_FILTERS, entryParams, searchParams, useUrlFilters } from './hooks/useUrlFilters';
-import { t } from './i18n/translations';
+import { LiveAnnouncerProvider, useLiveAnnouncer } from './components/LiveAnnouncer';
+import { safeHttpUrl } from './data/safeUrl';
+import { t, toBcp47 } from './i18n/translations';
 import type { FilterState, Lang, RepoRecord, ViewTab } from './types/catalog';
 
 const APP_VERSION = __APP_VERSION__;
@@ -42,6 +43,10 @@ function triggerDownload(content: string, filename: string, mime: string) {
 }
 
 function AppContent() {
+  const { announce } = useLiveAnnouncer();
+  const [retrying, setRetrying] = useState(false);
+  const [resetVersion, setResetVersion] = useState(0);
+  const [pendingExport, setPendingExport] = useState<{ format: 'csv' | 'json'; filters: FilterState } | null>(null);
   const { dark, toggleTheme } = useTheme();
   const [lang, setLang] = useState<Lang>(() => {
     const ui = entryParams().get('ui');
@@ -57,9 +62,13 @@ function AppContent() {
   const zh = lang === 'zh';
   const { filters, activeTab, setActiveTab, updateFilters, resetFilters,
     picked, setPicked, detail, setDetail, collection, setCollection } = useUrlFilters(lang);
-  const defaultView = activeTab === 'catalog' && !detail && !searchParams(filters).size;
+  const defaultView = activeTab === 'catalog' && !searchParams(filters).size;
+  const reset = () => {
+    setResetVersion(v => v + 1);
+    resetFilters();
+  };
   // Only opt into a sample on a plain first visit. Leave the text field mounted if typing starts early.
-  const sampleOnEntry = useRef(defaultView);
+  const sampleOnEntry = useRef(defaultView && !detail);
   const { catalog, changelog, loading, error, reload, previewing } = useCatalog(sampleOnEntry.current);
   const library = useLibrary(lang);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -68,7 +77,7 @@ function AppContent() {
   const inspect = (repo: RepoRecord) => setDetail(repo.fullName);
   const closeDetails = useCallback(() => setDetail(''), [setDetail]);
   const closeFilters = useCallback(() => setMobileFiltersOpen(false), []);
-  const inspectedRepo = !previewing && detail ? catalog?.repoByNameLower.get(detail.toLowerCase()) ?? null : null;
+  const inspectedRepo = detail ? catalog?.repoByNameLower.get(detail.toLowerCase()) ?? null : null;
 
   const navigate = useCallback((tab: ViewTab) => {
     setActiveTab(tab);
@@ -91,13 +100,13 @@ function AppContent() {
     }
   }, [activeTab, catalog]);
   useEffect(() => {
-    if (isModalOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.isComposing || e.altKey || e.defaultPrevented || document.querySelector('dialog[open]')) return;
+      const el = document.activeElement;
+      if (el instanceof HTMLElement && (el.isContentEditable || el.matches('input,textarea,select'))) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        searchAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        searchController.focus();
+        openSearch();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -134,20 +143,16 @@ function AppContent() {
   const { q, domain, sub, platform, preset, lang: language, stars, freshness, hideArchived, source, license, sort } = filters;
   const deferredQ = useDeferredValue(q);
   const searching = deferredQ !== q;
+  const waitingForFull = previewing && !defaultView;
   const filteredRepos = useMemo(() => {
-    if (!catalog || activeTab !== 'catalog' || previewing) return [];
+    if (!catalog || activeTab !== 'catalog' || waitingForFull) return [];
     return filterAndSortRepos(catalog, { ...DEFAULT_FILTERS, q: deferredQ, domain, sub, platform, preset,
       lang: language, stars, freshness, hideArchived, source, license, sort });
-  }, [catalog, activeTab, previewing, deferredQ, domain, sub, platform, preset, language, stars,
+  }, [catalog, activeTab, waitingForFull, deferredQ, domain, sub, platform, preset, language, stars,
     freshness, hideArchived, source, license, sort]);
 
-  const displayTotalMatches =
-    isHydratingFull && isDefaultLandingQuery && catalog
-      ? catalog.meta.total_repos
-      : filteredRepos.length;
-
-  const totalPages = Math.max(1, Math.ceil(displayTotalMatches / filters.pageSize));
-  const safePage = waitingForFullCatalog ? filters.page : Math.min(filters.page, totalPages);
+  const totalPages = Math.max(1, Math.ceil(filteredRepos.length / filters.pageSize));
+  const safePage = Math.min(filters.page, totalPages);
 
   useEffect(() => {
     if (catalog && !previewing && !searching && activeTab === 'catalog' && filters.page > totalPages) {
@@ -156,22 +161,25 @@ function AppContent() {
   }, [catalog, previewing, searching, activeTab, filters.page, totalPages, updateFilters]);
 
   const pageSlice = useMemo(() => {
-    if (waitingForFullCatalog) return [];
     const start = (safePage - 1) * filters.pageSize;
     return filteredRepos.slice(start, start + filters.pageSize);
-  }, [filteredRepos, safePage, filters.pageSize, waitingForFullCatalog]);
+  }, [filteredRepos, safePage, filters.pageSize]);
 
   const handleExport = (repos: RepoRecord[], format: 'csv' | 'json', kind = 'selected') => {
     if (!catalog || previewing || searching || !repos.length) return;
+    const total = kind === 'filtered' ? filteredRepos.length : repos.length;
+    const fields = { format: format.toUpperCase(), count: repos.length, total, limit: EXPORT_LIMIT };
+    const report = () => announce(t(lang, total > repos.length ? 'exportCompletedCapped' : 'exportCompleted', fields));
     const filename = 'openbioindex-' + kind;
     if (format === 'csv') {
       triggerDownload(exportReposAsCsv(catalog, repos), filename + '.csv', 'text/csv;charset=utf-8');
+      report();
       return;
     }
     const payload = repos.map((r) => ({
       full_name: r.fullName,
       platform: r.platformId,
-      url: r.url,
+      url: safeHttpUrl(r.url),
       metric: r.metric,
       stars: r.metric === 'stars' ? r.stars : null,
       citations: r.metric === 'citations' ? r.stars : null,
@@ -189,36 +197,29 @@ function AppContent() {
       topics: r.topics,
     }));
     triggerDownload(JSON.stringify(payload, null, 2), filename + '.json', 'application/json');
+    report();
   };
 
-  const handleExportCsv = () => {
-    if (!catalog) return;
-    if (isHydratingFull) {
-      setPendingExport('csv');
-      return;
+  // Queue only the exact selection requested while the full snapshot is downloading.
+  const exportMatches = (format: 'csv' | 'json') => {
+    if (previewing) {
+      setPendingExport({ format, filters });
+      announce(zh ? '完整目录载入后将自动导出。' : 'Export queued until the full catalog loads.');
+    } else {
+      handleExport(filteredRepos.slice(0, EXPORT_LIMIT), format, 'filtered');
     }
-    runExportCsv();
-  };
-
-  const handleExportJson = () => {
-    if (!catalog) return;
-    if (isHydratingFull) {
-      setPendingExport('json');
-      return;
-    }
-    runExportJson();
   };
 
   useEffect(() => {
-    if (!pendingExport || isHydratingFull || !catalog) return;
-    const kind = pendingExport;
-    setPendingExport(null);
-    if (kind === 'csv') {
-      runExportCsv();
-    } else {
-      runExportJson();
+    if (!pendingExport) return;
+    if (pendingExport.filters !== filters || activeTab !== 'catalog' || error) {
+      setPendingExport(null);
+    } else if (catalog && !previewing && !searching) {
+      setPendingExport(null);
+      if (filteredRepos.length) handleExport(filteredRepos.slice(0, EXPORT_LIMIT), pendingExport.format, 'filtered');
+      else announce(t(lang, 'emptyTitle'));
     }
-  }, [pendingExport, isHydratingFull, catalog, filteredRepos]);
+  }, [pendingExport, filters, activeTab, error, catalog, previewing, searching, filteredRepos]);
 
   const handleJumpToRepo = (fullName: string) => {
     const found = catalog?.repoByNameLower.get(fullName.toLowerCase());
@@ -235,13 +236,14 @@ function AppContent() {
   });
   const runSearch = (next: FilterState) => {
     setActiveTab('catalog');
+    setResetVersion(v => v + 1);
     updateFilters(next);
     showResults();
   };
   const browse = () => navigate('catalog');
   const goHome = () => {
     setActiveTab('catalog');
-    handleResetFilters();
+    reset();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -255,7 +257,6 @@ function AppContent() {
             const main = document.getElementById('main-content');
             if (!main) return;
             event.preventDefault();
-            main.tabIndex = -1;
             main.focus();
             main.scrollIntoView({ block: 'start' });
           }}
@@ -278,13 +279,13 @@ function AppContent() {
         />
 
         {loading && (
-          <main id="main-content" className="relative flex-1">
-            <LoadingView lang={lang} />
+          <main id="main-content" tabIndex={-1} className="relative flex-1">
+            <LoadingView lang={lang} announceOnMount={retrying} />
           </main>
         )}
         {!loading && error && (
-          <main id="main-content" className="relative flex-1">
-            <ErrorView lang={lang} message={error} onRetry={reload} />
+          <main id="main-content" tabIndex={-1} className="relative flex-1">
+            <ErrorView lang={lang} message={error} onRetry={() => { setRetrying(true); reload(); }} />
           </main>
         )}
 
@@ -299,26 +300,18 @@ function AppContent() {
             </div>}
             {activeTab === 'catalog' && <>
               <Hero lang={lang} meta={catalog.meta} platforms={catalog.platforms}
-                query={filters.q} inputRef={inputRef} onQueryChange={q => updateFilters({ q })}
+                query={filters.q} resetVersion={resetVersion} inputRef={inputRef} onQueryChange={q => updateFilters({ q })}
                 onRun={q => runSearch({ ...DEFAULT_FILTERS, q })} onSubmit={showResults}
                 onOpenSet={id => { setCollection(id); navigate('collections'); }} />
               <Divider />
             </>}
 
-            {previewing && (
-              <main id="main-content" className="feature-view" aria-busy="true">
-                <p className="notice" role="status">{defaultView
-                  ? (zh ? '精选预览 · 正在加载完整目录…' : 'Preview · Loading the complete catalog…')
-                  : (zh ? '正在加载完整目录…' : 'Loading the complete catalog…')}</p>
-                {defaultView && catalog.repos.slice(0, 5).map(repo => (
-                  <div key={repo.id} className="selection-row"><div>
-                    <button type="button" className="project-name" onClick={() => inspect(repo)}>{repo.fullName}</button>
-                    <p className="section-copy">{(zh && catalog.descZhMap[repo.fullNameLower]) || repo.desc}</p>
-                  </div></div>
-                ))}
+            {previewing && activeTab !== 'catalog' && (
+              <main id="main-content" tabIndex={-1} className="feature-view" aria-busy="true">
+                <LoadingView lang={lang} />
               </main>
             )}
-            {!previewing && activeTab === 'catalog' && (
+            {activeTab === 'catalog' && (
               <>
                 <DomainAtlas
                   domains={catalog.meta.domains}
@@ -330,8 +323,7 @@ function AppContent() {
                   onSelectSub={(subId) => updateFilters({ sub: subId })}
                 />
 
-                <main
-                  id="main-content"
+                <div
                   className="relative max-w-[1360px] w-full mx-auto px-4 sm:px-8 py-6 flex gap-8 flex-1 min-w-0"
                 >
                   <FilterSidebar
@@ -341,18 +333,20 @@ function AppContent() {
                     lang={lang}
                     version={APP_VERSION}
                     onUpdate={(patch) => updateFilters(patch)}
-                    onReset={resetFilters}
+                    onReset={reset}
                     mobileOpen={mobileFiltersOpen}
                     onCloseMobile={closeFilters}
                   />
 
-                  <div className="flex-1 min-w-0">
+                  <main id="main-content" tabIndex={-1} className="flex-1 min-w-0">
                     <div className="section-line result-tools">
-                      <h2 className="font-semibold">{zh ? '工具列表' : 'Tools'}</h2>
+                      <h2 className="font-semibold">{t(lang, 'catalogResults')}</h2>
                       <SearchActions filters={filters} />
                     </div>
                     <RepoListToolbar
                       busy={searching}
+                      isHydratingCount={previewing}
+                      exportPending={!!pendingExport}
                       totalMatches={filteredRepos.length}
                       exportLimit={EXPORT_LIMIT}
                       filters={filters}
@@ -363,12 +357,15 @@ function AppContent() {
                       mobileFiltersOpen={mobileFiltersOpen}
                       onUpdate={(patch, reset = true) => updateFilters(patch, reset)}
                       onOpenMobileFilters={() => setMobileFiltersOpen(true)}
-                      onExportCsv={() => handleExport(filteredRepos.slice(0, EXPORT_LIMIT), 'csv', 'filtered')}
-                      onExportJson={() => handleExport(filteredRepos.slice(0, EXPORT_LIMIT), 'json', 'filtered')}
+                      onExportCsv={() => exportMatches('csv')}
+                      onExportJson={() => exportMatches('json')}
                     />
 
-                    {pageSlice.length === 0 ? (
-                      <EmptyView lang={lang} onReset={resetFilters} />
+                    {previewing && defaultView && (
+                      <p role="status" className="notice mb-3">{zh ? '首屏预览 · 正在加载完整目录…' : 'Preview · Loading the full catalog…'}</p>
+                    )}
+                    {waitingForFull ? <HydratingListView lang={lang} /> : pageSlice.length === 0 ? (
+                      <EmptyView lang={lang} onReset={reset} />
                     ) : filters.viewMode === 'list' ? (
                       <div className="space-y-3">
                         {pageSlice.map((repo) => (
@@ -403,7 +400,7 @@ function AppContent() {
                       </div>
                     )}
 
-                    <Pagination
+                    {!previewing && <Pagination
                       page={safePage}
                       pageSize={filters.pageSize}
                       totalItems={filteredRepos.length}
@@ -413,26 +410,26 @@ function AppContent() {
                         document.getElementById('main-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                       }}
                       onPageSizeChange={(pageSize) => updateFilters({ pageSize })}
-                    />
-                  </div>
-                </main>
+                    />}
+                  </main>
+                </div>
               </>
             )}
 
-            {!previewing && activeTab === 'collections' && <main id="main-content" className="feature-view">
+            {!previewing && activeTab === 'collections' && <main id="main-content" tabIndex={-1} className="feature-view">
               <Collections catalog={catalog} collection={collection} onSelect={setCollection}
                 onCompare={() => navigate('compare')} onInspect={inspect} />
             </main>}
-            {!previewing && activeTab === 'library' && <main id="main-content" className="feature-view">
+            {!previewing && activeTab === 'library' && <main id="main-content" tabIndex={-1} className="feature-view">
               <LibraryView catalog={catalog} onInspect={inspect} onRun={runSearch} onExport={handleExport} onBrowse={browse} />
             </main>}
-            {!previewing && activeTab === 'compare' && <main id="main-content" className="feature-view">
+            {!previewing && activeTab === 'compare' && <main id="main-content" tabIndex={-1} className="feature-view">
               <CompareView catalog={catalog} onInspect={inspect} onBrowse={browse} onExport={handleExport} />
             </main>}
             {!previewing && activeTab !== 'compare' && <CompareBar onOpen={() => navigate('compare')} />}
 
             {!previewing && activeTab === 'weekly' && (
-              <main id="main-content" className="relative flex-1 min-w-0">
+              <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0">
                 <WeeklyView
                   changelog={changelog}
                   catalog={catalog}
@@ -444,7 +441,7 @@ function AppContent() {
             )}
 
             {!previewing && activeTab === 'insights' && (
-              <main id="main-content" className="relative flex-1 min-w-0">
+              <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0">
                 <InsightsView
                   catalog={catalog}
                   lang={lang}
@@ -474,6 +471,7 @@ function AppContent() {
 
             <RepoDrawer
               repo={inspectedRepo}
+              isHydratingFull={previewing}
               catalog={catalog}
               lang={lang}
               onClose={closeDetails}
@@ -503,11 +501,7 @@ function AppContent() {
 }
 
 export function App() {
-  return (
-    <LiveAnnouncerProvider>
-      <AppContent />
-    </LiveAnnouncerProvider>
-  );
+  return <LiveAnnouncerProvider><AppContent /></LiveAnnouncerProvider>;
 }
 
 export default App;

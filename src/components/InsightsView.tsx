@@ -1,13 +1,19 @@
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import { Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
 import { ExternalIconLink } from './ExternalIconLink';
-import { metricGlyph } from './MetricValue';
-import { getBilingualDescription } from '../data/bilingualDesc';
+import { BilingualDescription } from './BilingualDescription';
+import { MetricCounter, weeklyDeltaLabel } from './MetricValue';
+import {
+  AccessibleChartData,
+  buildHistogramTableData,
+  formatChartPercent,
+  sampleLorenzDeciles,
+} from './AccessibleChartData';
 import { resolveInsightsAnalytics } from '../data/insightsAnalytics';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { SOURCE_LABELS, t } from '../i18n/translations';
-import type { DigestEntry, Lang, WeeklyChangelog } from '../types/catalog';
+import type { DigestEntry, InsightsAnalytics, Lang, WeeklyChangelog } from '../types/catalog';
 
 interface WeeklyViewProps {
   changelog: WeeklyChangelog | null;
@@ -52,81 +58,82 @@ function DigestColumn({
         </p>
       ) : (
         <div className="space-y-2 max-h-[540px] overflow-y-auto pr-1">
-          {items.slice(0, 25).map((item) => (
-            <div
-              key={item.full_name}
-              className="p-3 rounded-2xl border text-xs min-w-0"
-              style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-default)' }}
-            >
-              <div className="flex items-center justify-between gap-2 min-w-0">
-                <button
-                  type="button"
-                  onClick={() => onJump(item.full_name)}
-                  className="font-semibold hover:underline underline-offset-4 text-left truncate cursor-pointer"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  {item.full_name}
-                </button>
-                <ExternalIconLink
-                  href={safeHttpUrl(item.url) || `https://github.com/${item.full_name}`}
-                  label={`Open ${item.full_name}`}
-                />
-              </div>
-              <BilingualDescription
-                repo={repoByName.get(item.full_name.toLowerCase())}
-                fallbackDesc={item.desc}
-                catalog={catalog}
-                lang={lang}
-                bilingualDesc={bilingualDesc}
-                showBadge={false}
-                emptyFallback="—"
-                className="mt-1 space-y-0.5"
-                primaryClassName="line-clamp-2 break-words [overflow-wrap:anywhere]"
-                secondaryClassName="line-clamp-1 text-[11px] break-words [overflow-wrap:anywhere]"
-              />
+          {items.slice(0, 25).map((item) => {
+            const repo = repoByName.get(item.full_name.toLowerCase());
+            const platform = item.platform || repo?.platformId || 'github';
+            const href = safeHttpUrl(item.url) || safeHttpUrl(repo?.url)
+              || (platform === 'github' ? safeHttpUrl('https://github.com/' + item.full_name) : '');
+            const metric = repo?.metric ?? (platform === 'journals' || item.full_name.startsWith('biotools:')
+              ? 'citations'
+              : platform === 'huggingface' ? 'likes' : 'stars');
+            return (
               <div
-                className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-num text-[11px]"
-                style={{ color: 'var(--text-muted)' }}
+                key={item.full_name}
+                className="p-3 rounded-2xl border text-xs min-w-0"
+                style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-default)' }}
               >
-                {item.platform && item.platform !== 'github' && (
-                  <span className="px-1 rounded border" style={{ borderColor: 'var(--border-default)' }}>
-                    {item.platform}
-                  </span>
-                )}
-                {(() => {
-                  const digestMetric =
-                    item.platform === 'journals' || item.full_name.startsWith('biotools:')
-                      ? 'citations'
-                      : item.platform === 'huggingface'
-                        ? 'likes'
-                        : 'stars';
-                  if (!item.platform || item.platform === 'github' || item.stars > 0) {
-                    return (
-                      <MetricCounter
-                        metric={digestMetric}
-                        value={item.stars}
-                        delta={item.stars_delta}
-                        lang={lang}
-                        display="glyph"
-                      />
-                    );
-                  }
-                  return item.stars_delta > 0 ? (
+                <div className="flex items-center justify-between gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => onJump(item.full_name)}
+                    className="min-h-6 font-semibold hover:underline underline-offset-4 text-left truncate cursor-pointer"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {item.full_name}
+                  </button>
+                  {href && (
+                    <ExternalIconLink
+                      href={href}
+                      label={(lang === 'zh' ? '打开 ' : 'Open ') + item.full_name}
+                    />
+                  )}
+                </div>
+                <BilingualDescription
+                  repo={repo}
+                  fallbackDesc={item.desc}
+                  catalog={catalog}
+                  lang={lang}
+                  bilingualDesc={bilingualDesc}
+                  showBadge={false}
+                  emptyFallback="—"
+                  className="mt-1 space-y-0.5"
+                  primaryClassName="line-clamp-2 break-words [overflow-wrap:anywhere]"
+                  secondaryClassName="line-clamp-1 text-[11px] break-words [overflow-wrap:anywhere]"
+                />
+                <div
+                  className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-num text-[11px]"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  {platform !== 'github' && (
+                    <span className="max-w-full break-all px-1 rounded border" style={{ borderColor: 'var(--border-default)' }}>
+                      {platform}
+                    </span>
+                  )}
+                  {platform === 'github' || item.stars > 0 ? (
+                    <MetricCounter
+                      metric={metric}
+                      value={item.stars}
+                      delta={item.stars_delta}
+                      lang={lang}
+                      display="glyph"
+                      showTitle
+                    />
+                  ) : item.stars_delta > 0 && (
                     <span style={{ color: 'var(--accent-teal)' }}>
                       +{item.stars_delta.toLocaleString()}
-                      <span className="sr-only"> {weeklyDeltaLabel(digestMetric, lang, item.stars_delta)}</span>
+                      <span className="sr-only"> {weeklyDeltaLabel(metric, lang, item.stars_delta)}</span>
                     </span>
-                  ) : null;
-                })()}
-                {item.release_tag && (
-                  <span className="px-1 rounded border" style={{ borderColor: 'var(--border-default)' }}>
-                    {item.release_tag}
-                  </span>
-                )}
-                <span>{item.language}</span>
+                  )}
+                  {item.release_tag && (
+                    <span className="max-w-full break-all px-1 rounded border" style={{ borderColor: 'var(--border-default)' }}>
+                      {item.release_tag}
+                    </span>
+                  )}
+                  <span>{item.language}</span>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
@@ -137,7 +144,8 @@ export function WeeklyView({ changelog, catalog, lang, bilingualDesc, onJumpToRe
   if (!changelog) {
     return (
       <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-12 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
-        {t(lang, 'weeklyUnavailable')}
+        <h1 className="font-display text-2xl mb-4">{t(lang, 'weeklyTitle')}</h1>
+        <p role="status">{t(lang, 'weeklyUnavailable')}</p>
       </div>
     );
   }
@@ -146,7 +154,7 @@ export function WeeklyView({ changelog, catalog, lang, bilingualDesc, onJumpToRe
     <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-10 space-y-6">
       <div>
         <p className="eyebrow">Weekly · {changelog.generated_at?.slice(0, 10)}</p>
-        <h2 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'weeklyTitle')}</h2>
+        <h1 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'weeklyTitle')}</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           {t(lang, 'weeklySubtitle')}
         </p>
@@ -244,118 +252,10 @@ interface InsightsViewProps {
   onFilterLicense?: (licName: string) => void;
 }
 
-export interface CatalogAnalytics {
-  gini: number;
-  top1Share: number;
-  nichePct: number;
-  lorenzPts: [number, number][];
-  bins: number[];
-  maxBin: number;
-  meanQ: number;
-  medianQ: number;
-  licensedPct: number;
-  identifiedLangPct: number;
-  validHomepagePct: number;
-  multiChannelPct: number;
-  beyondGithubPct: number;
-  active365Pct: number;
-}
-
-const catalogAnalyticsCache = new WeakMap<LoadedCatalog, CatalogAnalytics>();
-
-export function getCatalogAnalytics(catalog: LoadedCatalog): CatalogAnalytics {
-  const cached = catalogAnalyticsCache.get(catalog);
-  if (cached) return cached;
-
-  const { repos } = catalog;
-  const ghStars = repos
-    .filter((r) => !r.isNonGithub)
-    .map((r) => r.stars)
-    .sort((a, b) => a - b);
-  const nGh = ghStars.length;
-  const totalStars = ghStars.reduce((acc, s) => acc + s, 0);
-  let weightedSum = 0;
-  let nicheCount = 0;
-  for (let i = 0; i < nGh; i++) {
-    weightedSum += (2 * (i + 1) - nGh - 1) * ghStars[i];
-    if (ghStars[i] < 60) nicheCount++;
-  }
-  const gini = nGh > 0 && totalStars > 0 ? weightedSum / (nGh * totalStars) : 0;
-  const top1Count = Math.max(1, Math.floor(nGh * 0.01));
-  const top1Stars = ghStars.slice(nGh - top1Count).reduce((a, b) => a + b, 0);
-  const top1Share = totalStars > 0 ? (top1Stars / totalStars) * 100 : 0;
-  const nichePct = nGh > 0 ? (nicheCount / nGh) * 100 : 0;
-
-  // 25-point Lorenz curve
-  const lorenzPts: [number, number][] = [[0, 0]];
-  if (nGh > 0 && totalStars > 0) {
-    let running = 0;
-    const samples = 25;
-    let nextStep = 1;
-    for (let i = 0; i < nGh; i++) {
-      running += ghStars[i];
-      const fracX = (i + 1) / nGh;
-      if (fracX >= nextStep / samples || i === nGh - 1) {
-        lorenzPts.push([fracX, running / totalStars]);
-        nextStep++;
-      }
-    }
-  } else {
-    lorenzPts.push([1, 1]);
-  }
-
-  // 10-bin Quality Histogram [0,10)..[90,100]
-  const bins = new Array<number>(10).fill(0);
-  let qSum = 0;
-  const qSorted = repos.map((r) => {
-    qSum += r.quality;
-    const b = Math.min(9, Math.max(0, Math.floor(r.quality / 10)));
-    bins[b]++;
-    return r.quality;
-  });
-  qSorted.sort((a, b) => a - b);
-  const meanQ = repos.length > 0 ? qSum / repos.length : 0;
-  const medianQ = repos.length > 0 ? qSorted[Math.floor(repos.length / 2)] : 0;
-  const maxBin = Math.max(1, ...bins);
-
-  // Live metadata reliability & provenance telemetry
-  let licensedCount = 0;
-  let identifiedLangCount = 0;
-  let validHomepageCount = 0;
-  let multiChannelCount = 0;
-  let beyondGithubCount = 0;
-  let active365Count = 0;
-  for (let i = 0; i < repos.length; i++) {
-    const r = repos[i];
-    if (r.license && r.license !== 'Unspecified') licensedCount++;
-    if (r.language && r.language !== 'Other') identifiedLangCount++;
-    if (r.homepage) validHomepageCount++;
-    // Popcount of srcMask >= 2
-    const m = r.srcMask;
-    if (m !== 0 && (m & (m - 1)) !== 0) multiChannelCount++;
-    if (r.isNonGithub) beyondGithubCount++;
-    if (r.pushedDays <= 365) active365Count++;
-  }
-  const denom = Math.max(1, repos.length);
-
-  const result: CatalogAnalytics = {
-    gini,
-    top1Share,
-    nichePct,
-    lorenzPts,
-    bins,
-    maxBin,
-    meanQ,
-    medianQ,
-    licensedPct: (licensedCount / denom) * 100,
-    identifiedLangPct: (identifiedLangCount / denom) * 100,
-    validHomepagePct: (validHomepageCount / denom) * 100,
-    multiChannelPct: (multiChannelCount / denom) * 100,
-    beyondGithubPct: (beyondGithubCount / denom) * 100,
-    active365Pct: (active365Count / denom) * 100,
-  };
-  catalogAnalyticsCache.set(catalog, result);
-  return result;
+// Resolve precomputed statistics first. Older snapshots reuse the typed-array
+// fallback cached by repository array in insightsAnalytics.
+export function getCatalogAnalytics(catalog: LoadedCatalog): InsightsAnalytics {
+  return resolveInsightsAnalytics(catalog.meta, catalog.repos);
 }
 
 export function InsightsView({
@@ -367,7 +267,7 @@ export function InsightsView({
   onFilterSource,
   onFilterLicense,
 }: InsightsViewProps) {
-  const { meta, platforms } = catalog;
+  const { meta, platforms, repos } = catalog;
   const activePlatforms = [...platforms].filter((p) => p.count > 0).sort((a, b) => b.count - a.count);
   const maxPlat = Math.max(1, ...activePlatforms.map((p) => p.count));
   const maxDom = Math.max(1, ...meta.domains.map((d) => d.count));
@@ -381,94 +281,7 @@ export function InsightsView({
     .slice(0, 15);
   const maxSrc = Math.max(1, ...activeSources.map((s) => meta.channel_stats?.[s] || 0));
 
-  const analytics = useMemo(() => {
-    const ghStars = repos
-      .filter((r) => !r.isNonGithub)
-      .map((r) => r.stars)
-      .sort((a, b) => a - b);
-    const nGh = ghStars.length;
-    const totalStars = ghStars.reduce((acc, s) => acc + s, 0);
-    let weightedSum = 0;
-    let nicheCount = 0;
-    for (let i = 0; i < nGh; i++) {
-      weightedSum += (2 * (i + 1) - nGh - 1) * ghStars[i];
-      if (ghStars[i] < 60) nicheCount++;
-    }
-    const gini = nGh > 0 && totalStars > 0 ? weightedSum / (nGh * totalStars) : 0;
-    const top1Count = Math.max(1, Math.floor(nGh * 0.01));
-    const top1Stars = ghStars.slice(nGh - top1Count).reduce((a, b) => a + b, 0);
-    const top1Share = totalStars > 0 ? (top1Stars / totalStars) * 100 : 0;
-    const nichePct = nGh > 0 ? (nicheCount / nGh) * 100 : 0;
-
-    // 25-point Lorenz curve
-    const lorenzPts: [number, number][] = [[0, 0]];
-    if (nGh > 0 && totalStars > 0) {
-      let running = 0;
-      const samples = 25;
-      let nextStep = 1;
-      for (let i = 0; i < nGh; i++) {
-        running += ghStars[i];
-        const fracX = (i + 1) / nGh;
-        if (fracX >= nextStep / samples || i === nGh - 1) {
-          lorenzPts.push([fracX, running / totalStars]);
-          nextStep++;
-        }
-      }
-    } else {
-      lorenzPts.push([1, 1]);
-    }
-
-    // 10-bin Quality Histogram [0,10)..[90,100]
-    const bins = new Array<number>(10).fill(0);
-    let qSum = 0;
-    const qSorted = repos.map((r) => {
-      qSum += r.quality;
-      const b = Math.min(9, Math.max(0, Math.floor(r.quality / 10)));
-      bins[b]++;
-      return r.quality;
-    });
-    qSorted.sort((a, b) => a - b);
-    const meanQ = repos.length > 0 ? qSum / repos.length : 0;
-    const medianQ = repos.length > 0 ? qSorted[Math.floor(repos.length / 2)] : 0;
-    const maxBin = Math.max(1, ...bins);
-
-    // Live metadata reliability & provenance telemetry
-    let licensedCount = 0;
-    let identifiedLangCount = 0;
-    let validHomepageCount = 0;
-    let multiChannelCount = 0;
-    let beyondGithubCount = 0;
-    let active365Count = 0;
-    for (let i = 0; i < repos.length; i++) {
-      const r = repos[i];
-      if (r.license && r.license !== 'Unspecified') licensedCount++;
-      if (r.language && r.language !== 'Other') identifiedLangCount++;
-      if (r.homepage && safeHttpUrl(r.homepage)) validHomepageCount++;
-      // Popcount of srcMask >= 2
-      const m = r.srcMask;
-      if (m !== 0 && (m & (m - 1)) !== 0) multiChannelCount++;
-      if (r.isNonGithub) beyondGithubCount++;
-      if (r.pushedDays <= 365) active365Count++;
-    }
-    const denom = Math.max(1, repos.length);
-
-    return {
-      gini,
-      top1Share,
-      nichePct,
-      lorenzPts,
-      bins,
-      maxBin,
-      meanQ,
-      medianQ,
-      licensedPct: (licensedCount / denom) * 100,
-      identifiedLangPct: (identifiedLangCount / denom) * 100,
-      validHomepagePct: (validHomepageCount / denom) * 100,
-      multiChannelPct: (multiChannelCount / denom) * 100,
-      beyondGithubPct: (beyondGithubCount / denom) * 100,
-      active365Pct: (active365Count / denom) * 100,
-    };
-  }, [repos]);
+  const analytics = useMemo(() => getCatalogAnalytics(catalog), [catalog]);
 
   // SVG coordinate helpers for Lorenz chart (viewBox 0 0 360 180)
   const lorenzPath = useMemo(() => {
@@ -523,7 +336,7 @@ export function InsightsView({
     <div className="relative max-w-[1360px] mx-auto px-4 sm:px-8 py-10 space-y-6">
       <div>
         <p className="eyebrow">Insights · {meta.generated_at?.slice(0, 10)}</p>
-        <h2 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'insightsTitle')}</h2>
+        <h1 className="font-display mt-2 text-3xl sm:text-[2.75rem] leading-tight">{t(lang, 'insightsTitle')}</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           {t(lang, 'insightsSubtitle')}
         </p>
@@ -545,7 +358,7 @@ export function InsightsView({
                   key={p.id}
                   type="button"
                   onClick={() => onFilterPlatform(p.id)}
-                  className="w-full text-left group cursor-pointer"
+                  className="min-h-6 w-full text-left group cursor-pointer"
                 >
                   <div className="flex justify-between gap-2 text-xs mb-1">
                     <span className="group-hover:underline truncate font-medium" style={{ color: 'var(--text-primary)' }}>
@@ -588,7 +401,7 @@ export function InsightsView({
                 key={d.id}
                 type="button"
                 onClick={() => onFilterDomain(d.id)}
-                className="w-full text-left group cursor-pointer"
+                className="min-h-6 w-full text-left group cursor-pointer"
               >
                 <div className="flex justify-between gap-2 text-xs mb-1">
                   <span className="group-hover:underline truncate" style={{ color: 'var(--text-primary)' }}>
@@ -629,7 +442,7 @@ export function InsightsView({
                   key={l.name}
                   type="button"
                   onClick={() => onFilterLang(l.name)}
-                  className="w-full text-left group cursor-pointer"
+                  className="min-h-6 w-full text-left group cursor-pointer"
                 >
                   <div className="flex justify-between gap-2 text-xs mb-1">
                     <span className="group-hover:underline truncate">{l.name}</span>
@@ -669,7 +482,7 @@ export function InsightsView({
                     key={src}
                     type="button"
                     onClick={() => onFilterSource(src)}
-                    className="w-full text-left group cursor-pointer"
+                    className="min-h-6 w-full text-left group cursor-pointer"
                   >
                     <div className="flex justify-between gap-2 text-xs mb-1">
                       <span className="group-hover:underline truncate">{SOURCE_LABELS[src]?.[lang] || src}</span>
@@ -759,7 +572,7 @@ export function InsightsView({
                 y1={lorenzPath.y0}
                 x2={lorenzPath.x0 + lorenzPath.w}
                 y2={lorenzPath.y0 - lorenzPath.h}
-                stroke="var(--border-strong)"
+                stroke="var(--text-muted)"
                 strokeDasharray="4 3"
                 strokeWidth="1.2"
               />
@@ -855,7 +668,7 @@ export function InsightsView({
                 const gap = 7;
                 const x = 24 + idx * (barW + gap);
                 const maxH = 122;
-                const barH = Math.max(2, (cnt / analytics.maxBin) * maxH);
+                const barH = cnt === 0 ? 0 : Math.max(2, (cnt / analytics.maxBin) * maxH);
                 const y = 148 - barH;
                 const fill = idx >= 7 ? 'var(--accent-teal)' : 'var(--accent-primary)';
                 return (
@@ -938,7 +751,7 @@ export function InsightsView({
                   key={lic.name}
                   type="button"
                   onClick={() => onFilterLicense(lic.name)}
-                  className="w-full text-left group cursor-pointer"
+                  className="min-h-6 w-full text-left group cursor-pointer"
                 >
                   {rowContent}
                 </button>

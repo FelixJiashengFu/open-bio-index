@@ -11,7 +11,7 @@
   <a href="https://felixjiashengfu.github.io/open-bio-index/"><img alt="Live Web Atlas" src="https://img.shields.io/badge/live%20atlas-{{total_url}}%20tools-7c3aed?style=flat-square"></a>
   <a href="#ecosystem-panorama-12-platforms"><img alt="platforms and channels" src="https://img.shields.io/badge/platforms-{{platforms_n}}%20%C2%B7%20{{sources_n}}%20channels-0f766e?style=flat-square"></a>
   <a href="#14-biology-domains"><img alt="domains and subfields" src="https://img.shields.io/badge/domains-{{domains_n}}%20%C2%B7%20{{subs_n}}%20subfields-ea580c?style=flat-square"></a>
-  <a href="docs/METHODOLOGY_AND_ARCHITECTURE.md"><img alt="20 methodology checks" src="https://img.shields.io/badge/methodology-20%20checks-15803d?style=flat-square"></a>
+  <a href="docs/METHODOLOGY_AND_ARCHITECTURE.md"><img alt="21 methodology checks" src="https://img.shields.io/badge/methodology-21%20checks-15803d?style=flat-square"></a>
   <a href=".github/workflows/ci.yml"><img alt="CI python math frontend" src="https://img.shields.io/badge/CI-python%20%2B%20math%20%2B%20vite-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-4f46e5?style=flat-square"></a>
 </p>
@@ -64,7 +64,7 @@ Specialised low-star GitHub repositories stay invisible to lists sorted by stars
 | What you want to do | Entry point | What it gives you |
 |---|---|---|
 | **Explore and filter all {{total}} tools** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-bio-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>` and `-negation`; ZH↔EN synonyms such as 单细胞 ↔ single-cell; {{domains_n}} domains; {{platforms_n}} platforms; Lorenz and reliability analytics; CSV/JSON export |
-| **Read the math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the {{sources_n}}-bit provenance mask and Gini $`G={{gini}}`$ to $`s^\star=2{,}153\star`$ saturation, with 20 checks |
+| **Read the math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the {{sources_n}}-bit provenance mask and Gini $`G={{gini}}`$ to $`s^\star=2{,}153\star`$ saturation, with 21 checks |
 | **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | {{fields_n}}-column dictionary/bitmask schema (`{{compression}}×` smaller than keyed JSON) plus {{desc_zh_n}} curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
 | **Suggest a missing biology tool or run a local sync** | [Submit issue](https://github.com/FelixJiashengFu/open-bio-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | Submissions from any of the {{platforms_n}} forges or registries, plus a batched refresh |
 
@@ -77,6 +77,8 @@ Three engineering guarantees:
 ---
 
 ## Find and compare software
+
+**[Download the offline edition](https://github.com/FelixJiashengFu/open-bio-index/releases/latest/download/OpenBioIndex-offline.html)** · [Release notes](CHANGELOG.md)
 
 Open **Collections** and try **Botanical collections**. Each of the 16 bilingual collections explains when to use four tools. **Compare set** puts them side by side. You can also pick up to four tools from different results or from a detail panel. Missing values reflect this snapshot. Check upstream for the current version and license.
 
@@ -143,7 +145,7 @@ Every entry carries a {{domains_n}}-bit domain bitmask (`domMask`) and a list of
 
 ## Mathematical & Algorithmic Foundations
 
-> **Full methodology**: [**`docs/METHODOLOGY_AND_ARCHITECTURE.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.md) ([简体中文版](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)) derives every ranking equation, trap guard, deduplication rule and client retrieval bound. [`scripts/verify_methodology.py`](scripts/verify_methodology.py) backs it with **20 automated checks**.
+> **Full methodology**: [**`docs/METHODOLOGY_AND_ARCHITECTURE.md`**](docs/METHODOLOGY_AND_ARCHITECTURE.md) ([简体中文版](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md)) derives every ranking equation, trap guard, deduplication rule and client retrieval bound. [`scripts/verify_methodology.py`](scripts/verify_methodology.py) backs it with **21 automated checks**.
 
 <div align="center">
 <img src="docs/assets/analytics-math-panels.svg" width="920" alt="GitHub star concentration (Gini {{gini}}), source counts, impact and recency scores. The top 1% of GitHub repositories account for {{top1_pct}}% of stars.">
@@ -200,7 +202,7 @@ Every record packs a {{sources_n}}-bit source mask $`\sigma_i`$:
 | [`scripts/crawl_github_bio.py`](scripts/crawl_github_bio.py) | GitHub crawler: topics with date sharding, README queries, orgs, awesome lists, JOSS, arXiv q-bio and bioRxiv code links, crates/npm, plus links found by the external crawlers |
 | [`scripts/crawl_science_ai.py`](scripts/crawl_science_ai.py) · [`crawl_forges_pkgs.py`](scripts/crawl_forges_pkgs.py) · [`crawl_ecosystems_ext.py`](scripts/crawl_ecosystems_ext.py) | bio.tools, Bioconductor, CRAN, Galaxy ToolShed, nf-core, WorkflowHub, RSD, Zenodo, Hugging Face, Europe PMC; GitLab, Codeberg, institutional forges, SourceForge; Bioconda, PyPI, Spack, Debian Med, Julia and MATLAB |
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | Cross-platform slug/DOI/homepage deduplication, journal-paper consolidation, SPDX/language/URL normalization and the {{fields_n}}-column JSON builder |
-| [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Schema, hygiene and benchmark gate, plus 20 mathematical, conservation and empirical checks |
+| [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Schema, hygiene and benchmark gate, plus 21 mathematical, conservation and empirical checks |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | Deterministic EN/ZH SVG figures (`docs/assets/`), README rendering from templates, MathJax and link linter |
 | [`data/`](data/) · [`public/data/`](public/data/) | {{seeds_gh_n}} GitHub seeds, {{seeds_ngh_n}} non-GitHub seeds, {{topics_n}} strict topics, `repos.json` (`{{repos_mb}} MB`), `meta.json`, `desc_zh.json` (`{{desc_zh_n}}` curated ZH) |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (insights view, Lorenz and license analytics, structured and ZH↔EN synonym search); WebGL2 glass controls from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) |
@@ -224,7 +226,7 @@ npm run build    # production bundle -> dist/
 
 After installing dependencies, run `npm run offline` and open `.cache/open-bio-index-offline.html`. The snapshot embeds the entire catalog and interface. External project pages need a connection. Link sharing is hidden offline and local-file storage depends on the browser.
 
-The web build generates a 120-record preview from the current snapshot. Only a small sample is shown while the full catalog loads. Filtered links skip the preview. Run `npm test` to check the production build, loading, search and saved selections. Run `python scripts/check_collections.py --strict` to verify every featured tool.
+The weekly sync publishes a preview of the first 200 non-archived tools for the web catalog. Only a small sample is shown while the full catalog loads. Filtered links skip the preview. Run `npm test` to check the production build, loading, search and saved selections. Run `python scripts/check_collections.py --strict` to verify every featured tool.
 
 ### Full multi-platform crawl (needs `gh auth login` or `GITHUB_TOKEN`)
 
@@ -268,7 +270,7 @@ python3 -m unittest discover -s scripts/tests -v
 # 2. Catalog integrity and cross-platform benchmark gate
 python3 scripts/verify_catalog.py
 
-# 3. 20 mathematical, conservation, Gini and seed-recall checks
+# 3. 21 mathematical, conservation, Gini and seed-recall checks
 python3 scripts/verify_methodology.py
 
 # 3b. Every number in this README is rendered from docs/templates/*.tpl + public/data

@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { useModalDialog } from '../hooks/useModalDialog';
 import { RotateCcw, X } from 'lucide-react';
-import { useModalDialog } from '../hooks/useModalDialog';
+import { modalPortal, useModalDialog } from '../hooks/useModalDialog';
 import { SOURCE_LABELS, t } from '../i18n/translations';
 import { FilterGroup } from './FilterGroup';
 import type {
@@ -105,16 +104,18 @@ export function FilterSidebar({
             <RotateCcw className="w-3 h-3" aria-hidden="true" />
             <span>{t(lang, 'resetFilters')}</span>
           </button>
-          <button
-            data-dialog-close
-            type="button"
-            onClick={onCloseMobile}
-            aria-label={t(lang, 'close')}
-            className="lg:hidden p-3 rounded-full border cursor-pointer"
-            style={{ borderColor: 'var(--border-default)' }}
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-          </button>
+          {isMobile && (
+            <button
+              data-dialog-close
+              type="button"
+              onClick={onCloseMobile}
+              aria-label={t(lang, 'close')}
+              className="lg:hidden p-3 rounded-full border cursor-pointer"
+              style={{ borderColor: 'var(--border-control)' }}
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -143,48 +144,43 @@ export function FilterSidebar({
 
       {/* Platform */}
       {populatedPlatforms.length > 1 && (
-        <div>
-          <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
-            {t(lang, 'platformFacet')}
-          </h3>
-          <div className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1">
-            <button
-              type="button"
-              aria-pressed={!filters.platform}
-              onClick={() => onUpdate({ platform: '' })}
-              className="w-full text-left px-2.5 py-1 rounded-lg cursor-pointer press"
-              style={{
-                backgroundColor: !filters.platform ? 'var(--accent-primary-soft)' : 'transparent',
-                color: !filters.platform ? 'var(--text-primary)' : 'var(--text-secondary)',
-                fontWeight: !filters.platform ? 600 : 400,
-              }}
-            >
-              {t(lang, 'allPlatforms')}
-            </button>
-            {populatedPlatforms.map((plat) => {
-              const active = filters.platform === plat.id;
-              return (
-                <button
-                  key={plat.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => onUpdate({ platform: active ? '' : plat.id })}
-                  className="w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg cursor-pointer press"
-                  style={{
-                    backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
-                    color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                    fontWeight: active ? 600 : 400,
-                  }}
-                >
-                  <span className="truncate">{lang === 'zh' ? plat.name_zh : plat.name_en}</span>
-                  <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
-                    {plat.count.toLocaleString()}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <FilterGroup label={t(lang, 'platformFacet')} className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1">
+          <button
+            type="button"
+            aria-pressed={!filters.platform}
+            onClick={() => onUpdate({ platform: '' })}
+            className="w-full text-left px-2.5 py-1 rounded-lg cursor-pointer press"
+            style={{
+              backgroundColor: !filters.platform ? 'var(--accent-primary-soft)' : 'transparent',
+              color: !filters.platform ? 'var(--text-primary)' : 'var(--text-secondary)',
+              fontWeight: !filters.platform ? 600 : 400,
+            }}
+          >
+            {t(lang, 'allPlatforms')}
+          </button>
+          {populatedPlatforms.map((plat) => {
+            const active = filters.platform === plat.id;
+            return (
+              <button
+                key={plat.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => onUpdate({ platform: active ? '' : plat.id })}
+                className="w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg cursor-pointer press"
+                style={{
+                  backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
+                  color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                  fontWeight: active ? 600 : 400,
+                }}
+              >
+                <span className="truncate">{lang === 'zh' ? plat.name_zh : plat.name_en}</span>
+                <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
+                  {plat.count.toLocaleString()}
+                </span>
+              </button>
+            );
+          })}
+        </FilterGroup>
       )}
 
       {/* Star Scale */}
@@ -214,7 +210,7 @@ export function FilterSidebar({
       <FilterGroup
         label={t(lang, 'freshnessFacet')}
         footer={
-          <label className="mt-2.5 flex items-center gap-2 px-2.5 cursor-pointer select-none" style={{ color: 'var(--text-secondary)' }}>
+          <label className="mt-2.5 flex min-h-6 items-center gap-2 px-2.5 cursor-pointer select-none" style={{ color: 'var(--text-secondary)' }}>
             <input
               type="checkbox"
               checked={filters.hideArchived}
@@ -247,116 +243,116 @@ export function FilterSidebar({
       </FilterGroup>
 
       {/* Language */}
-      <div>
-        <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
-          {t(lang, 'languageFacet')}
-        </h3>
-        <div className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1">
-          <button
-            type="button"
-            aria-pressed={!filters.lang}
-            onClick={() => onUpdate({ lang: '' })}
-            className="w-full flex items-center justify-between px-2.5 py-1 rounded-lg cursor-pointer press"
-            style={{
-              backgroundColor: !filters.lang ? 'var(--accent-primary-soft)' : 'transparent',
-              color: !filters.lang ? 'var(--text-primary)' : 'var(--text-secondary)',
-              fontWeight: !filters.lang ? 600 : 400,
-            }}
-          >
-            <span>{t(lang, 'allLanguages')}</span>
-          </button>
-          {visibleLangs.map((l) => {
-            const active = filters.lang.toLowerCase() === l.name.toLowerCase();
-            return (
-              <button
-                key={l.name}
-                type="button"
-                aria-pressed={active}
-                onClick={() => onUpdate({ lang: active ? '' : l.name })}
-                className="w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg cursor-pointer press"
-                style={{
-                  backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
-                  color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  fontWeight: active ? 600 : 400,
-                }}
-              >
-                <span className="truncate">{l.name}</span>
-                <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
-                  {l.count.toLocaleString()}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        {meta.languages.length > 12 && (
-          <button
-            type="button"
-            aria-expanded={showAllLangs}
-            onClick={() => setShowAllLangs((v) => !v)}
-            className="mt-1.5 inline-flex items-center min-h-6 min-w-6 px-2.5 py-1 text-[12px] font-medium cursor-pointer hover:underline underline-offset-4"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            {showAllLangs ? t(lang, 'showLess') : t(lang, 'showAll')}
-          </button>
-        )}
-      </div>
+      <FilterGroup
+        label={t(lang, 'languageFacet')}
+        className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1"
+        footer={
+          meta.languages.length > 12 ? (
+            <button
+              type="button"
+              aria-expanded={showAllLangs}
+              onClick={() => setShowAllLangs((v) => !v)}
+              className="mt-1.5 inline-flex items-center min-h-6 min-w-6 px-2.5 py-1 text-[12px] font-medium cursor-pointer hover:underline underline-offset-4"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {showAllLangs ? t(lang, 'showLess') : t(lang, 'showAll')}
+            </button>
+          ) : undefined
+        }
+      >
+        <button
+          type="button"
+          aria-pressed={!filters.lang}
+          onClick={() => onUpdate({ lang: '' })}
+          className="w-full flex items-center justify-between px-2.5 py-1 rounded-lg cursor-pointer press"
+          style={{
+            backgroundColor: !filters.lang ? 'var(--accent-primary-soft)' : 'transparent',
+            color: !filters.lang ? 'var(--text-primary)' : 'var(--text-secondary)',
+            fontWeight: !filters.lang ? 600 : 400,
+          }}
+        >
+          <span>{t(lang, 'allLanguages')}</span>
+        </button>
+        {visibleLangs.map((l) => {
+          const active = filters.lang.toLowerCase() === l.name.toLowerCase();
+          return (
+            <button
+              key={l.name}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onUpdate({ lang: active ? '' : l.name })}
+              className="w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg cursor-pointer press"
+              style={{
+                backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
+                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                fontWeight: active ? 600 : 400,
+              }}
+            >
+              <span className="truncate">{l.name}</span>
+              <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
+                {l.count.toLocaleString()}
+              </span>
+            </button>
+          );
+        })}
+      </FilterGroup>
 
       {/* Discovery Channel */}
-      <div>
-        <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
-          {t(lang, 'channelFacet')}
-        </h3>
-        <div className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1">
-          <button
-            type="button"
-            aria-pressed={!filters.source}
-            onClick={() => onUpdate({ source: '' })}
-            className="w-full text-left px-2.5 py-1 rounded-lg cursor-pointer press"
-            style={{
-              backgroundColor: !filters.source ? 'var(--accent-primary-soft)' : 'transparent',
-              color: !filters.source ? 'var(--text-primary)' : 'var(--text-secondary)',
-              fontWeight: !filters.source ? 600 : 400,
-            }}
-          >
-            {t(lang, 'allChannels')}
-          </button>
-          {visibleSources.map((src) => {
-            const active = filters.source === src;
-            const label = SOURCE_LABELS[src]?.[lang] || src;
-            const cnt = meta.channel_stats?.[src] ?? 0;
-            return (
-              <button
-                key={src}
-                type="button"
-                aria-pressed={active}
-                onClick={() => onUpdate({ source: active ? '' : src })}
-                className="w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg cursor-pointer press"
-                style={{
-                  backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
-                  color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  fontWeight: active ? 600 : 400,
-                }}
-              >
-                <span className="truncate">{label}</span>
-                <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
-                  {cnt.toLocaleString()}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        {activeSources.length > 10 && (
-          <button
-            type="button"
-            aria-expanded={showAllChannels}
-            onClick={() => setShowAllChannels((v) => !v)}
-            className="mt-1.5 inline-flex items-center min-h-6 min-w-6 px-2.5 py-1 text-[12px] font-medium cursor-pointer hover:underline underline-offset-4"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            {showAllChannels ? t(lang, 'showLess') : t(lang, 'showAll')}
-          </button>
-        )}
-      </div>
+      <FilterGroup
+        label={t(lang, 'channelFacet')}
+        className="space-y-1 max-h-60 overflow-y-auto scroll-py-3 pr-1"
+        footer={
+          activeSources.length > 10 ? (
+            <button
+              type="button"
+              aria-expanded={showAllChannels}
+              onClick={() => setShowAllChannels((v) => !v)}
+              className="mt-1.5 inline-flex items-center min-h-6 min-w-6 px-2.5 py-1 text-[12px] font-medium cursor-pointer hover:underline underline-offset-4"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {showAllChannels ? t(lang, 'showLess') : t(lang, 'showAll')}
+            </button>
+          ) : undefined
+        }
+      >
+        <button
+          type="button"
+          aria-pressed={!filters.source}
+          onClick={() => onUpdate({ source: '' })}
+          className="w-full text-left px-2.5 py-1 rounded-lg cursor-pointer press"
+          style={{
+            backgroundColor: !filters.source ? 'var(--accent-primary-soft)' : 'transparent',
+            color: !filters.source ? 'var(--text-primary)' : 'var(--text-secondary)',
+            fontWeight: !filters.source ? 600 : 400,
+          }}
+        >
+          {t(lang, 'allChannels')}
+        </button>
+        {visibleSources.map((src) => {
+          const active = filters.source === src;
+          const label = SOURCE_LABELS[src]?.[lang] || src;
+          const cnt = meta.channel_stats?.[src] ?? 0;
+          return (
+            <button
+              key={src}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onUpdate({ source: active ? '' : src })}
+              className="w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg cursor-pointer press"
+              style={{
+                backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
+                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                fontWeight: active ? 600 : 400,
+              }}
+            >
+              <span className="truncate">{label}</span>
+              <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
+                {cnt.toLocaleString()}
+              </span>
+            </button>
+          );
+        })}
+      </FilterGroup>
 
       {/* License */}
       <div>
@@ -395,14 +391,14 @@ export function FilterSidebar({
           {t(lang, 'searchTipsTitle')}
         </div>
         <p className="leading-relaxed">{t(lang, 'searchTipsBody')}</p>
-        <div className="flex flex-wrap gap-1 font-mono-num text-[10px]">
+        <div className="flex flex-wrap gap-1.5 font-mono-num text-[10px]">
           {['lang:python', 'stars:>500', 'license:mit', 'platform:gitlab', '-archived', lang === 'zh' ? '单细胞' : 'single-cell'].map((ex) => (
             <button
               key={ex}
               type="button"
               onClick={() => onUpdate({ q: ex })}
-              className="px-1.5 py-0.5 rounded border hover:bg-[var(--accent-primary-soft)] cursor-pointer"
-              style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+              className="inline-flex items-center min-h-6 min-w-6 px-2 py-1 rounded border hover:bg-[var(--accent-primary-soft)] cursor-pointer"
+              style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)' }}
             >
               {ex}
             </button>
@@ -416,7 +412,7 @@ export function FilterSidebar({
     <>
       {/* Desktop Sticky Sidebar */}
       <aside ref={desktopRef} aria-label={t(lang, 'filtersBtn')} className="hidden lg:block w-60 shrink-0">
-        <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2 pb-4">
+        <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto scroll-py-3 pr-2 pb-4">
           {renderContent(false)}
           <a
             href={`https://github.com/FelixJiashengFu/open-bio-index/releases/tag/v${version}`}
@@ -437,7 +433,7 @@ export function FilterSidebar({
       </aside>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
+      {mobileOpen && modalPortal(
         <dialog
           {...mobileDialog}
           id="mobile-filter-drawer"
@@ -450,13 +446,13 @@ export function FilterSidebar({
             aria-hidden="true"
           />
           <div
-            className="relative w-72 max-w-[85vw] h-full p-4 overflow-y-auto overscroll-contain scroll-pt-16 border-r z-10 rounded-r-3xl"
+            className="relative w-72 max-w-[85vw] h-full p-4 overflow-y-auto overscroll-contain scroll-pt-16 scroll-pb-3 border-r z-10 rounded-r-3xl"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-default)',
             }}
           >
-            {content}
+            {renderContent(true)}
           </div>
         </dialog>
       )}

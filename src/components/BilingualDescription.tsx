@@ -1,3 +1,4 @@
+import { highlightTerms } from '../data/searchQuery';
 import type { ReactNode } from 'react';
 import { getBilingualDescription, type BilingualDesc } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
@@ -7,11 +8,7 @@ import type { Lang, RepoRecord } from '../types/catalog';
 const CJK_RE = /[\u4e00-\u9fff]/;
 
 export function highlightText(text: string, query: string): ReactNode {
-  const terms = query
-    .trim()
-    .split(/\s+/)
-    .filter((w) => w.length >= 2)
-    .slice(0, 8);
+  const terms = highlightTerms(query);
   if (terms.length === 0 || !text) return text;
   const escaped = terms.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const re = new RegExp(`(${escaped.join('|')})`, 'gi');

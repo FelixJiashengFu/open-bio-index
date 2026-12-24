@@ -72,7 +72,8 @@ export function buildHistogramTableData(
   let peakIdx = 0;
   let peakCount = -1;
   const rows: AccessibleChartRow[] = bins.map((cnt, idx) => {
-    const range = idx === 9 ? '90-100' : `${idx * 10}-${idx * 10 + 9}`;
+    // Scores include tenths. A score of 9.9 still belongs in the first bin.
+    const range = idx === 9 ? '[90, 100]' : `[${idx * 10}, ${idx * 10 + 10})`;
     if (cnt > peakCount) {
       peakCount = cnt;
       peakIdx = idx;
@@ -85,7 +86,7 @@ export function buildHistogramTableData(
   });
   return {
     rows,
-    peakRange: rows[peakIdx]?.key ?? '0-9',
+    peakRange: rows[peakIdx]?.key ?? '[0, 10)',
     peakCount: Math.max(0, peakCount),
   };
 }

@@ -6,7 +6,7 @@ import { SOURCE_LABELS, t } from '../i18n/translations';
 import type { FilterState, Lang, QuickPreset, SortKey, ViewMode } from '../types/catalog';
 
 interface RepoListToolbarProps {
-  busy: boolean;
+  busy?: boolean;
   totalMatches: number;
   exportLimit: number;
   filters: FilterState;
@@ -34,7 +34,7 @@ const PRESET_LABEL_KEYS: Record<Exclude<QuickPreset, 'all'>, Parameters<typeof t
 };
 
 export function RepoListToolbar({
-  busy,
+  busy = false,
   totalMatches,
   exportLimit,
   filters,
@@ -51,7 +51,7 @@ export function RepoListToolbar({
   onExportJson,
 }: RepoListToolbarProps) {
   const exportCapId = useId();
-  const isExportCapped = totalMatches > exportLimit;
+  const isExportCapped = !isHydratingCount && totalMatches > exportLimit;
   const chips: { key: string; label: string; clear: () => void }[] = [];
   if (filters.q) chips.push({ key: 'q', label: `"${filters.q}"`, clear: () => onUpdate({ q: '' }) });
   if (filters.domain) {
@@ -114,7 +114,7 @@ export function RepoListToolbar({
             <span>{t(lang, 'filtersBtn')}</span>
           </button>
 
-          <p aria-live="polite" className="text-[13px] sm:text-sm truncate" style={{ color: 'var(--text-muted)' }}>
+          <p aria-live="polite" aria-atomic="true" aria-busy={busy || undefined} className="text-[13px] sm:text-sm truncate" style={{ color: 'var(--text-muted)' }}>
             {isHydratingCount ? (
               <span>{t(lang, 'hydratingFullCount')}</span>
             ) : (
@@ -184,10 +184,10 @@ export function RepoListToolbar({
           <div className="flex flex-wrap items-center gap-1">
             <button
               type="button"
-              disabled={busy || !totalMatches}
+              disabled={busy || exportPending || (!totalMatches && !isHydratingCount)}
               onClick={onExportCsv}
               aria-busy={exportPending || undefined}
-              title={totalMatches > exportLimit ? t(lang, 'exportCapped') : undefined}
+              aria-describedby={isExportCapped ? exportCapId : undefined}
               className="press inline-flex h-8 items-center gap-1.5 px-3 rounded-full border text-[13px] font-medium hover:bg-[var(--accent-primary-soft)] cursor-pointer"
               style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)', backgroundColor: 'var(--bg-surface)' }}
             >
@@ -196,27 +196,22 @@ export function RepoListToolbar({
             </button>
             <button
               type="button"
-              disabled={busy || !totalMatches}
+              disabled={busy || exportPending || (!totalMatches && !isHydratingCount)}
               onClick={onExportJson}
               aria-busy={exportPending || undefined}
-              title={totalMatches > exportLimit ? t(lang, 'exportCapped') : undefined}
+              aria-describedby={isExportCapped ? exportCapId : undefined}
               className="press inline-flex h-8 items-center gap-1.5 px-3 rounded-full border text-[13px] font-medium hover:bg-[var(--accent-primary-soft)] cursor-pointer"
               style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)', backgroundColor: 'var(--bg-surface)' }}
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t(lang, 'exportJson')}</span>
             </button>
-            {isExportCapped && (
-              <span id={exportCapId} className="sr-only">
-                {t(lang, 'exportCapped')}
-              </span>
-            )}
           </div>
         </div>
       </div>
 
-      {totalMatches > exportLimit && (
-        <p className="text-xs text-right" style={{ color: 'var(--text-muted)' }}>{t(lang, 'exportCapped')}</p>
+      {isExportCapped && (
+        <p id={exportCapId} className="text-xs text-right" style={{ color: 'var(--text-muted)' }}>{t(lang, 'exportCapped')}</p>
       )}
       {chips.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">

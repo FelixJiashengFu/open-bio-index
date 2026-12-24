@@ -604,4 +604,3 @@ def sanitize_install_cmd(raw: str | None) -> str:
     if any(s.startswith(prefix) for prefix in _INSTALL_CMD_SAFE_PREFIXES):
         return s
     return ""
-

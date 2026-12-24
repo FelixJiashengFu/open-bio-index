@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  fetchFullCatalogData,
-  fetchInitialCatalogData,
-  type LoadedCatalog,
-} from '../data/loadCatalog';
+import { fetchCatalogData, type LoadedCatalog } from '../data/loadCatalog';
 import type { WeeklyChangelog } from '../types/catalog';
 
 interface CatalogState {

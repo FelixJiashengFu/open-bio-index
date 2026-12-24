@@ -27,9 +27,10 @@ async function importTsModule(relPath) {
 }
 
 const { fetchInitialCatalogData, hydrateCatalog } = await importTsModule('src/data/loadCatalog.ts');
-const { DEFAULT_FILTERS, filterAndSortRepos } = await importTsModule('src/data/searchEngine.ts');
+const { DEFAULT_FILTERS, exportReposAsCsv, filterAndSortRepos } = await importTsModule('src/data/searchEngine.ts');
 const { getBilingualDescription } = await importTsModule('src/data/bilingualDesc.ts');
-const { safeGitCloneUrl, safeHttpUrl, safeInstallCmd } = await importTsModule('src/data/safeUrl.ts');
+const { computeInsightsAnalytics, resolveInsightsAnalytics } = await importTsModule('src/data/insightsAnalytics.ts');
+const { fastHttpUrl, safeGitCloneUrl, safeHttpUrl, safeInstallCmd } = await importTsModule('src/data/safeUrl.ts');
 
 const metaPath = path.join(root, 'public/data/meta.json');
 const reposPath = path.join(root, 'public/data/repos.json');
@@ -145,7 +146,7 @@ const hydrateMs = performance.now() - tHydrate0;
     globalThis.fetch = async (url) => {
       const s = String(url);
       fallbackUrls.push(s);
-      if (s.endsWith('meta.json')) return makeJsonResp(meta);
+      if (s.endsWith('meta.json')) return makeJsonResp({ ...meta, total_repos: miniFull.rows.length });
       if (s.endsWith('repos_top.json')) return { ok: false, status: 404, json: async () => null };
       if (s.endsWith('weekly_changelog.json')) return { ok: false, status: 404, json: async () => null };
       if (s.endsWith('desc_zh.json')) return makeJsonResp(descZhMap);
@@ -436,6 +437,42 @@ if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !
   fail('safeHttpUrl security/sanitization edge check failed');
 }
 
+// 11b. fastHttpUrl & hydration fallback / boundary sanitization regression checks
+{
+  const fastOk = fastHttpUrl('https://bioconductor.org/packages/') === 'https://bioconductor.org/packages/';
+  const fastSchemeless = fastHttpUrl('example.org/docs') === 'https://example.org/docs';
+  const fastBadJs = fastHttpUrl('javascript:alert(1)') === '';
+  const fastBadSpace = fastHttpUrl('http://bad url.com') === '';
+  if (!fastOk || !fastSchemeless || !fastBadJs || !fastBadSpace) {
+    fail('fastHttpUrl prefix/fallback check failed');
+  }
+
+  const regRows = [
+    ['org/bad-js', 'desc', 10, 1, 0, 0, 5, '2025-01-01', 0, 0, 1, [], 1, [], 'https://example.org/home', '', 0, 50, 0, 'javascript:alert(1)', ''],
+    ['org/bad-space', 'desc', 10, 1, 0, 0, 5, '2025-01-01', 0, 0, 1, [], 1, [], '', '', 0, 50, 0, 'http://bad url.com', ''],
+    ['gitlab:org/bad-non-gh', 'desc', 10, 1, 0, 0, 5, '2025-01-01', 32, 0, 1, [], 1, [], 'https://example.org/project', '', 0, 50, 1, 'javascript:alert(1)', ''],
+    ['org/cred-url', 'desc', 10, 1, 0, 0, 5, '2025-01-01', 0, 0, 1, [], 1, [], 'https://user:pass@example.com/home', '', 0, 50, 0, 'https://user:pass@example.com/repo', ''],
+  ];
+  const regCat = hydrateCatalog(meta, { v: 2, fields: [], rows: regRows });
+  const [rBadJs, rBadSpace, rBadNonGh, rCred] = regCat.repos;
+  if (rBadJs.url !== 'https://github.com/org/bad-js') {
+    fail(`Malformed GitHub rawUrl (javascript:) did not fall back to GitHub URL: got ${rBadJs.url}`);
+  }
+  if (rBadSpace.url !== 'https://github.com/org/bad-space') {
+    fail(`Malformed GitHub rawUrl (whitespace) did not fall back to GitHub URL: got ${rBadSpace.url}`);
+  }
+  if (rBadNonGh.url !== 'https://example.org/project') {
+    fail(`Malformed non-GitHub rawUrl did not fall back to homepage: got ${rBadNonGh.url}`);
+  }
+  if (safeHttpUrl(rCred.url) !== '' || safeHttpUrl(rCred.homepage) !== '') {
+    fail('Unsafe credential URLs were not stripped by safeHttpUrl at output boundary');
+  }
+  const csvLines = exportReposAsCsv(regCat, [rCred]).split('\r\n');
+  if (!csvLines[1] || !csvLines[1].startsWith('"org/cred-url","github","",')) {
+    fail(`exportReposAsCsv did not strip unsafe credential URL: ${csvLines[1]}`);
+  }
+}
+
 // 12. safeInstallCmd, safeGitCloneUrl, hydrateCatalog, and RepoDrawer command injection checks
 {
   const poisonedCmds = [
@@ -503,7 +540,10 @@ if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !
   const { build } = await import('esbuild');
   const tmpDrawerFile = path.join(root, `node_modules/.verify-repo-drawer-${process.pid}.mjs`);
   await build({
-    entryPoints: [path.join(root, 'src/components/RepoDrawer.tsx')],
+    stdin: {
+      contents: "export { RepoDrawer } from './src/components/RepoDrawer.tsx'; export { SelectionContext } from './src/components/ToolActions.tsx';",
+      resolveDir: root,
+    },
     bundle: true,
     outfile: tmpDrawerFile,
     format: 'esm',
@@ -512,14 +552,19 @@ if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !
     alias: { '@': path.join(root, 'src') },
     external: ['react', 'react-dom', 'react/jsx-runtime', 'lucide-react'],
   });
-  let RepoDrawer;
+  let RepoDrawer, SelectionContext;
   try {
-    ({ RepoDrawer } = await import(pathToFileURL(tmpDrawerFile).href));
+    ({ RepoDrawer, SelectionContext } = await import(pathToFileURL(tmpDrawerFile).href));
   } finally {
     fs.rmSync(tmpDrawerFile, { force: true });
   }
   const React = await import('react');
   const ReactDOMServer = await import('react-dom/server');
+  const renderDrawer = child => ReactDOMServer.renderToStaticMarkup(React.createElement(
+    SelectionContext.Provider,
+    { value: { lang: 'en', library: { names: [] }, picked: [] } },
+    child
+  ));
 
   const baseRepo = catalog.repos.find((r) => r.isNonGithub) || catalog.repos[0];
   const poisonedCmdRepo = {
@@ -528,7 +573,7 @@ if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !
     platformId: 'conda-pypi',
     installCmd: 'pip install demo-pkg\necho INERT_MARKER_DRAWER_CMD',
   };
-  const htmlBadCmd = ReactDOMServer.renderToStaticMarkup(
+  const htmlBadCmd = renderDrawer(
     React.createElement(RepoDrawer, {
       repo: poisonedCmdRepo,
       catalog,
@@ -549,7 +594,7 @@ if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !
     installCmd: '',
     url: 'https://gitlab.example.org/biolab/seq-tool;echo_INERT_MARKER_URL',
   };
-  const htmlBadGitlab = ReactDOMServer.renderToStaticMarkup(
+  const htmlBadGitlab = renderDrawer(
     React.createElement(RepoDrawer, {
       repo: poisonedGitlabRepo,
       catalog,
@@ -570,7 +615,7 @@ if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !
     installCmd: '',
     url: 'https://gitlab.cern.ch/lhcb/Moore',
   };
-  const htmlSafeGitlab = ReactDOMServer.renderToStaticMarkup(
+  const htmlSafeGitlab = renderDrawer(
     React.createElement(RepoDrawer, {
       repo: safeGitlabRepo,
       catalog,
@@ -583,6 +628,104 @@ if (!safeOk || !safeLocal || !safeBadJs || !safeBadProtoRel || !safeBadAuth || !
   if (!htmlSafeGitlab.includes('git clone https://gitlab.cern.ch/lhcb/Moore.git')) {
     fail('RepoDrawer omitted legitimate GitLab fallback git clone command');
   }
+}
+
+// 13. Precomputed meta.insights parity and latency guardrails
+if (!meta.insights || typeof meta.insights !== 'object') {
+  fail('meta.insights is missing from public/data/meta.json');
+} else {
+  // Warm V8 JIT before measuring so timings reflect algorithm speed rather than bytecode tier-up
+  const warmupSlice = catalog.repos.slice(0, Math.min(2000, catalog.repos.length));
+  computeInsightsAnalytics(warmupSlice);
+  resolveInsightsAnalytics(meta, catalog.repos);
+
+  const tPre0 = performance.now();
+  const precomputed = resolveInsightsAnalytics(meta, catalog.repos);
+  const preMs = performance.now() - tPre0;
+
+  const metaWithoutInsights = { ...meta };
+  delete metaWithoutInsights.insights;
+
+  let fallback = null;
+  let coldMs = Infinity;
+  let lastColdRepos = null;
+  for (let run = 0; run < 3; run++) {
+    const coldRepos = catalog.repos.slice();
+    const tCold0 = performance.now();
+    const res = resolveInsightsAnalytics(metaWithoutInsights, coldRepos);
+    const dt = performance.now() - tCold0;
+    if (dt < coldMs) coldMs = dt;
+    fallback = res;
+    lastColdRepos = coldRepos;
+  }
+
+  const tWarm0 = performance.now();
+  const warm = resolveInsightsAnalytics(metaWithoutInsights, lastColdRepos);
+  const warmMs = performance.now() - tWarm0;
+
+  const direct = computeInsightsAnalytics(lastColdRepos);
+
+  console.log(
+    `  [insights analytics] precomputed=${preMs.toFixed(4)} ms (<1ms), coldFallback=${coldMs.toFixed(2)} ms (<15ms), warmFallback=${warmMs.toFixed(4)} ms (<1ms)`
+  );
+
+  if (preMs >= 1) {
+    fail(`Precomputed meta.insights resolution took ${preMs.toFixed(4)} ms (limit < 1 ms)`);
+  }
+  if (coldMs >= 15) {
+    fail(`Cold fallback computeInsightsAnalytics took ${coldMs.toFixed(2)} ms (limit < 15 ms)`);
+  }
+  if (warmMs >= 1 || warm !== fallback || direct !== fallback) {
+    fail(`WeakMap-cached fallback resolution failed (warmMs=${warmMs.toFixed(4)} ms)`);
+  }
+
+  const scalarKeys = [
+    'gini',
+    'top1Share',
+    'nichePct',
+    'maxBin',
+    'meanQ',
+    'medianQ',
+    'licensedPct',
+    'identifiedLangPct',
+    'validHomepagePct',
+    'multiChannelPct',
+    'beyondGithubPct',
+    'active365Pct',
+  ];
+  for (const key of scalarKeys) {
+    const a = precomputed[key];
+    const b = fallback[key];
+    if (typeof a !== 'number' || typeof b !== 'number' || Math.abs(a - b) > 1e-9) {
+      fail(`meta.insights.${key} mismatch: precomputed=${a}, fallback=${b}`);
+    }
+  }
+  if (
+    !Array.isArray(precomputed.bins) ||
+    precomputed.bins.length !== fallback.bins.length ||
+    precomputed.bins.some((v, idx) => v !== fallback.bins[idx])
+  ) {
+    fail(`meta.insights.bins mismatch: precomputed=${JSON.stringify(precomputed.bins)}, fallback=${JSON.stringify(fallback.bins)}`);
+  }
+  if (
+    !Array.isArray(precomputed.lorenzPts) ||
+    precomputed.lorenzPts.length !== fallback.lorenzPts.length ||
+    precomputed.lorenzPts.some(
+      (pt, idx) =>
+        Math.abs(pt[0] - fallback.lorenzPts[idx][0]) > 1e-9 ||
+        Math.abs(pt[1] - fallback.lorenzPts[idx][1]) > 1e-9
+    )
+  ) {
+    fail('meta.insights.lorenzPts diverged from fallback computation');
+  }
+}
+
+// 14. BCP 47 lang attributes and localized RepoDrawer labels
+try {
+  const { verifyLangAttributes } = await import('./verify_lang_attrs.mjs');
+  await verifyLangAttributes();
+} catch (err) {
+  fail(err instanceof Error ? err.message : String(err));
 }
 
 if (failures.length > 0) {

@@ -98,6 +98,12 @@ const raw = read('repos');
 const catalog = hydrateCatalog(read('meta'), raw, read('desc_zh'));
 const rows = catalog.repos;
 const active = rows.filter(r => !r.isArchived);
+for (const [platformId, metric] of [['journals', 'citations'], ['huggingface', 'likes'], ['github', 'stars']]) {
+  const subset = active.filter(r => r.platformId === platformId);
+  assert.ok(subset.length && subset.every(r => r.metric === metric), platformId);
+}
+assert.equal(search(catalog, '', { sort: 'citations' })[0].metric, 'citations');
+assert.ok(search(catalog, 'stars:>0').every(r => r.metric !== 'citations'));
 function compare(q, expected, patch) {
   const hits = search(catalog, q, patch);
   assert.ok(expected.length > 0, 'Missing expected examples: ' + q);

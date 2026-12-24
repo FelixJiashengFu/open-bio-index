@@ -121,3 +121,17 @@ export function safeInstallCmd(raw: string | undefined | null): string {
   }
   return '';
 }
+
+// Avoid constructing URL objects for common ASCII HTTP(S) origins. Unusual hosts,
+// schemeless input and ports use the full parser. Revalidate at render/export.
+const SIMPLE_HTTP = /^https?:\/\/(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}(?:[/?#]|$)/;
+const DISALLOWED_URL_CHARS = /[\s"'`{}\[\]\\\x00-\x1f\x7f]/;
+
+export function fastHttpUrl(raw: string | undefined | null, fallback = ''): string {
+  const value = raw?.trim();
+  if (!value) return fallback;
+  if (SIMPLE_HTTP.test(value) && !DISALLOWED_URL_CHARS.test(value)) return value;
+  // Discard a credential-bearing target entirely rather than exporting a substitute.
+  if (/^https?:\/\/[^/?#]*@/i.test(value)) return '';
+  return safeHttpUrl(value) || fallback;
+}

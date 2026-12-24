@@ -50,7 +50,7 @@ export function Share({ params }: { params: URLSearchParams }) {
   const { lang } = useSelection();
   const [state, setState] = useState<'ready' | 'copied' | 'manual'>('ready');
   // A local file URL identifies the reader's device and cannot be shared with other readers.
-  if (window.location.protocol === 'file:') return null;
+  if (typeof window === 'undefined' || window.location.protocol === 'file:') return null;
   const url = new URL(window.location.href);
   url.hash = '';
   url.search = params.toString();

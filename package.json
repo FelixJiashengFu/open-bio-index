@@ -1,14 +1,15 @@
 {
   "name": "open-bio-index",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "offline": "npm run build && node scripts/build_offline.mjs",
-    "test": "npm run build && node scripts/test_preview.mjs && node scripts/test_search.mjs && node scripts/test_library.mjs && node scripts/verify_frontend.mjs"
+    "test:ui": "vitest run && node scripts/verify_liquid_glass.mjs",
+    "test": "npm run build && npm run test:ui && node scripts/test_preview.mjs && node scripts/test_search.mjs && node scripts/test_library.mjs && node scripts/verify_frontend.mjs"
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.13",

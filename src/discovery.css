@@ -4,7 +4,7 @@
   --atlas-figure: #087956;
   --atlas-fill: #e1f4eb;
   --text-muted: #5b606b;
-  --anchor-offset: 5rem;
+  --header-offset: 5rem;
 }
 .dark {
   --atlas-ink: #78e7bc;
@@ -12,7 +12,7 @@
   --atlas-fill: #103529;
   --text-muted: #a9adb6;
 }
-html { scroll-padding-block: var(--anchor-offset) 5rem }
+html { scroll-padding-block: var(--header-offset) 5rem }
 body { font-family: "Geist", -apple-system, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif }
 button:not(:disabled) { cursor: pointer }
 button:disabled { cursor: default; opacity: .6 }
@@ -55,7 +55,7 @@ button:disabled { cursor: default; opacity: .6 }
   padding: .4375rem .4375rem .4375rem 1rem;
   gap: .75rem;
   margin-block: 1.5rem .625rem;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   border-radius: .875rem;
   box-shadow: 0 3px 12px #1720350a, 0 1px 2px #17203508;
 }
@@ -160,7 +160,7 @@ button:disabled { cursor: default; opacity: .6 }
 .saved-query { margin-top: .875rem }
 .saved-query .project-name { font-size: .875rem; flex: 1 }
 .note { resize: vertical; padding: .625rem .75rem; width: 100%; display: block; background: var(--bg-surface);
-  border: 1px solid var(--border-strong); border-radius: .5rem; font-size: .9375rem; margin-top: .75rem }
+  border: 1px solid var(--border-control); border-radius: .5rem; font-size: .9375rem; margin-top: .75rem }
 .empty-library { padding-block: 1rem; color: var(--text-secondary); display: grid; justify-items: start; gap: 1rem }
 .compare-bar {
   position: fixed;
@@ -172,7 +172,7 @@ button:disabled { cursor: default; opacity: .6 }
   gap: .375rem;
   white-space: nowrap;
   background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   padding: .5rem;
   border-radius: .875rem;
   box-shadow: var(--shadow-pop);
@@ -191,7 +191,7 @@ button:disabled { cursor: default; opacity: .6 }
   .collection-layout { gap: 1.5rem }
 }
 @media(max-width:959px) {
-  :root { --anchor-offset: 7.75rem }
+  :root { --header-offset: 7.75rem }
   .site-header { flex-wrap: wrap; padding-top: .5rem; padding-bottom: .375rem; row-gap: .375rem }
   .site-nav { order: 3; width: 100%; justify-content: space-between; gap: .125rem }
   .site-nav button { flex: auto; padding-inline: .25rem; gap: .25rem; min-height: 2.25rem }

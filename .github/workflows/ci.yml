@@ -28,7 +28,7 @@ jobs:
         if: hashFiles('public/data/repos.json') != ''
         run: python scripts/check_collections.py
 
-      - name: Run 20-check methodology, conservation & empirical suite
+      - name: Run 21-check methodology, conservation & empirical suite
         if: hashFiles('public/data/repos.json') != ''
         run: python scripts/verify_methodology.py
 
@@ -77,6 +77,7 @@ jobs:
         run: |
           npm ci
           npm run build
+          npm run test:ui
 
       - name: Verify frontend catalog hydration, search accuracy & <60ms latency
         if: hashFiles('public/data/repos.json') != ''

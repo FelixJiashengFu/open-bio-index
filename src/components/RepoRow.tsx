@@ -1,13 +1,12 @@
 import { ToolActions } from './ToolActions';
-import { highlightTerms } from '../data/searchQuery';
-import { ArrowUpRight, GitFork, Sparkles, Tag } from 'lucide-react';
-import { getBilingualDescription } from '../data/bilingualDesc';
+import { Sparkles, Tag } from 'lucide-react';
+import { BilingualDescription, highlightText } from './BilingualDescription';
+import { MetricCounter } from './MetricValue';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { t } from '../i18n/translations';
 import type { Lang, RepoRecord } from '../types/catalog';
 import { ExternalIconLink } from './ExternalIconLink';
-import { MetricIcon, metricLabel } from './MetricValue';
 import { PlatformBadge } from './PlatformBadge';
 
 export { highlightText };
@@ -23,31 +22,11 @@ interface RepoRowProps {
   onSelectPlatform?: (platformId: string) => void;
 }
 
-export function highlightText(text: string, query: string): React.ReactNode {
-  const terms = highlightTerms(query);
-  if (terms.length === 0 || !text) return text;
-  const escaped = terms.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const re = new RegExp(`(${escaped.join('|')})`, 'gi');
-  const parts = text.split(re);
-  return parts.map((part, idx) =>
-    idx % 2 === 1 ? (
-      <mark
-        key={idx}
-        className="px-0.5 rounded-sm"
-        style={{ backgroundColor: 'var(--highlight-bg)', color: 'var(--highlight-text)' }}
-      >
-        {part}
-      </mark>
-    ) : (
-      part
-    )
-  );
-}
-
 /** owner/ in muted weight, the repo name in full ink (both highlighted for the query). */
 export function RepoName({ fullName, query }: { fullName: string; query: string }) {
   const slash = fullName.indexOf('/');
-  if (slash <= 0) return <span style={{ color: 'var(--text-primary)' }}>{highlightText(fullName, query)}</span>;
+  // A scoped full-name query can match across the visual owner/repo split.
+  if (slash <= 0 || query.includes('/')) return <span style={{ color: 'var(--text-primary)' }}>{highlightText(fullName, query)}</span>;
   return (
     <>
       <span style={{ color: 'var(--text-muted)' }} className="font-normal">
@@ -92,7 +71,7 @@ export function RepoRow({
               <button
                 type="button"
                 onClick={() => onInspect(repo)}
-                className="hover:underline underline-offset-4 text-left cursor-pointer break-all"
+                className="min-h-6 min-w-6 hover:underline underline-offset-4 text-left cursor-pointer break-all"
               >
                 <RepoName fullName={repo.fullName} query={query} />
               </button>
@@ -164,26 +143,13 @@ export function RepoRow({
             )}
           </div>
 
-          <p
-            className="mt-1.5 text-[13px] sm:text-sm leading-relaxed break-words [overflow-wrap:anywhere]"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            {primaryDesc ? highlightText(primaryDesc, query) : <span className="italic opacity-60">{t(lang, 'noDescription')}</span>}
-          </p>
-          {secondaryDesc && (
-            <p
-              className="mt-0.5 text-[11px] sm:text-xs leading-relaxed break-words [overflow-wrap:anywhere] flex items-baseline gap-1.5"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              <span
-                className="px-1 py-px rounded text-[9px] font-mono-num shrink-0 border"
-                style={{ borderColor: 'var(--border-default)', color: 'var(--text-muted)' }}
-              >
-                {secondaryDesc.tag}
-              </span>
-              <span lang={secondaryDesc.tag === 'EN' ? 'en' : 'zh-CN'}>{highlightText(secondaryDesc.text, query)}</span>
-            </p>
-          )}
+          <BilingualDescription
+            repo={repo}
+            catalog={catalog}
+            lang={lang}
+            bilingualDesc={bilingualDesc}
+            query={query}
+          />
 
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {primaryDomain && (

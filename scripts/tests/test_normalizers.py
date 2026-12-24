@@ -242,4 +242,3 @@ class InstallCmdSanitizationTests(unittest.TestCase):
             infer_install_cmd({}, "gitlab", "https://gitlab.example.org/lab/tool"),
             "git clone https://gitlab.example.org/lab/tool.git",
         )
-

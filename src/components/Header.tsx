@@ -1,5 +1,5 @@
 import { Bookmark, ChartNoAxesCombined, CircleDot, Library, Languages, Moon, Search, Sun, Telescope } from 'lucide-react';
-import { t } from '../i18n/translations';
+import { t, toBcp47 } from '../i18n/translations';
 import type { Lang, ViewTab } from '../types/catalog';
 import { Column, Divider } from './Frame';
 
@@ -75,7 +75,7 @@ export function Header({ saved, lang, onToggleLang, dark, onToggleTheme, activeT
             <GithubMark className="w-4 h-4" />
             <span className="hidden lg:inline">GitHub</span>
           </a>
-          <button type="button" onClick={onToggleLang} aria-label={(zh ? 'EN ' : '中文 ') + t(lang, 'toggleLang')} title={t(lang, 'toggleLang')} className={iconBtn}>
+          <button type="button" onClick={onToggleLang} aria-label={t(lang, 'toggleLang')} title={t(lang, 'toggleLang')} className={iconBtn}>
             <Languages className="w-4 h-4" aria-hidden="true" />
             <span lang={toBcp47(zh ? 'en' : 'zh')} className="hidden min-[880px]:inline">
               {zh ? 'EN' : '中文'}

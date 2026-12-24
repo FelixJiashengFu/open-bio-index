@@ -75,7 +75,7 @@ assert.equal(
   `Expected findNearestLensOption() not to trigger extra root.getBoundingClientRect() calls, got ${rootRectCalls}`
 );
 
-// 2. Regression assertions on glass-lens.tsx, engine.ts, glass-layer.tsx, and Hero.tsx
+// 2. Regression assertions on glass-lens.tsx, engine.ts, glass-layer.tsx, and the active tab control
 const glassLensSrc = fs.readFileSync(path.join(root, 'src/components/liquid-glass/glass-lens.tsx'), 'utf8');
 assert.match(
   glassLensSrc,
@@ -103,16 +103,22 @@ assert.match(
   'GlassLayer must only apply aged repaint timer to live views'
 );
 
-const heroSrc = fs.readFileSync(path.join(root, 'src/components/Hero.tsx'), 'utf8');
+// The search form no longer uses a glass layer. Its former mosaic must not
+// trigger a full-page snapshot. The rendered glass tabs scope their own lens.
+const toolbarSrc = fs.readFileSync(path.join(root, 'src/components/RepoListToolbar.tsx'), 'utf8');
 assert.match(
-  heroSrc,
-  /data-glass-backdrop="hero-mosaic"/,
-  'Hero.tsx must mark the mosaic wrapper with data-glass-backdrop="hero-mosaic"'
+  toolbarSrc,
+  /data-glass-backdrop="toolbar-tabs"/,
+  'Toolbar must mark the ancestor of the list and grid controls'
 );
 assert.match(
-  heroSrc,
-  /backdrop='\[data-glass-backdrop="hero-mosaic"\]'/,
-  'Hero.tsx must pass scoped backdrop selector to GlassInput'
+  toolbarSrc,
+  /backdrop='\[data-glass-backdrop="toolbar-tabs"\]'/,
+  'Toolbar must pass a scoped backdrop selector to GlassTabs'
 );
+const tabsSrc = fs.readFileSync(path.join(root, 'src/components/liquid-glass/glass-tabs.tsx'), 'utf8');
+assert.match(tabsSrc, /<GlassLens\b[^>]*\bbackdrop=\{backdrop\}/, 'GlassTabs must forward its backdrop to GlassLens');
+const inputSrc = fs.readFileSync(path.join(root, 'src/components/liquid-glass/glass-input.tsx'), 'utf8');
+assert.match(inputSrc, /<GlassLayer\b[^>]*\bbackdrop=\{backdrop\}/, 'GlassInput must forward its backdrop to GlassLayer');
 
 console.log('PASS: liquid-glass layout-read and repaint-gating regression checks verified.');
