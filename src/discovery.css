@@ -244,3 +244,7 @@ button:disabled { cursor: default; opacity: .6 }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important }
 }
+.distribution-notices { width: min(100%, 1360px); margin: 0 auto; padding: 0 2rem 1.25rem; color: var(--text-muted); font-size: .75rem }
+.distribution-notices summary { cursor: pointer; min-height: 1.5rem }
+.distribution-notices pre { margin-top: 1rem; white-space: pre-wrap; overflow-wrap: anywhere }
+@media (max-width:639px) { .distribution-notices { padding-inline: 1rem } }

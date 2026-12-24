@@ -78,6 +78,7 @@ jobs:
           npm ci
           npm run build
           npm run test:ui
+          node scripts/build_offline.mjs
 
       - name: Verify frontend catalog hydration, search accuracy & <60ms latency
         if: hashFiles('public/data/repos.json') != ''

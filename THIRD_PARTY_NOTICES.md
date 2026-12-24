@@ -2,7 +2,7 @@
 
 ## Liquid Glass UI
 
-`src/components/liquid-glass/` is copied verbatim from [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) (installed with `npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/<item>.json`; items: `button`, `tabs`, `input`). Do not edit those files; update them by re-running the install command.
+`src/components/liquid-glass/` is adapted from [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) (installed with `npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/<item>.json`; items: `button`, `tabs`, `input`). Local changes cover backdrop sampling, repaint scheduling, contrast and keyboard focus. Preserve these changes when updating the upstream components.
 
 ```text
 MIT License

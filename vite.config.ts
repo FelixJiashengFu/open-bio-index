@@ -5,6 +5,27 @@ import tailwindcss from '@tailwindcss/vite';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
+// Bundle the notices into the HTML itself so they travel with the offline build too.
+function distributionNotices(): Plugin {
+  const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8').trim();
+  const licenses = new Map<string, string[]>();
+  for (const name of ['react', 'react-dom', 'scheduler', 'lucide-react', '@ui-sdk/core', '@ui-sdk/react', 'tailwindcss']) {
+    const notice = read('./node_modules/' + name + '/LICENSE');
+    licenses.set(notice, [...(licenses.get(notice) ?? []), name]);
+  }
+  const text = [read('./LICENSE'), read('./THIRD_PARTY_NOTICES.md'),
+    ...Array.from(licenses, ([notice, modules]) => modules.join(', ') + '\n\n' + notice),
+  ].join('\n\n').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  return {
+    name: 'atlas-distribution-notices',
+    transformIndexHtml(html) {
+      const section = '<details class="distribution-notices"><summary><span lang="zh-CN">软件许可与第三方声明</span> · ' +
+        '<span lang="en">Licenses and third-party notices</span></summary><pre lang="en">' + text + '</pre></details>';
+      return html.replace('</body>', () => section + '\n</body>');
+    },
+  };
+}
+
 // Inject live catalog numbers into index.html (title/OG/description) at build time,
 // so the static <head> never drifts from public/data/meta.json after a weekly sync.
 function catalogMetaPlugin(): Plugin {
@@ -33,7 +54,7 @@ function catalogMetaPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [tailwindcss(), catalogMetaPlugin()],
+  plugins: [tailwindcss(), catalogMetaPlugin(), distributionNotices()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

@@ -43,6 +43,9 @@ const offline = html
   .replace('</head>', () => '<link rel="icon" href="' + icon + '"><style>' + css + '</style></head>')
   .replace('</body>', () => data + '\n<script type="module">' + js + '</script></body>');
 
+if (!offline.includes('class="distribution-notices"') || !offline.includes('Bilal Abdullah')) {
+  throw new Error('Missing distribution notices. Run npm run build first.');
+}
 mkdirSync(dirname(output), { recursive: true });
 writeFileSync(output, offline);
 console.log('Offline catalog written to', output, '(' + Buffer.byteLength(offline) + ' bytes)');
