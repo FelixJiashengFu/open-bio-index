@@ -52,6 +52,7 @@ export function App() {
     return new URLSearchParams(window.location.search).get('ui') === 'en' ? 'en' : 'zh';
   });
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [inspectedRepo, setInspectedRepo] = useState<RepoRecord | null>(null);
   const [searchController] = useState(createInputController);
   const searchAnchorRef = useRef<HTMLDivElement>(null);
   const [searchResetVersion, setSearchResetVersion] = useState(0);
@@ -66,14 +67,16 @@ export function App() {
     searchController.focus();
   }, [searchController]);
 
-  // "/" or Ctrl/Cmd+K focuses the hero search from anywhere
+  // "/" or Ctrl/Cmd+K focuses the hero search from anywhere when no modal drawer is open
   useEffect(() => {
+    if (isModalOpen) return;
     const onKey = (e: KeyboardEvent) => {
       const el = document.activeElement as HTMLElement | null;
       const editable = el?.tagName === 'INPUT' || el?.tagName === 'TEXTAREA' || el?.tagName === 'SELECT' || el?.isContentEditable;
       if (!editable && (e.key === '/' || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)))) {
         e.preventDefault();
-        openSearch();
+        searchAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        searchController.focus();
       }
     };
     window.addEventListener('keydown', onKey);
