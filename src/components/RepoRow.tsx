@@ -204,30 +204,28 @@ export function RepoRow({
           {(showStars || showForks) && (
             <div className="flex items-center gap-3">
               {showStars && (
-                <span
-                  aria-label={`${repo.stars.toLocaleString()} ${metricLabel(repo.metric, lang)}`}
-                  title={metricLabel(repo.metric, lang)}
-                  className="inline-flex items-center gap-1 font-semibold"
+                <MetricCounter
+                  metric={repo.metric}
+                  value={repo.stars}
+                  delta={repo.starsDelta}
+                  lang={lang}
+                  display="icon"
+                  iconClassName="w-3.5 h-3.5"
+                  showTitle
+                  className="font-semibold"
+                  deltaClassName="text-[10px]"
                   style={{ color: 'var(--text-primary)' }}
-                >
-                  <MetricIcon metric={repo.metric} className="w-3.5 h-3.5" />
-                  {repo.stars.toLocaleString()}
-                  {repo.starsDelta > 0 && (
-                    <span className="text-[10px]" style={{ color: 'var(--accent-teal)' }}>
-                      +{repo.starsDelta}
-                    </span>
-                  )}
-                </span>
+                />
               )}
               {showForks && (
-                <span
-                  aria-label={`${repo.forks.toLocaleString()} forks`}
-                  className="inline-flex items-center gap-1"
+                <MetricCounter
+                  metric="forks"
+                  value={repo.forks}
+                  lang={lang}
+                  display="icon"
+                  iconClassName="w-3 h-3"
                   style={{ color: 'var(--text-muted)' }}
-                >
-                  <GitFork className="w-3 h-3" aria-hidden="true" />
-                  {repo.forks.toLocaleString()}
-                </span>
+                />
               )}
             </div>
           )}

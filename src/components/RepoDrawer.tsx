@@ -408,9 +408,14 @@ export function RepoDrawer({
                       <RepoName fullName={sim.fullName} query="" />
                     </span>
                     <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--text-muted)' }}>
-                      {!sim.isNonGithub || sim.stars > 0
-                        ? `${metricGlyph(sim.metric)} ${sim.stars.toLocaleString()} · ${sim.language}`
-                        : `${lang === 'zh' ? sim.platformNameZh : sim.platformNameEn} · ${sim.language}`}
+                      {!sim.isNonGithub || sim.stars > 0 ? (
+                        <>
+                          <MetricCounter metric={sim.metric} value={sim.stars} lang={lang} display="glyph" />
+                          {` · ${sim.language}`}
+                        </>
+                      ) : (
+                        `${lang === 'zh' ? sim.platformNameZh : sim.platformNameEn} · ${sim.language}`
+                      )}
                     </span>
                   </div>
                   <p className="mt-1 text-xs line-clamp-1" style={{ color: 'var(--text-secondary)' }}>
