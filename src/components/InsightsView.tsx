@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { ArrowUpRight, Calendar, Sparkles, Star, Tag, TrendingUp } from 'lucide-react';
 import { metricGlyph } from './MetricValue';
 import { getBilingualDescription } from '../data/bilingualDesc';
+import { resolveInsightsAnalytics } from '../data/insightsAnalytics';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
 import { SOURCE_LABELS, t } from '../i18n/translations';
