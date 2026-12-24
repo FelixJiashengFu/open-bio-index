@@ -67,7 +67,7 @@
 |---|---|---|
 | **交互式浏览并筛选全部 80,000 个工具** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-bio-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`-排除词`；中英同义词（如 单细胞 ↔ single-cell）；14 大学科、12 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
 | **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 29 位来源掩码、基尼系数 $`G=0.8413`$ 到 $`s^\star=2{,}153\star`$ 饱和点的推导，附 20 项核验 |
-| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.74×`），外加 373 条 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
+| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.74×`），外加 453 条 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
 | **推荐遗漏的生物工具或本地同步** | [提交 Issue](https://github.com/FelixJiashengFu/open-bio-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | 接受来自 12 个代码平台或注册表的推荐，并支持批量刷新 |
 
 三项工程保证：
@@ -77,6 +77,17 @@
 3. **数量守恒、输出确定**：平台、语言、许可证三种划分各自精确加总为 $`80{,}000`$；`scripts/gen_visuals.py` 每次运行都生成逐字节相同的 SVG 图。
 
 ---
+
+## 找工具与做对比
+
+从「精选专题」打开「植物标本」，点「对比本组」即可查看四个工具的适用场景、平台、许可证、版本和收录来源。全站有 16 个双语专题。也可以从不同搜索结果或详情中自选最多四项进行对比。缺失的字段代表本期没有对应信息，使用前请核对上游项目的当前版本与许可。
+
+- 试试 `topic:visualization has:license`，筛出带指定标签并且有许可信息的记录。用 `"species distribution"` 在单个字段内匹配连续短语。`name:` 匹配名称片段，`source:biotools` 限定收录来源，`-lang:java` 排除指定语言。多个条件用空格隔开。
+- `has:zh` 查找已收录人工中文简介的工具。还可使用 `has:release`、`has:homepage`、`has:topics` 和 `has:install`。按 **Ctrl/⌘ + K** 聚焦搜索框，点「搜索语法」可以直接试用示例。
+- 「保存搜索」保留筛选和排序，「收藏」按名称跨周跟踪工具。收藏、搜索和笔记保存在当前浏览器，清除存储或更换设备后可能无法访问。导出 CSV 或 JSON 时不会包含私人笔记。
+- 网页版的「复制链接」可以分享查询、详情、专题或对比。比如 `?tab=collections&set=botanical-records&ui=zh` 可打开上述专题。收件人看到的记录取决于打开链接时的目录快照。
+
+导出文件将星标、论文引用和点赞分列，`metric` 标出适用的指标。其余指标在 CSV 中留空，在 JSON 中设为 `null`。
 
 ## 生态全景（12 大代码与科研平台）
 
@@ -193,7 +204,7 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8413
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | 跨平台仓库名/DOI/主页去重，SPDX/语言/URL 规范化，生成 21 列 JSON |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 结构、规范度与基准门禁，以及 20 项数学、守恒与实证核验 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | 确定性中英文 SVG 图（`docs/assets/`）、从模板渲染 README、MathJax 与链接检查 |
-| [`data/`](data/) · [`public/data/`](public/data/) | 343 个 GitHub 种子、30 个非 GitHub 种子、588 个严格话题、`repos.json`（`22.91 MB`）、`meta.json`、`desc_zh.json`（`373` 条人工中文简介） |
+| [`data/`](data/) · [`public/data/`](public/data/) | 343 个 GitHub 种子、30 个非 GitHub 种子、588 个严格话题、`repos.json`（`22.91 MB`）、`meta.json`、`desc_zh.json`（`453` 条人工中文简介） |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 网页图谱（洞察视图、洛伦兹曲线与许可证分析、结构化与中英同义词检索）；WebGL2 玻璃控件来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)（MIT，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)） |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml)（Python、MathJax、SVG 与 Vite 校验）和 [`weekly-sync.yml`](.github/workflows/weekly-sync.yml)（每周一 `03:00 UTC` 同步并部署 Pages） |
 
@@ -210,6 +221,12 @@ npm ci
 npm run dev      # 本地 Vite 开发服务器
 npm run build    # 生产构建 -> dist/
 ```
+
+### 单文件离线版
+
+安装依赖后运行 `npm run offline`，双击 `.cache/open-bio-index-offline.html` 即可断网检索。这份快照内嵌完整目录和界面。访问外部项目需要网络，离线版隐藏了分享链接按钮。浏览器可能限制本地文件保存收藏。
+
+网页构建会从本周目录生成前 120 条预览。首页加载完整目录时只展示少量预览，带查询条件的链接跳过预览。运行 `npm test` 验证构建、加载、搜索与本地收藏，运行 `python scripts/check_collections.py --strict` 核对专题中的所有项目。
 
 ### 完整多平台爬取（需 `gh auth login` 或 `GITHUB_TOKEN`）
 

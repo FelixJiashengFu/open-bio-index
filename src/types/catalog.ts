@@ -1,5 +1,5 @@
 export type Lang = 'zh' | 'en';
-export type ViewTab = 'catalog' | 'weekly' | 'insights';
+export type ViewTab = 'catalog' | 'weekly' | 'insights' | 'collections' | 'library' | 'compare';
 export type ViewMode = 'list' | 'grid';
 export type SortKey = 'quality' | 'stars' | 'citations' | 'pushed' | 'rising' | 'created' | 'name';
 

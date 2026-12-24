@@ -208,7 +208,7 @@
   "opencobra/cobratoolbox": "MATLAB 版 COBRA 约束建模工具箱",
   "opencobra/memote": "基因组尺度代谢模型测试套件",
   "cdanielmachado/carveme": "基因组尺度代谢模型自动重建",
-  "saezlab/pypath": "先验知识网络数据库构建工具",
+  "saezlab/omnipath": "先验知识网络数据库构建工具",
   "edinburgh-genome-foundry/dnachisel": "DNA 序列优化工具",
   "edinburgh-genome-foundry/dnafeaturesviewer": "DNA 特征注释绘图",
   "synbiodex/pysbol3": "合成生物学开放语言 SBOL3 Python 库",

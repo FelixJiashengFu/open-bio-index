@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { t } from '../i18n/translations';
 import type { DomainMeta, Lang } from '../types/catalog';
 import { DomainIcon } from './DomainIcon';
@@ -21,15 +22,18 @@ export function DomainAtlas({
   onSelectDomain,
   onSelectSub,
 }: DomainAtlasProps) {
+  const [expanded, setExpanded] = useState(false);
   const activeDomain = domains.find((d) => d.id === selectedDomain);
+
+  const primary = domains.filter(d => d !== activeDomain);
+  const visible = expanded ? domains : activeDomain ? [activeDomain, ...primary.slice(0, 3)] : primary.slice(0, 4);
 
   return (
     <section
       aria-label={t(lang, 'allDomains')}
-      className="relative max-w-[1360px] w-full mx-auto px-4 sm:px-8 pt-6"
+      className="relative max-w-[1360px] w-full mx-auto px-4 sm:px-8 pt-5"
     >
-      <h2 className="eyebrow mb-3">{t(lang, 'filterByDomain')}</h2>
-      <div className="flex flex-wrap gap-2">
+      <div className="domain-options flex flex-wrap gap-2">
         <button
           type="button"
           aria-pressed={!selectedDomain}
@@ -47,7 +51,7 @@ export function DomainAtlas({
           </span>
         </button>
 
-        {domains.map((dom) => {
+        {visible.map((dom, index) => {
           const active = selectedDomain === dom.id;
           return (
             <button
@@ -56,7 +60,8 @@ export function DomainAtlas({
               aria-pressed={active}
               onClick={() => onSelectDomain(active ? '' : dom.id)}
               title={lang === 'zh' ? dom.desc_zh : dom.desc_en}
-              className="press inline-flex items-center gap-2 h-9 px-3.5 rounded-full border text-left cursor-pointer max-w-full"
+              className={'press items-center gap-2 h-9 px-3.5 rounded-full border text-left cursor-pointer max-w-full ' +
+                (expanded || (index === 0 && activeDomain) ? 'inline-flex' : 'hidden md:inline-flex')}
               style={{
                 backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-surface)',
                 borderColor: active ? 'var(--accent-primary)' : 'var(--border-default)',
@@ -75,6 +80,9 @@ export function DomainAtlas({
             </button>
           );
         })}
+        <button className="action" type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
+          {expanded ? t(lang, 'showLess') : (lang === 'zh' ? '展开全部 ' + domains.length + ' 个领域' : 'Show all ' + domains.length + ' fields')}
+        </button>
       </div>
 
       {activeDomain && (

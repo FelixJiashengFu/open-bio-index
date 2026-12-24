@@ -1,0 +1,466 @@
+[
+  {
+    "id": "ecology-classroom",
+    "zh": "生态数据入门",
+    "en": "Ecology in the classroom",
+    "descriptionZh": "准备一堂生态数据课，可以从课程大纲、真实样本和带练习的教程中选材。",
+    "descriptionEn": "Build a class around a lesson plan, a real environmental dataset or a guided exploration.",
+    "items": [
+      {
+        "name": "datacarpentry/ecology-workshop",
+        "zh": "从 Data Carpentry 的工作坊概览安排生态数据课的教学顺序。",
+        "en": "Use the Data Carpentry workshop overview to plan the order of lessons."
+      },
+      {
+        "name": "lter/lterdatasampler",
+        "zh": "选取长期生态研究项目的数据样本，让学生练习读表和作图。",
+        "en": "Give students data samples from long-term ecology studies to explore and plot."
+      },
+      {
+        "name": "workflowhub:Biodiversity data exploration tutorial",
+        "zh": "用 Galaxy 教程练习查看生物多样性数据的分布和方差。",
+        "en": "Explore distributions and variance in biodiversity data with a Galaxy tutorial."
+      },
+      {
+        "name": "bmaitner/Community_ecology_course",
+        "zh": "希望把数据练习和群落生态学概念结合时，可参考这套课程材料。",
+        "en": "Draw on community ecology course materials to put data exercises in context."
+      }
+    ]
+  },
+  {
+    "id": "species-observations",
+    "zh": "查找物种观测记录",
+    "en": "Species observations",
+    "descriptionZh": "按数据来源与编程语言选择入口，查找公开的物种出现记录和自然观察资料。",
+    "descriptionEn": "Choose a source and a programming language for exploring public species observations.",
+    "items": [
+      {
+        "name": "ropensci/rgbif",
+        "zh": "在 R 分析中直接查询全球生物多样性信息机构 GBIF 的记录。",
+        "en": "Query Global Biodiversity Information Facility records from R."
+      },
+      {
+        "name": "gbif/pygbif",
+        "zh": "在 Python 笔记本中访问 GBIF，便于接着整理观测表。",
+        "en": "Bring GBIF records into a Python notebook for further tabular analysis."
+      },
+      {
+        "name": "ropensci/rinat",
+        "zh": "研究公民科学观测时，可用 R 读取 iNaturalist 的资料。",
+        "en": "Access iNaturalist observations from R for a citizen science project."
+      },
+      {
+        "name": "ropensci/spocc",
+        "zh": "需要对照多个来源的物种出现记录时，可使用统一的 R 接口。",
+        "en": "Compare species occurrence records from multiple providers through one R interface."
+      }
+    ]
+  },
+  {
+    "id": "scientific-names",
+    "zh": "物种学名核对",
+    "en": "Checking species names",
+    "descriptionZh": "区分文档中的学名提取、名称拆分和名录核对，保留可追溯的原始拼写。",
+    "descriptionEn": "Separate name extraction, parsing and checklist matching while preserving the original spelling.",
+    "items": [
+      {
+        "name": "gnames/gnfinder",
+        "zh": "从 PDF、表格或普通文本中找出可能的科学名称。",
+        "en": "Find scientific names in PDFs, spreadsheets and plain text."
+      },
+      {
+        "name": "gnames/gnparser",
+        "zh": "将学名拆成可单独检查的组成部分，并统一名称格式。",
+        "en": "Parse names into individual components and normalize their formatting."
+      },
+      {
+        "name": "gnames/gnverifier",
+        "zh": "对照多个生物多样性数据库检查名称，找出需要复核的匹配。",
+        "en": "Check names against biodiversity databases and review possible matches."
+      },
+      {
+        "name": "gcol33/taxify",
+        "zh": "离线工作时，可在本地 Darwin Core 分类名录中匹配学名。",
+        "en": "Match names offline using a local Darwin Core taxonomic backbone."
+      }
+    ]
+  },
+  {
+    "id": "record-quality",
+    "zh": "观测数据质检",
+    "en": "Observation quality",
+    "descriptionZh": "地图上的离群点可能来自录入问题。先核对字段、日期和坐标，再决定如何处理。",
+    "descriptionEn": "A point far from the rest may be a data error. Review fields, dates and coordinates before excluding it.",
+    "items": [
+      {
+        "name": "workflowhub:GBIF Data Preprocessing",
+        "zh": "参考现有流程，了解 GBIF 下载表中哪些字段会被保留和重命名。",
+        "en": "Inspect how a workflow selects and renames columns in a GBIF download."
+      },
+      {
+        "name": "ropensci/CoordinateCleaner",
+        "zh": "给馆藏记录中常见的时空异常加上标记，方便逐条复核。",
+        "en": "Flag common spatial and temporal issues in collection records for review."
+      },
+      {
+        "name": "gcol33/OccurrenceCleaner",
+        "zh": "表格很大时，可从磁盘分批读取记录并生成质量标记。",
+        "en": "Stream large occurrence tables from disk to generate quality flags."
+      },
+      {
+        "name": "zenodo:FilteredPush/event_date_qc: Release version 3.2.0 of event_date_qc",
+        "zh": "专门检查日期值以及 Darwin Core 中与观测事件相关的时间字段。",
+        "en": "Check individual dates and event fields defined by Darwin Core."
+      }
+    ]
+  },
+  {
+    "id": "botanical-records",
+    "zh": "植物名录与馆藏",
+    "en": "Botanical collections",
+    "descriptionZh": "从核对植物名称到管理标本记录，找到适合名录整理和数字馆藏的工具。",
+    "descriptionEn": "Work with plant checklists, format botanical names and organize digital specimen records.",
+    "items": [
+      {
+        "name": "bmaitner/RBIEN",
+        "zh": "用 R 访问植物信息与生态网络 BIEN 收录的植物资料。",
+        "en": "Access data from the Botanical Information and Ecology Network in R."
+      },
+      {
+        "name": "alrichardbollans/wcvpy",
+        "zh": "下载世界维管植物名录 WCVP，并按这份名录核对植物学名。",
+        "en": "Download the World Checklist of Vascular Plants and reconcile names against it."
+      },
+      {
+        "name": "plantgeekz/botanical-name-js",
+        "zh": "在网页上规范显示植物学名、命名人和杂交符号。",
+        "en": "Format plant names, author citations and hybrid notation for the web."
+      },
+      {
+        "name": "debian:bauble",
+        "zh": "以标本为单位管理植物收藏，适合需要馆藏管理界面的团队。",
+        "en": "Manage botanical specimens through a dedicated collection application."
+      }
+    ]
+  },
+  {
+    "id": "bird-observations",
+    "zh": "观鸟清单与鸟声",
+    "en": "Bird lists and calls",
+    "descriptionZh": "观鸟记录和录音回答不同问题。结合清单查询、声谱图和声音识别结果做复核。",
+    "descriptionEn": "Compare checklist records with spectrograms and tentative identifications from bird recordings.",
+    "items": [
+      {
+        "name": "ropensci/rebird",
+        "zh": "在 R 中通过 eBird 接口查询观鸟记录。",
+        "en": "Look up bird observations through the eBird API in R."
+      },
+      {
+        "name": "CornellLabofOrnithology/auk",
+        "zh": "已经下载 eBird 数据文件时，用这个 R 工具整理观鸟数据。",
+        "en": "Work with downloaded eBird data files in R."
+      },
+      {
+        "name": "birdnet-team/birdnet",
+        "zh": "在 Python 中为录音生成候选鸟种，供听辨时参考。",
+        "en": "Get candidate bird identifications from recordings for a listening review in Python."
+      },
+      {
+        "name": "birdnet-team/BirdBox",
+        "zh": "在声谱图上标出鸟叫所在的时间和频率范围。",
+        "en": "Locate bird vocalizations in time and frequency on a spectrogram."
+      }
+    ]
+  },
+  {
+    "id": "camera-traps",
+    "zh": "野外相机影像",
+    "en": "Camera trap imagery",
+    "descriptionZh": "面对大量相机照片和视频，按空白帧筛查、动物识别或人工复核的需要选工具。",
+    "descriptionEn": "Compare options for filtering empty frames, identifying wildlife and reviewing camera trap images.",
+    "items": [
+      {
+        "name": "microsoft/MegaDetector",
+        "zh": "区分包含动物、行人或车辆的照片，减少需要查看的空白帧。",
+        "en": "Separate animal, person and vehicle detections from empty frames."
+      },
+      {
+        "name": "drivendataorg/zamba",
+        "zh": "在 Python 中处理野外相机照片和视频，生成动物类别预测。",
+        "en": "Generate animal classifications from camera trap images and videos in Python."
+      },
+      {
+        "name": "PetervanLunteren/AddaxAI",
+        "zh": "偏好桌面界面时，可在同一应用中复核识别结果并导出。",
+        "en": "Review suggested species and export results in a desktop application."
+      },
+      {
+        "name": "RolnickLab/antenna",
+        "zh": "昆虫相机项目可以在线管理和分析观测影像。",
+        "en": "Organize and analyze observations from insect cameras online."
+      }
+    ]
+  },
+  {
+    "id": "movement-ecology",
+    "zh": "动物移动轨迹",
+    "en": "Animal movement",
+    "descriptionZh": "从连续定位点提取移动特征，比较轨迹展示、活动范围估计和连续时间模型。",
+    "descriptionEn": "Explore animal tracks as maps, movement summaries, home ranges or continuous-time models.",
+    "items": [
+      {
+        "name": "cran:move",
+        "zh": "读取 Movebank 保存的轨迹数据，绘制动物移动路径。",
+        "en": "Access tracks stored in Movebank and plot movement paths."
+      },
+      {
+        "name": "cran:amt",
+        "zh": "计算步长、速度和转角，或比较不同个体的活动范围。",
+        "en": "Summarize step lengths, speeds and turns or compare home ranges."
+      },
+      {
+        "name": "ctmm-initiative/ctmm",
+        "zh": "用连续时间随机模型描述相邻定位记录之间的移动。",
+        "en": "Describe movement between location fixes with continuous-time stochastic models."
+      },
+      {
+        "name": "ianjonsen/aniMotum",
+        "zh": "想区分观测位置和潜在移动过程时，可拟合潜变量模型。",
+        "en": "Fit latent variable models to distinguish observed positions from underlying movement."
+      }
+    ]
+  },
+  {
+    "id": "marine-biodiversity",
+    "zh": "海洋生物多样性",
+    "en": "Marine biodiversity",
+    "descriptionZh": "从海洋观测记录到网格化分布图，比较数据访问、质量检查和空间汇总工具。",
+    "descriptionEn": "Explore marine observations at different scales, from individual records to gridded distributions.",
+    "items": [
+      {
+        "name": "zenodo:robis: Ocean Biodiversity Information System (OBIS) Client",
+        "zh": "在 R 中读取海洋生物多样性信息系统 OBIS 的公开观测记录。",
+        "en": "Read public Ocean Biodiversity Information System records from R."
+      },
+      {
+        "name": "zenodo:obistools: Data Enhancement and Quality Control of Marine Species Observations",
+        "zh": "按 OBIS 的数据发布需求检查海洋物种观测表。",
+        "en": "Check marine observation tables while preparing data for publication in OBIS."
+      },
+      {
+        "name": "iobis/speciesgrids",
+        "zh": "将 OBIS 和 GBIF 记录按海洋物种名录 WoRMS 对齐并汇总到网格。",
+        "en": "Grid OBIS and GBIF occurrences using names aligned to the WoRMS register."
+      },
+      {
+        "name": "iMARES-group/glossa",
+        "zh": "用 R Shiny 界面探索海洋物种分布的贝叶斯模型。",
+        "en": "Explore Bayesian models of marine species distributions in an R Shiny interface."
+      }
+    ]
+  },
+  {
+    "id": "community-ecology",
+    "zh": "比较生态群落",
+    "en": "Comparing communities",
+    "descriptionZh": "用样地与物种组成的丰度表，比较群落差异，理解排序图和多样性指标。",
+    "descriptionEn": "Compare communities using site-by-species tables, ordination plots and diversity measures.",
+    "items": [
+      {
+        "name": "cran:BiodiversityR",
+        "zh": "初学者可借助 R Commander 图形界面探索群落数据。",
+        "en": "Explore community data through an R Commander graphical interface."
+      },
+      {
+        "name": "vegandevs/vegan",
+        "zh": "对同一组样地计算多样性指标、做排序分析或构造零模型。",
+        "en": "Study diversity, ordination and ecological null models for a set of sites."
+      },
+      {
+        "name": "cran:mvabund",
+        "zh": "把多个物种的丰度作为一组响应变量来展示和建模。",
+        "en": "Visualize and model the abundances of multiple species as a set of responses."
+      },
+      {
+        "name": "pypi:mapu",
+        "zh": "在 Python 中寻找由 R 包 vegan 移植的群落生态分析方法。",
+        "en": "Explore community ecology methods ported from the R package vegan into Python."
+      }
+    ]
+  },
+  {
+    "id": "landscape-ecology",
+    "zh": "景观格局与保护",
+    "en": "Landscape conservation",
+    "descriptionZh": "在土地覆盖图上测量景观格局，研究栖息地破碎化和自然保护的空间优先级。",
+    "descriptionEn": "Use land cover maps to examine landscape patterns, habitat fragmentation and conservation priorities.",
+    "items": [
+      {
+        "name": "rspatial/terra",
+        "zh": "在 R 中整理栅格图层和矢量边界，为空间比较准备数据。",
+        "en": "Organize raster layers and vector boundaries in R for spatial comparisons."
+      },
+      {
+        "name": "martibosch/pylandstats",
+        "zh": "在 Python 中为不同区域计算可供比较的景观格局指标。",
+        "en": "Compute landscape metrics for comparisons between regions in Python."
+      },
+      {
+        "name": "ai4er-cdt/geograph",
+        "zh": "把土地覆盖数据转成带空间位置的图，研究栖息地斑块的分隔。",
+        "en": "Represent land cover as a spatial graph to study habitat fragmentation."
+      },
+      {
+        "name": "prioritizr/prioritizr",
+        "zh": "在 R 中表达保护规划目标，比较候选区域的优先级。",
+        "en": "Express conservation planning objectives and compare priority areas in R."
+      }
+    ]
+  },
+  {
+    "id": "species-distributions",
+    "zh": "物种分布模型",
+    "en": "Species distributions",
+    "descriptionZh": "围绕物种与环境的关系，比较不同编程语言中的单一模型和集成预测工具。",
+    "descriptionEn": "Compare ways to relate species observations to environmental conditions, from single models to ensembles.",
+    "items": [
+      {
+        "name": "EvolEcolGroup/tidysdm",
+        "zh": "已有 tidymodels 项目时，可沿用相同框架拟合物种分布模型。",
+        "en": "Fit species distribution models within an existing tidymodels project."
+      },
+      {
+        "name": "earth-chris/elapid",
+        "zh": "在 Python 中尝试基于最大熵方法的物种分布建模。",
+        "en": "Try a Python implementation of Maxent for species distribution modeling."
+      },
+      {
+        "name": "biomodhub/biomod2",
+        "zh": "汇集不同模型的分布预测，考察预测之间的差异。",
+        "en": "Combine distribution forecasts from several models and examine disagreement."
+      },
+      {
+        "name": "PoisotLab/SpeciesDistributionToolkit.jl",
+        "zh": "在 Julia 项目中处理物种分布数据并探索建模工具。",
+        "en": "Work with distribution data and modeling tools in Julia."
+      }
+    ]
+  },
+  {
+    "id": "fossil-time",
+    "zh": "化石与地质时间",
+    "en": "Fossils and deep time",
+    "descriptionZh": "把性状变化、化石记录和演化树放在同一条地质时间轴上理解。",
+    "descriptionEn": "Relate changes in traits to fossil records and evolutionary trees across geological time.",
+    "items": [
+      {
+        "name": "cran:deeptime",
+        "zh": "为跨越漫长地质年代的图表添加合适的时间刻度。",
+        "en": "Add geological time scales to figures spanning long intervals."
+      },
+      {
+        "name": "cran:paleoTS",
+        "zh": "用化石性状的时间序列比较趋势和随机游走等模型。",
+        "en": "Compare trends and random walks in time series of fossil traits."
+      },
+      {
+        "name": "cran:FossilSim",
+        "zh": "用模拟数据演示化石记录如何分布在演化树上。",
+        "en": "Illustrate how simulated fossil observations fall on an evolutionary tree."
+      },
+      {
+        "name": "spack:r-paleotree",
+        "zh": "需要调整含灭绝支系的树的时间尺度时，可查阅这个 R 包。",
+        "en": "Rescale time on trees that include extinct lineages with this R package."
+      }
+    ]
+  },
+  {
+    "id": "tree-graphics",
+    "zh": "树状图绘制与标注",
+    "en": "Drawing trees",
+    "descriptionZh": "已有树状数据时，按论文静态图、脚本绘图或网页交互展示的需求选工具。",
+    "descriptionEn": "Choose how to present an existing tree, from a scripted figure to an interactive browser view.",
+    "items": [
+      {
+        "name": "YuLab-SMU/ggtree",
+        "zh": "在 R 中绘制系统发育树，并给树枝和节点添加注释。",
+        "en": "Draw a phylogenetic tree in R and annotate its branches and nodes."
+      },
+      {
+        "name": "moshi4/phyTreeViz",
+        "zh": "为 Python 脚本添加简洁的系统发育树绘图功能。",
+        "en": "Add a straightforward phylogenetic tree plot to a Python script."
+      },
+      {
+        "name": "tgvaughan/icytree",
+        "zh": "直接在浏览器中查看已有树文件，适合课堂演示。",
+        "en": "Open an existing tree in a browser for a classroom demonstration."
+      },
+      {
+        "name": "npm:@phylocanvas/phylocanvas.gl",
+        "zh": "在网页应用中嵌入由 WebGL 绘制的交互树状图。",
+        "en": "Embed an interactive WebGL tree in a JavaScript application."
+      }
+    ]
+  },
+  {
+    "id": "scientific-figures",
+    "zh": "科研图表与配色",
+    "en": "Scientific figures",
+    "descriptionZh": "根据数据形态挑选图表，并为不同色觉的读者检查配色和展示方式。",
+    "descriptionEn": "Choose a visual form for the data and consider how readers with different color vision will see it.",
+    "items": [
+      {
+        "name": "cran:ggplot2",
+        "zh": "把变量映射到位置、形状和颜色，逐层构建统计图。",
+        "en": "Build a statistical graphic in layers by mapping variables to position, shape and color."
+      },
+      {
+        "name": "JLSteenwyk/ggpubfigs",
+        "zh": "在 ggplot2 图表中尝试兼顾色觉差异的配色方案。",
+        "en": "Try color palettes designed for readers with color vision deficiencies in ggplot2."
+      },
+      {
+        "name": "biotools:RedeR",
+        "zh": "需要展示嵌套网络时，可结合 R 和桌面界面调整布局。",
+        "en": "Explore nested networks interactively with R and a desktop application."
+      },
+      {
+        "name": "OmooLab/BioxelNodes",
+        "zh": "用 Blender 展示包含体积信息的三维科学数据。",
+        "en": "Visualize three-dimensional volume data in Blender."
+      }
+    ]
+  },
+  {
+    "id": "biodiversity-publishing",
+    "zh": "开放数据发布",
+    "en": "Publishing open data",
+    "descriptionZh": "准备可复用的生物多样性数据时，检查字段定义、元数据和读者看到的最终页面。",
+    "descriptionEn": "Review field definitions, metadata and the final public view of a reusable biodiversity dataset.",
+    "items": [
+      {
+        "name": "tdwg/dwc",
+        "zh": "查阅 Darwin Core 标准，统一物种出现记录的字段含义。",
+        "en": "Consult Darwin Core to agree on field definitions for occurrence records."
+      },
+      {
+        "name": "BelgianBiodiversityPlatform/python-dwca-reader",
+        "zh": "在 Python 中读取 Darwin Core 压缩档案，核对打包后的内容。",
+        "en": "Read a Darwin Core Archive in Python to inspect the packaged records."
+      },
+      {
+        "name": "ropensci/EML",
+        "zh": "用 R 编写生态元数据语言 EML 文档，解释数据表和字段。",
+        "en": "Describe tables and fields in Ecological Metadata Language documents from R."
+      },
+      {
+        "name": "niamoto/niamoto",
+        "zh": "从生态数据生成静态网站，供读者浏览公开资料。",
+        "en": "Turn ecological data into a static website that readers can browse."
+      }
+    ]
+  }
+]

@@ -1,5 +1,5 @@
-import { Languages, Moon, Search, Sun } from 'lucide-react';
-import { t, toBcp47 } from '../i18n/translations';
+import { Bookmark, ChartNoAxesCombined, CircleDot, Library, Languages, Moon, Search, Sun, Telescope } from 'lucide-react';
+import { t } from '../i18n/translations';
 import type { Lang, ViewTab } from '../types/catalog';
 import { Column, Divider } from './Frame';
 
@@ -11,6 +11,7 @@ interface HeaderProps {
   dark: boolean;
   onToggleTheme: () => void;
   activeTab: ViewTab;
+  saved: number;
   onChangeTab: (tab: ViewTab) => void;
   onHome: () => void;
   onOpenSearch: () => void;
@@ -24,21 +25,15 @@ function GithubMark({ className }: { className?: string }) {
   );
 }
 
-export function Header({ lang, onToggleLang, dark, onToggleTheme, activeTab, onChangeTab, onHome, onOpenSearch }: HeaderProps) {
+export function Header({ saved, lang, onToggleLang, dark, onToggleTheme, activeTab, onChangeTab, onHome, onOpenSearch }: HeaderProps) {
   const zh = lang === 'zh';
-  const navLinks: { label: string; href?: string; onClick?: () => void }[] = [
-    {
-      label: t(lang, 'navAtlas'),
-      onClick: () => {
-        onChangeTab('catalog');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      },
-    },
-    { label: t(lang, 'navMethodology'), href: `${REPO}/blob/main/docs/METHODOLOGY_AND_ARCHITECTURE${zh ? '.zh-CN' : ''}.md` },
-    { label: t(lang, 'navChangelog'), href: `${REPO}/releases` },
-    { label: t(lang, 'navData'), href: `${REPO}/tree/main/public/data` },
-    { label: t(lang, 'submitRepo'), href: `${REPO}/issues/new?template=submit-repo.yml` },
-  ];
+  const views = [
+    { id: 'catalog', label: zh ? '工具库' : 'Catalog', Icon: Telescope },
+    { id: 'collections', label: zh ? '精选专题' : 'Collections', Icon: Library },
+    { id: 'weekly', label: zh ? '周报' : 'Weekly', Icon: CircleDot },
+    { id: 'insights', label: zh ? '洞察' : 'Insights', Icon: ChartNoAxesCombined },
+    { id: 'library', label: zh ? '收藏' : 'Saved', Icon: Bookmark },
+  ] as const;
 
   const iconBtn =
     'press inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-2 lg:px-2.5 text-[13px] font-medium cursor-pointer hover:bg-[var(--accent-primary-soft)]';
@@ -48,7 +43,7 @@ export function Header({ lang, onToggleLang, dark, onToggleTheme, activeTab, onC
       className="sticky top-0 z-30 backdrop-blur-md"
       style={{ backgroundColor: 'color-mix(in srgb, var(--bg-canvas) 86%, transparent)' }}
     >
-      <Column className="flex h-16 items-center justify-between gap-3 max-[360px]:gap-1">
+      <Column className="site-header">
         <button
           type="button"
           aria-label={t(lang, 'homeLink')}
@@ -61,39 +56,15 @@ export function Header({ lang, onToggleLang, dark, onToggleTheme, activeTab, onC
           <span className="font-semibold">BioIndex</span>
         </button>
 
-        <nav
-          aria-label={t(lang, 'primaryViews')}
-          className="hidden md:flex xl:absolute xl:left-1/2 xl:-translate-x-1/2 whitespace-nowrap md:max-lg:[&>*]:px-1.5 items-center gap-0.5 rounded-full border p-1"
-          style={{ borderColor: 'var(--border-default)', backgroundColor: 'var(--bg-surface)' }}
-        >
-          {navLinks.map((item) =>
-            item.href ? (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="press rounded-full px-3.5 py-1.5 text-[13px] font-medium hover:bg-[var(--accent-primary-soft)]"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                {item.label}
-              </a>
-            ) : (
-              <button
-                key={item.label}
-                type="button"
-                onClick={item.onClick}
-                aria-current={activeTab === 'catalog' ? 'page' : undefined}
-                className="press rounded-full px-3.5 py-1.5 text-[13px] font-medium cursor-pointer hover:bg-[var(--accent-primary-soft)]"
-                style={{
-                  color: activeTab === 'catalog' ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  backgroundColor: activeTab === 'catalog' ? 'var(--accent-primary-soft)' : undefined,
-                }}
-              >
-                {item.label}
-              </button>
-            )
-          )}
+        <nav aria-label={t(lang, 'primaryViews')} className="site-nav">
+          {views.map(({ id, label, Icon }) => (
+            <button key={id} type="button" onClick={() => onChangeTab(id)}
+              aria-current={activeTab === id ? 'page' : undefined}>
+              <Icon size={16} aria-hidden />
+              {label}
+              {id === 'library' && saved > 0 && <span className="saved-badge">{saved}</span>}
+            </button>
+          ))}
         </nav>
 
         <div className="flex items-center gap-0.5 shrink-0" style={{ color: 'var(--text-secondary)' }}>
@@ -104,7 +75,7 @@ export function Header({ lang, onToggleLang, dark, onToggleTheme, activeTab, onC
             <GithubMark className="w-4 h-4" />
             <span className="hidden lg:inline">GitHub</span>
           </a>
-          <button type="button" onClick={onToggleLang} aria-label={t(lang, 'toggleLang')} title={t(lang, 'toggleLang')} className={iconBtn}>
+          <button type="button" onClick={onToggleLang} aria-label={(zh ? 'EN ' : '中文 ') + t(lang, 'toggleLang')} title={t(lang, 'toggleLang')} className={iconBtn}>
             <Languages className="w-4 h-4" aria-hidden="true" />
             <span lang={toBcp47(zh ? 'en' : 'zh')} className="hidden min-[880px]:inline">
               {zh ? 'EN' : '中文'}

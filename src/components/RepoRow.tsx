@@ -1,4 +1,6 @@
-import { GitFork, Sparkles, Tag } from 'lucide-react';
+import { ToolActions } from './ToolActions';
+import { highlightTerms } from '../data/searchQuery';
+import { ArrowUpRight, GitFork, Sparkles, Tag } from 'lucide-react';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
@@ -19,6 +21,27 @@ interface RepoRowProps {
   onInspect: (repo: RepoRecord) => void;
   onSelectDomain: (domId: string) => void;
   onSelectPlatform?: (platformId: string) => void;
+}
+
+export function highlightText(text: string, query: string): React.ReactNode {
+  const terms = highlightTerms(query);
+  if (terms.length === 0 || !text) return text;
+  const escaped = terms.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const re = new RegExp(`(${escaped.join('|')})`, 'gi');
+  const parts = text.split(re);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <mark
+        key={idx}
+        className="px-0.5 rounded-sm"
+        style={{ backgroundColor: 'var(--highlight-bg)', color: 'var(--highlight-text)' }}
+      >
+        {part}
+      </mark>
+    ) : (
+      part
+    )
+  );
 }
 
 /** owner/ in muted weight, the repo name in full ink (both highlighted for the query). */
@@ -141,13 +164,26 @@ export function RepoRow({
             )}
           </div>
 
-          <BilingualDescription
-            repo={repo}
-            catalog={catalog}
-            lang={lang}
-            bilingualDesc={bilingualDesc}
-            query={query}
-          />
+          <p
+            className="mt-1.5 text-[13px] sm:text-sm leading-relaxed break-words [overflow-wrap:anywhere]"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            {primaryDesc ? highlightText(primaryDesc, query) : <span className="italic opacity-60">{t(lang, 'noDescription')}</span>}
+          </p>
+          {secondaryDesc && (
+            <p
+              className="mt-0.5 text-[11px] sm:text-xs leading-relaxed break-words [overflow-wrap:anywhere] flex items-baseline gap-1.5"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              <span
+                className="px-1 py-px rounded text-[9px] font-mono-num shrink-0 border"
+                style={{ borderColor: 'var(--border-default)', color: 'var(--text-muted)' }}
+              >
+                {secondaryDesc.tag}
+              </span>
+              <span lang={secondaryDesc.tag === 'EN' ? 'en' : 'zh-CN'}>{highlightText(secondaryDesc.text, query)}</span>
+            </p>
+          )}
 
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {primaryDomain && (
@@ -237,6 +273,7 @@ export function RepoRow({
             {repo.license && <span>· {repo.license}</span>}
             {dateText && <span>· {dateText}</span>}
           </div>
+          <ToolActions repo={repo} />
         </div>
       </div>
     </article>

@@ -24,6 +24,10 @@ jobs:
         if: hashFiles('public/data/repos.json') != ''
         run: python scripts/verify_catalog.py
 
+      - name: Verify bilingual collections against this snapshot
+        if: hashFiles('public/data/repos.json') != ''
+        run: python scripts/check_collections.py
+
       - name: Run 20-check methodology, conservation & empirical suite
         if: hashFiles('public/data/repos.json') != ''
         run: python scripts/verify_methodology.py
@@ -77,3 +81,10 @@ jobs:
       - name: Verify frontend catalog hydration, search accuracy & <60ms latency
         if: hashFiles('public/data/repos.json') != ''
         run: node scripts/verify_frontend.mjs
+
+      - name: Test preview fallback, search operators, saved selections and URLs
+        if: hashFiles('public/data/repos.json') != ''
+        run: |
+          node scripts/test_preview.mjs
+          node scripts/test_search.mjs
+          node scripts/test_library.mjs

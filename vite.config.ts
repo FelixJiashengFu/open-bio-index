@@ -1,9 +1,52 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
+
+// Keep the preview out of public/ and Git. Both the dev route and the Pages build
+// use the same quality-ordered prefix and only the translations those rows need.
+function catalogPreviewPlugin(): Plugin {
+  const fileName = 'data/repos_top.json';
+  const data = new URL('./public/data/', import.meta.url);
+  const read = (name: string) => JSON.parse(readFileSync(new URL(name, data), 'utf8'));
+  function generate() {
+    if (!existsSync(new URL('repos.json', data)) || !existsSync(new URL('meta.json', data))) return;
+    const meta = read('meta.json');
+    const raw = read('repos.json');
+    if (raw.v !== meta.v || raw.rows.length !== meta.total_repos) {
+      throw new Error('Catalog metadata and repository rows do not match');
+    }
+    const rows: unknown[][] = raw.rows.slice(0, 120);
+    const translations = existsSync(new URL('desc_zh.json', data)) ? read('desc_zh.json') : {};
+    const descZhMap: Record<string, string> = {};
+    for (const row of rows) {
+      const name = String(row[0]).toLowerCase();
+      if (typeof translations[name] === 'string') descZhMap[name] = translations[name];
+    }
+    return JSON.stringify({ v: raw.v, generated_at: meta.generated_at, fields: raw.fields, rows, descZhMap });
+  }
+  return {
+    name: 'catalog-preview',
+    generateBundle() {
+      const source = generate();
+      if (source) this.emitFile({ type: 'asset', fileName, source });
+    },
+    configureServer(server) {
+      let cached: string | undefined;
+      server.watcher.on('all', (_, path) => {
+        if (/[/\\](meta|repos|desc_zh)\.json$/.test(path)) cached = undefined;
+      });
+      server.middlewares.use(server.config.base + fileName, (_req, res) => {
+        cached ??= generate();
+        if (!cached) res.statusCode = 404;
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(cached);
+      });
+    },
+  };
+}
 
 // Inject live catalog numbers into index.html (title/OG/description) at build time,
 // so the static <head> never drifts from public/data/meta.json after a weekly sync.
@@ -33,7 +76,7 @@ function catalogMetaPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [tailwindcss(), catalogMetaPlugin()],
+  plugins: [tailwindcss(), catalogMetaPlugin(), catalogPreviewPlugin()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

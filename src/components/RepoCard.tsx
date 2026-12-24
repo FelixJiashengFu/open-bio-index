@@ -1,4 +1,5 @@
-import { GitFork, Sparkles } from 'lucide-react';
+import { ToolActions } from './ToolActions';
+import { ArrowUpRight, GitFork, Sparkles } from 'lucide-react';
 import { getBilingualDescription } from '../data/bilingualDesc';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { safeHttpUrl } from '../data/safeUrl';
@@ -116,16 +117,26 @@ export function RepoCard({
           )}
         </div>
 
-        <BilingualDescription
-          repo={repo}
-          catalog={catalog}
-          lang={lang}
-          bilingualDesc={bilingualDesc}
-          query={query}
-          primaryClassName="mt-2 text-[13px] leading-relaxed line-clamp-3 break-words [overflow-wrap:anywhere]"
-          secondaryClassName="mt-1 text-[11px] leading-relaxed line-clamp-2 break-words [overflow-wrap:anywhere] flex items-baseline gap-1"
-          badgeStyle={{ borderColor: 'var(--border-default)' }}
-        />
+        <p
+          className="mt-2 text-[13px] leading-relaxed line-clamp-3 break-words [overflow-wrap:anywhere]"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          {primaryDesc ? highlightText(primaryDesc, query) : <span className="italic opacity-60">{t(lang, 'noDescription')}</span>}
+        </p>
+        {secondaryDesc && (
+          <p
+            className="mt-1 text-[11px] leading-relaxed line-clamp-2 break-words [overflow-wrap:anywhere] flex items-baseline gap-1"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            <span
+              className="px-1 py-px rounded text-[9px] font-mono-num shrink-0 border"
+              style={{ borderColor: 'var(--border-default)' }}
+            >
+              {secondaryDesc.tag}
+            </span>
+            <span lang={secondaryDesc.tag === 'EN' ? 'en' : 'zh-CN'}>{highlightText(secondaryDesc.text, query)}</span>
+          </p>
+        )}
       </div>
 
       <div className="space-y-2 pt-2 border-t" style={{ borderColor: 'var(--border-default)' }}>
@@ -175,6 +186,7 @@ export function RepoCard({
             {[repo.language, dateText].filter(Boolean).join(' · ')}
           </span>
         </div>
+        <ToolActions repo={repo} />
       </div>
     </article>
   );

@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "offline": "npm run build && node scripts/build_offline.mjs",
+    "test": "npm run build && node scripts/test_preview.mjs && node scripts/test_search.mjs && node scripts/test_library.mjs && node scripts/verify_frontend.mjs"
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.13",
