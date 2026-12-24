@@ -335,7 +335,8 @@ function AppContent() {
                   onCloseMobile={() => setMobileFiltersOpen(false)}
                 />
 
-                <div className="flex-1 min-w-0">
+                <main id="main-content" tabIndex={-1} className="flex-1 min-w-0">
+                  <h2 className="sr-only">{t(lang, 'catalogResults')}</h2>
                   <RepoListToolbar
                     totalMatches={displayTotalMatches}
                     exportLimit={EXPORT_LIMIT}

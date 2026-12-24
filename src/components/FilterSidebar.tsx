@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { RotateCcw, X } from 'lucide-react';
 import { useModalDialog } from '../hooks/useModalDialog';
 import { SOURCE_LABELS, t } from '../i18n/translations';
+import { FilterGroup } from './FilterGroup';
 import type {
   CatalogMeta,
   FilterState,
@@ -85,7 +86,7 @@ export function FilterSidebar({
   const renderContent = (isMobile: boolean) => (
     <div className="space-y-6 text-[13px]">
       <div className="flex items-center justify-between">
-        <span className="px-2.5 font-semibold text-sm">{t(lang, 'filtersBtn')}</span>
+        <h2 className="px-2.5 font-semibold text-sm">{t(lang, 'filtersBtn')}</h2>
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -112,32 +113,27 @@ export function FilterSidebar({
       </div>
 
       {/* Quick Views */}
-      <div>
-        <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
-          {t(lang, 'quickViews')}
-        </h3>
-        <div className="space-y-1">
-          {presets.map((p) => {
-            const active = filters.preset === p.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => onUpdate({ preset: p.id })}
-                className="w-full text-left px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer press"
-                style={{
-                  backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
-                  color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  fontWeight: active ? 600 : 400,
-                }}
-              >
-                {p.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <FilterGroup label={t(lang, 'quickViews')}>
+        {presets.map((p) => {
+          const active = filters.preset === p.id;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onUpdate({ preset: p.id })}
+              className="w-full text-left px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer press"
+              style={{
+                backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
+                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                fontWeight: active ? 600 : 400,
+              }}
+            >
+              {p.label}
+            </button>
+          );
+        })}
+      </FilterGroup>
 
       {/* Platform */}
       {populatedPlatforms.length > 1 && (
@@ -186,69 +182,63 @@ export function FilterSidebar({
       )}
 
       {/* Star Scale */}
-      <div>
-        <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
-          {t(lang, 'starBucket')}
-        </h3>
-        <div className="space-y-1">
-          {starBuckets.map((b) => {
-            const active = filters.stars === b.id;
-            return (
-              <button
-                key={b.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => onUpdate({ stars: b.id })}
-                className="w-full text-left px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer press"
-                style={{
-                  backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
-                  color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  fontWeight: active ? 600 : 400,
-                }}
-              >
-                {b.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <FilterGroup label={t(lang, 'starBucket')}>
+        {starBuckets.map((b) => {
+          const active = filters.stars === b.id;
+          return (
+            <button
+              key={b.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onUpdate({ stars: b.id })}
+              className="w-full text-left px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer press"
+              style={{
+                backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
+                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                fontWeight: active ? 600 : 400,
+              }}
+            >
+              {b.label}
+            </button>
+          );
+        })}
+      </FilterGroup>
 
       {/* Freshness */}
-      <div>
-        <h3 className="mb-1.5 px-2.5 text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
-          {t(lang, 'freshnessFacet')}
-        </h3>
-        <div className="space-y-1">
-          {freshnessOptions.map((f) => {
-            const active = filters.freshness === f.id;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => onUpdate({ freshness: f.id })}
-                className="w-full text-left px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer press"
-                style={{
-                  backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
-                  color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  fontWeight: active ? 600 : 400,
-                }}
-              >
-                {f.label}
-              </button>
-            );
-          })}
-        </div>
-        <label className="mt-2.5 flex items-center gap-2 px-2.5 cursor-pointer select-none" style={{ color: 'var(--text-secondary)' }}>
-          <input
-            type="checkbox"
-            checked={filters.hideArchived}
-            onChange={(e) => onUpdate({ hideArchived: e.target.checked })}
-            className="rounded accent-[var(--accent-primary)]"
-          />
-          <span>{t(lang, 'hideArchived')}</span>
-        </label>
-      </div>
+      <FilterGroup
+        label={t(lang, 'freshnessFacet')}
+        footer={
+          <label className="mt-2.5 flex items-center gap-2 px-2.5 cursor-pointer select-none" style={{ color: 'var(--text-secondary)' }}>
+            <input
+              type="checkbox"
+              checked={filters.hideArchived}
+              onChange={(e) => onUpdate({ hideArchived: e.target.checked })}
+              className="rounded accent-[var(--accent-primary)]"
+            />
+            <span>{t(lang, 'hideArchived')}</span>
+          </label>
+        }
+      >
+        {freshnessOptions.map((f) => {
+          const active = filters.freshness === f.id;
+          return (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onUpdate({ freshness: f.id })}
+              className="w-full text-left px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer press"
+              style={{
+                backgroundColor: active ? 'var(--accent-primary-soft)' : 'transparent',
+                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                fontWeight: active ? 600 : 400,
+              }}
+            >
+              {f.label}
+            </button>
+          );
+        })}
+      </FilterGroup>
 
       {/* Language */}
       <div>
