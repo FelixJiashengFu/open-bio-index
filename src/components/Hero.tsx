@@ -156,6 +156,10 @@ export function Hero({
     { fig: 'Fig 0.5', value: syncDate, label: t(lang, 'kpiSync') },
   ];
 
+  const isApplePlatform =
+    typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+  const searchShortcutHint = isApplePlatform ? '⌘K' : 'Ctrl+K';
+
   return (
     <section aria-label={t(lang, 'statsSummary')} className="relative">
       <Column className="pt-10 sm:pt-14 pb-10 text-center">
@@ -201,10 +205,10 @@ export function Hero({
                 draftQuery ? undefined : (
                   <kbd
                     aria-hidden="true"
-                    className="hidden sm:inline-flex h-6 min-w-6 items-center justify-center rounded-md border px-1.5 font-mono-num text-[11px]"
+                    className="hidden sm:inline-flex h-6 min-w-6 items-center justify-center whitespace-nowrap rounded-md border px-1.5 font-mono-num text-[11px]"
                     style={{ borderColor: 'currentColor' }}
                   >
-                    /
+                    {searchShortcutHint}
                   </kbd>
                 )
               }
