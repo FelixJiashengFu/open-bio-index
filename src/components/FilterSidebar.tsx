@@ -91,7 +91,7 @@ export function FilterSidebar({
             type="button"
             onClick={onReset}
             className="press inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[12px] hover:bg-[var(--accent-primary-soft)] cursor-pointer"
-            style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+            style={{ borderColor: 'var(--border-control)', color: 'var(--text-secondary)' }}
           >
             <RotateCcw className="w-3 h-3" aria-hidden="true" />
             <span>{t(lang, 'resetFilters')}</span>
@@ -374,7 +374,7 @@ export function FilterSidebar({
           className="pill-select w-full px-3 py-2 rounded-full border text-[13px]"
           style={{
             backgroundColor: 'var(--bg-canvas)',
-            borderColor: 'var(--border-default)',
+            borderColor: 'var(--border-control)',
             color: 'var(--text-primary)',
           }}
         >
