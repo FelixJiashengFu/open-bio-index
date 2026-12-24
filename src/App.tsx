@@ -156,7 +156,7 @@ export function App() {
     const payload = filteredRepos.slice(0, EXPORT_LIMIT).map((r) => ({
       full_name: r.fullName,
       platform: r.platformId,
-      url: r.url,
+      url: safeHttpUrl(r.url),
       stars: r.stars,
       forks: r.forks,
       language: r.language,

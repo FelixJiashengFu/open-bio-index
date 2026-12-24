@@ -238,7 +238,7 @@ export function hydrateCatalog(
     const srcMask = Number(row[12] || 0);
     const topics = Array.isArray(row[13]) ? (row[13] as string[]) : [];
     const rawHomepage = String(row[14] || '');
-    const homepage = safeHttpUrl(rawHomepage);
+    const homepage = rawHomepage.trim();
     const releaseTag = String(row[15] || '');
     const starsDelta = Number(row[16] || 0);
     const quality = Number(row[17] || 0);

@@ -89,6 +89,9 @@ export function RepoDrawer({
   const platformLabel = lang === 'zh' ? repo.platformNameZh : repo.platformNameEn;
   const openPlatformLabel = `${t(lang, 'openOnPlatformPrefix')}${platformLabel}${t(lang, 'openOnPlatformSuffix')}`;
 
+  const repoHref = safeHttpUrl(repo.url);
+  const homepageHref = safeHttpUrl(repo.homepage);
+
   const commands: { kind: string; cmd: string }[] = [];
   const cleanInstallCmd = safeInstallCmd(repo.installCmd);
   if (!repo.isNonGithub) {
@@ -127,8 +130,6 @@ export function RepoDrawer({
 
   const matchedDomains = catalog.meta.domains.filter((_, i) => (repo.domMask & (1 << i)) !== 0);
   const matchedSources = catalog.meta.sources.filter((_, i) => (repo.srcMask & (1 << i)) !== 0);
-  const repoHref = safeHttpUrl(repo.url);
-  const homepageHref = safeHttpUrl(repo.homepage);
   const showHomepage = Boolean(homepageHref) && homepageHref.replace(/\/$/, '') !== repoHref.replace(/\/$/, '');
   const bi = getBilingualDescription(repo, catalog, catalog.descZhMap);
   const primaryDesc = lang === 'zh' ? bi.zh || bi.en : bi.en || bi.zh;
