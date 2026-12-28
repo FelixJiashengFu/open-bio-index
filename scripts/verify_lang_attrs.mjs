@@ -17,7 +17,7 @@ export { SelectionContext } from './src/components/ToolActions.tsx';
 export { RepoRow } from './src/components/RepoRow.tsx';
 export { RepoCard } from './src/components/RepoCard.tsx';
 export { RepoDrawer } from './src/components/RepoDrawer.tsx';
-export { WeeklyView } from './src/components/InsightsView.tsx';
+export { WeeklyView } from './src/components/WeeklyView.tsx';
 export { SiteFooter } from './src/components/SiteFooter.tsx';
 export { Header } from './src/components/Header.tsx';
 `;

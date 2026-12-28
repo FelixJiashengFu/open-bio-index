@@ -53,35 +53,43 @@ function catalogMetaPlugin(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [tailwindcss(), catalogMetaPlugin(), distributionNotices()],
-  resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
-  },
-  define: {
-    __APP_VERSION__: JSON.stringify(pkg.version),
-  },
-  esbuild: {
-    jsx: 'automatic',
-  },
-  base: process.env.VITE_BASE_PATH || './',
-  build: {
-    outDir: 'dist',
-    sourcemap: false,
-    rollupOptions: {
-      // UI SDK ships "use client" for RSC frameworks; in a plain SPA bundle it is meaningless.
-      onwarn(warning, warn) {
-        if (warning.code === 'MODULE_LEVEL_DIRECTIVE') return;
-        warn(warning);
-      },
-      output: {
-        // Keep the glass engine and React in their own long-cached chunks; app code changes weekly-ish.
-        manualChunks(id) {
-          if (id.includes('/components/liquid-glass/') || id.includes('node_modules/@ui-sdk/')) return 'glass';
-          if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) return 'react';
-          return undefined;
+export default defineConfig(({ mode }) => {
+  const offline = mode === 'offline';
+  return {
+    plugins: [tailwindcss(), catalogMetaPlugin(), distributionNotices()],
+    resolve: {
+      alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    },
+    define: {
+      __APP_VERSION__: JSON.stringify(pkg.version),
+    },
+    esbuild: {
+      jsx: 'automatic',
+    },
+    base: process.env.VITE_BASE_PATH || './',
+    build: {
+      outDir: 'dist',
+      sourcemap: false,
+      rollupOptions: {
+        // UI SDK ships "use client" for RSC frameworks; in a plain SPA bundle it is meaningless.
+        onwarn(warning, warn) {
+          if (warning.code === 'MODULE_LEVEL_DIRECTIVE') return;
+          warn(warning);
         },
+        output: offline
+          ? {
+              // Single-file offline snapshot must not emit external dynamic chunk requests.
+              inlineDynamicImports: true,
+            }
+          : {
+              // Keep the glass engine and React in their own long-cached chunks; app code changes weekly-ish.
+              manualChunks(id) {
+                if (id.includes('/components/liquid-glass/') || id.includes('node_modules/@ui-sdk/')) return 'glass';
+                if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) return 'react';
+                return undefined;
+              },
+            },
       },
     },
-  },
+  };
 });

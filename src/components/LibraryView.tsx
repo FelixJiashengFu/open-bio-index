@@ -1,27 +1,9 @@
-import { Bookmark, BookmarkCheck, Trash2, Search } from 'lucide-react';
+import { Trash2, Search } from 'lucide-react';
 import { resolveNames } from '../data/library';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import type { FilterState, RepoRecord } from '../types/catalog';
-import { readRoute, searchParams } from '../hooks/useUrlFilters';
-import { Share, ToolActions, useSelection } from './ToolActions';
-
-export function SearchActions({ filters }: { filters: FilterState }) {
-  const { lang, library } = useSelection();
-  const zh = lang === 'zh';
-  const params = searchParams(filters);
-  const key = searchParams({ ...filters, page: 1 }).toString();
-  const saved = library.searches.includes(key);
-  const Icon = saved ? BookmarkCheck : Bookmark;
-  return (
-    <div className="tool-actions">
-      {key && <button type="button" className="action" aria-pressed={saved} onClick={() => library.toggleSearch(key)}>
-        <Icon size={15} aria-hidden />
-        {saved ? (zh ? '已保存搜索' : 'Search saved') : (zh ? '保存搜索' : 'Save search')}
-      </button>}
-      <Share params={params} />
-    </div>
-  );
-}
+import { readRoute } from '../hooks/useUrlFilters';
+import { ToolActions, useSelection } from './ToolActions';
 
 interface Props {
   catalog: LoadedCatalog;

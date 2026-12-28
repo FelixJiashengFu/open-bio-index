@@ -1,18 +1,17 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { SelectionContext } from './components/ToolActions';
-import { Collections } from './components/Collections';
-import { LibraryView, SearchActions } from './components/LibraryView';
-import { CompareBar, CompareView } from './components/CompareView';
+import { SearchActions } from './components/SearchActions';
+import { CompareBar } from './components/CompareBar';
 import { useLibrary } from './hooks/useLibrary';
 import { DomainAtlas } from './components/DomainAtlas';
 import { FilterSidebar } from './components/FilterSidebar';
 import { Divider, Rails } from './components/Frame';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { InsightsView, WeeklyView } from './components/InsightsView';
+import { lazyWithRetry } from './components/lazyWithRetry';
 import { Pagination } from './components/Pagination';
+import { PanelErrorBoundary } from './components/PanelErrorBoundary';
 import { RepoCard } from './components/RepoCard';
-import { RepoDrawer } from './components/RepoDrawer';
 import { RepoListToolbar } from './components/RepoListToolbar';
 import { RepoRow } from './components/RepoRow';
 import { SiteFooter } from './components/SiteFooter';
@@ -28,6 +27,13 @@ import type { FilterState, Lang, RepoRecord, ViewTab } from './types/catalog';
 
 const APP_VERSION = __APP_VERSION__;
 const EXPORT_LIMIT = 5000;
+
+const Collections = lazyWithRetry(() => import('./components/Collections').then((m) => m.Collections));
+const LibraryView = lazyWithRetry(() => import('./components/LibraryView').then((m) => m.LibraryView));
+const CompareView = lazyWithRetry(() => import('./components/CompareView').then((m) => m.CompareView));
+const WeeklyView = lazyWithRetry(() => import('./components/WeeklyView').then((m) => m.WeeklyView));
+const InsightsView = lazyWithRetry(() => import('./components/InsightsView').then((m) => m.InsightsView));
+const RepoDrawer = lazyWithRetry(() => import('./components/RepoDrawer').then((m) => m.RepoDrawer));
 
 function triggerDownload(content: string, filename: string, mime: string) {
   const blob = new Blob([content], { type: mime });
@@ -417,74 +423,100 @@ function AppContent() {
             )}
 
             {!previewing && activeTab === 'collections' && <main id="main-content" tabIndex={-1} className="feature-view">
-              <Collections catalog={catalog} collection={collection} onSelect={setCollection}
-                onCompare={() => navigate('compare')} onInspect={inspect} />
+              <PanelErrorBoundary lang={lang} resetKey={activeTab}>
+                <Suspense fallback={<LoadingView lang={lang} />}>
+                  <Collections catalog={catalog} collection={collection} onSelect={setCollection}
+                    onCompare={() => navigate('compare')} onInspect={inspect} />
+                </Suspense>
+              </PanelErrorBoundary>
             </main>}
             {!previewing && activeTab === 'library' && <main id="main-content" tabIndex={-1} className="feature-view">
-              <LibraryView catalog={catalog} onInspect={inspect} onRun={runSearch} onExport={handleExport} onBrowse={browse} />
+              <PanelErrorBoundary lang={lang} resetKey={activeTab}>
+                <Suspense fallback={<LoadingView lang={lang} />}>
+                  <LibraryView catalog={catalog} onInspect={inspect} onRun={runSearch} onExport={handleExport} onBrowse={browse} />
+                </Suspense>
+              </PanelErrorBoundary>
             </main>}
             {!previewing && activeTab === 'compare' && <main id="main-content" tabIndex={-1} className="feature-view">
-              <CompareView catalog={catalog} onInspect={inspect} onBrowse={browse} onExport={handleExport} />
+              <PanelErrorBoundary lang={lang} resetKey={activeTab}>
+                <Suspense fallback={<LoadingView lang={lang} />}>
+                  <CompareView catalog={catalog} onInspect={inspect} onBrowse={browse} onExport={handleExport} />
+                </Suspense>
+              </PanelErrorBoundary>
             </main>}
             {!previewing && activeTab !== 'compare' && <CompareBar onOpen={() => navigate('compare')} />}
 
             {!previewing && activeTab === 'weekly' && (
               <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0">
-                <WeeklyView
-                  changelog={changelog}
-                  catalog={catalog}
-                  lang={lang}
-                  bilingualDesc={bilingualDesc}
-                  onJumpToRepo={handleJumpToRepo}
-                />
+                <PanelErrorBoundary lang={lang} resetKey={activeTab}>
+                  <Suspense fallback={<LoadingView lang={lang} />}>
+                    <WeeklyView
+                      changelog={changelog}
+                      catalog={catalog}
+                      lang={lang}
+                      bilingualDesc={bilingualDesc}
+                      onJumpToRepo={handleJumpToRepo}
+                    />
+                  </Suspense>
+                </PanelErrorBoundary>
               </main>
             )}
 
             {!previewing && activeTab === 'insights' && (
               <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0">
-                <InsightsView
-                  catalog={catalog}
-                  lang={lang}
-                  onFilterPlatform={(platform) => {
-                    setActiveTab('catalog');
-                    updateFilters({ platform });
-                  }}
-                  onFilterDomain={(domain) => {
-                    setActiveTab('catalog');
-                    updateFilters({ domain, sub: '' });
-                  }}
-                  onFilterLang={(langName) => {
-                    setActiveTab('catalog');
-                    updateFilters({ lang: langName });
-                  }}
-                  onFilterSource={(source) => {
-                    setActiveTab('catalog');
-                    updateFilters({ source });
-                  }}
-                  onFilterLicense={(license) => {
-                    setActiveTab('catalog');
-                    updateFilters({ license });
-                  }}
-                />
+                <PanelErrorBoundary lang={lang} resetKey={activeTab}>
+                  <Suspense fallback={<LoadingView lang={lang} />}>
+                    <InsightsView
+                      catalog={catalog}
+                      lang={lang}
+                      onFilterPlatform={(platform) => {
+                        setActiveTab('catalog');
+                        updateFilters({ platform });
+                      }}
+                      onFilterDomain={(domain) => {
+                        setActiveTab('catalog');
+                        updateFilters({ domain, sub: '' });
+                      }}
+                      onFilterLang={(langName) => {
+                        setActiveTab('catalog');
+                        updateFilters({ lang: langName });
+                      }}
+                      onFilterSource={(source) => {
+                        setActiveTab('catalog');
+                        updateFilters({ source });
+                      }}
+                      onFilterLicense={(license) => {
+                        setActiveTab('catalog');
+                        updateFilters({ license });
+                      }}
+                    />
+                  </Suspense>
+                </PanelErrorBoundary>
               </main>
             )}
 
-            <RepoDrawer
-              repo={inspectedRepo}
-              isHydratingFull={previewing}
-              catalog={catalog}
-              lang={lang}
-              onClose={closeDetails}
-              onInspect={inspect}
-              onSelectDomain={(domId) => {
-                setActiveTab('catalog');
-                updateFilters({ domain: domId, sub: '' });
-              }}
-              onSelectPlatform={(platformId) => {
-                setActiveTab('catalog');
-                updateFilters({ platform: platformId });
-              }}
-            />
+            {inspectedRepo && (
+              <PanelErrorBoundary scope="overlay" lang={lang} resetKey={inspectedRepo.id} onReset={closeDetails}>
+                <Suspense fallback={null}>
+                  <RepoDrawer
+                    repo={inspectedRepo}
+                    isHydratingFull={previewing}
+                    catalog={catalog}
+                    lang={lang}
+                    onClose={closeDetails}
+                    onInspect={inspect}
+                    onSelectDomain={(domId) => {
+                      setActiveTab('catalog');
+                      updateFilters({ domain: domId, sub: '' });
+                    }}
+                    onSelectPlatform={(platformId) => {
+                      setActiveTab('catalog');
+                      updateFilters({ platform: platformId });
+                    }}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
+            )}
           </>
         )}
 
