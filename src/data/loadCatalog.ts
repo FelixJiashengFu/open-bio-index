@@ -108,7 +108,6 @@ export interface RawReposJson {
 
 export interface InitialCatalogData {
   catalog: LoadedCatalog;
-  changelog: WeeklyChangelog | null;
   isPartial: boolean;
 }
 
@@ -451,13 +450,11 @@ function fetchContext(signal?: AbortSignal) {
   const metadata = fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal });
   const context = Promise.all([
     metadata,
-    fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', { signal, optional: true }),
     fetchJsonWithRetry<DescriptionMap>('./data/desc_zh.json', { signal, optional: true }),
-  ]).then(([meta, changelog, descZhMap]) => {
+  ]).then(([meta, descZhMap]) => {
     if (!meta) throw new Error('Failed to load catalog metadata');
     return {
       meta,
-      changelog: changelog?.generated_at === meta.generated_at ? changelog : null,
       descZhMap: descZhMap ?? {},
     };
   });
@@ -482,11 +479,20 @@ export async function fetchFullCatalogData(
 }
 
 export async function fetchInitialCatalogData(signal?: AbortSignal): Promise<InitialCatalogData> {
-  const [{ meta, changelog, descZhMap }, preview] = await Promise.all([fetchContext(signal).context, fetchPreview(signal)]);
+  const [meta, preview] = await Promise.all([
+    fetchJsonWithRetry<CatalogMeta>('./data/meta.json', { signal }),
+    fetchPreview(signal),
+  ]);
   signal?.throwIfAborted();
+  if (!meta) throw new Error('Failed to load catalog metadata');
   const catalog = hydratePreview(meta, preview);
-  if (catalog) return { catalog, changelog, isPartial: true };
-  return { catalog: await fetchFullCatalogData(meta, descZhMap, signal), changelog, isPartial: false };
+  if (catalog) return { catalog, isPartial: true };
+  const [raw, descZhMap] = await Promise.all([
+    fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal }),
+    fetchJsonWithRetry<DescriptionMap>('./data/desc_zh.json', { signal, optional: true }),
+  ]);
+  signal?.throwIfAborted();
+  return { catalog: hydrateFull(meta, raw, descZhMap ?? {}), isPartial: false };
 }
 
 export async function fetchCatalogData(
@@ -504,12 +510,107 @@ export async function fetchCatalogData(
   }
 
   try {
-    const [{ meta, changelog, descZhMap }, raw] = await Promise.all([
+    const [{ meta, descZhMap }, raw] = await Promise.all([
       context, fetchJsonWithRetry<RawReposJson>('./data/repos.json', { signal }),
     ]);
     signal?.throwIfAborted();
-    return { catalog: hydrateFull(meta, raw, descZhMap), changelog };
+    return { catalog: hydrateFull(meta, raw, descZhMap) };
   } finally {
     finished = true;
   }
+}
+
+interface ChangelogCacheEntry {
+  key: string;
+  value: WeeklyChangelog | null;
+}
+
+interface InflightChangelog {
+  key: string;
+  controller: AbortController;
+  waiters: number;
+  promise: Promise<WeeklyChangelog | null>;
+}
+
+let changelogCache: ChangelogCacheEntry | null = null;
+let inflightChangelog: InflightChangelog | null = null;
+
+export function clearWeeklyChangelogCache() {
+  inflightChangelog?.controller.abort();
+  inflightChangelog = null;
+  changelogCache = null;
+}
+
+export function fetchWeeklyChangelog(
+  meta: Pick<CatalogMeta, 'generated_at'>,
+  signal?: AbortSignal,
+): Promise<WeeklyChangelog | null> {
+  if (signal?.aborted) {
+    return Promise.reject(signal.reason ?? new DOMException('Aborted', 'AbortError'));
+  }
+  const key = meta.generated_at ?? '';
+  if (changelogCache && changelogCache.key === key) {
+    return Promise.resolve(changelogCache.value);
+  }
+
+  let entry = inflightChangelog;
+  if (!entry || entry.key !== key) {
+    entry?.controller.abort();
+    const controller = new AbortController();
+    const next: InflightChangelog = {
+      key,
+      controller,
+      waiters: 0,
+      promise: fetchJsonWithRetry<WeeklyChangelog>('./data/weekly_changelog.json', {
+        signal: controller.signal,
+        optional: true,
+      })
+        .then((raw) => {
+          const validated = raw && (!key || raw.generated_at === key) ? raw : null;
+          if (!controller.signal.aborted) {
+            changelogCache = { key, value: validated };
+          }
+          return validated;
+        })
+        .finally(() => {
+          if (inflightChangelog === next) {
+            inflightChangelog = null;
+          }
+        }),
+    };
+    inflightChangelog = next;
+    entry = next;
+  }
+
+  const active = entry;
+  active.waiters += 1;
+  return new Promise<WeeklyChangelog | null>((resolve, reject) => {
+    let settled = false;
+    const cleanup = () => {
+      if (settled) return;
+      settled = true;
+      signal?.removeEventListener('abort', onAbort);
+      active.waiters = Math.max(0, active.waiters - 1);
+    };
+    const onAbort = () => {
+      cleanup();
+      if (active.waiters === 0) {
+        active.controller.abort();
+      }
+      reject(signal?.reason ?? new DOMException('Aborted', 'AbortError'));
+    };
+    signal?.addEventListener('abort', onAbort, { once: true });
+    active.promise.then(
+      (value) => {
+        if (settled) return;
+        cleanup();
+        resolve(value);
+      },
+      (err) => {
+        if (settled) return;
+        cleanup();
+        reject(err);
+      },
+    );
+  });
 }
