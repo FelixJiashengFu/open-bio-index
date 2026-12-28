@@ -131,7 +131,7 @@ for (const q of ['plot', '生态学', 'plot -awesome']) {
   assert.deepEqual(ids(scoped), ids(expected), q);
   compare(q + ' topic:visualization', expected);
 }
-const preview = hydrateCatalog(catalog.meta, { rows: raw.rows.slice(0, 120) }, catalog.descZhMap);
+const preview = hydrateCatalog(catalog.meta, { ...raw, rows: raw.rows.slice(0, 120) }, catalog.descZhMap);
 const previewHits = search(preview, 'python');
 const fullHits = search(catalog, 'python');
 assert.ok(fullHits.length > 120 && previewHits.length <= 120);
