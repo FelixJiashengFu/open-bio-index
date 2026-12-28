@@ -13,7 +13,14 @@ const zh = read('desc_zh');
 assert.equal(preview.generated_at, meta.generated_at);
 assert.equal(preview.v, meta.v);
 assert.deepEqual(preview.fields, raw.fields);
-assert.deepEqual(preview.rows, raw.rows.filter(row => !(row[8] & 1)).slice(0, 200));
+assert.equal(preview.topicsVocab, undefined);
+const decodeRow = row => {
+  if (!Array.isArray(raw.topicsVocab)) return row;
+  const copy = [...row];
+  copy[13] = (row[13] || []).map(i => (typeof i === 'number' ? raw.topicsVocab[i] : i));
+  return copy;
+};
+assert.deepEqual(preview.rows, raw.rows.filter(row => !(row[8] & 1)).slice(0, 200).map(decodeRow));
 const names = new Set(preview.rows.map(row => row[0].toLowerCase()));
 assert.deepEqual(preview.descZhMap, Object.fromEntries(Object.entries(zh).filter(([name]) => names.has(name))));
 

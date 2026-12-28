@@ -59,7 +59,7 @@ Specialised low-star GitHub repositories stay invisible to lists sorted by stars
     <td align="center" width="25%"><h3>80,000</h3><sub>Verified biology tools<br>57,357 GitHub · 22,643 beyond GitHub</sub></td>
     <td align="center" width="25%"><h3>12 × 29</h3><sub>Populated platforms<br>× discovery channels</sub></td>
     <td align="center" width="25%"><h3>33,912</h3><sub>Active niche gems (&lt;60★)<br>from a G = 0.8413 long tail</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Search latency gate (CI)<br>22.91 MB columnar index (1.74×)</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>Search latency gate (CI)<br>20.41 MB columnar index (1.86×)</sub></td>
   </tr>
 </table>
 
@@ -67,7 +67,7 @@ Specialised low-star GitHub repositories stay invisible to lists sorted by stars
 |---|---|---|
 | **Explore and filter all 80,000 tools** | [**Live Web Atlas**](https://felixjiashengfu.github.io/open-bio-index/) (`src/`) | Search with `lang:`, `license:`, `platform:`, `stars:>` and `-negation`; ZH↔EN synonyms such as 单细胞 ↔ single-cell; 14 domains; 12 platforms; Lorenz and reliability analytics; CSV/JSON export |
 | **Read the math & architecture notes** | [`docs/METHODOLOGY_AND_ARCHITECTURE.md`](docs/METHODOLOGY_AND_ARCHITECTURE.md) | Derivations from the 29-bit provenance mask and Gini $`G=0.8413`$ to $`s^\star=2{,}153\star`$ saturation, with 21 checks |
-| **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.74×` smaller than keyed JSON) plus 453 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
+| **Query the compact index from code** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21-column dictionary/bitmask schema (`1.86×` smaller than keyed JSON) plus 453 curated [`desc_zh.json`](public/data/desc_zh.json) summaries |
 | **Suggest a missing biology tool or run a local sync** | [Submit issue](https://github.com/FelixJiashengFu/open-bio-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | Submissions from any of the 12 forges or registries, plus a batched refresh |
 
 Three engineering guarantees:
@@ -206,7 +206,7 @@ Every record packs a 29-bit source mask $`\sigma_i`$:
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | Cross-platform slug/DOI/homepage deduplication, journal-paper consolidation, SPDX/language/URL normalization and the 21-column JSON builder |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | Schema, hygiene and benchmark gate, plus 21 mathematical, conservation and empirical checks |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | Deterministic EN/ZH SVG figures (`docs/assets/`), README rendering from templates, MathJax and link linter |
-| [`data/`](data/) · [`public/data/`](public/data/) | 343 GitHub seeds, 30 non-GitHub seeds, 588 strict topics, `repos.json` (`22.91 MB`), `meta.json`, `desc_zh.json` (`453` curated ZH) |
+| [`data/`](data/) · [`public/data/`](public/data/) | 343 GitHub seeds, 30 non-GitHub seeds, 588 strict topics, `repos.json` (`20.41 MB`), `meta.json`, `desc_zh.json` (`453` curated ZH) |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 web atlas (insights view, Lorenz and license analytics, structured and ZH↔EN synonym search); WebGL2 glass controls from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml) (Python, MathJax, SVG and Vite checks) and [`weekly-sync.yml`](.github/workflows/weekly-sync.yml) (Monday `03:00 UTC` sync and Pages deploy) |
 
