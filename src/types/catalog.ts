@@ -116,7 +116,6 @@ export interface RepoRecord {
   srcMask: number;
   topics: string[];
   topicsLower: string;
-  searchMetaLower: string;
   homepage: string;
   releaseTag: string;
   starsDelta: number;
