@@ -127,11 +127,11 @@ button:disabled { cursor: default; opacity: .6 }
   font-weight: 500;
   gap: .375rem;
   color: var(--text-secondary);
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--border-control);
   border-radius: .5rem;
   background: var(--bg-surface);
 }
-.link-fallback { width: 100%; padding: .375rem; border: 1px solid var(--border-strong) }
+.link-fallback { width: 100%; padding: .375rem; border: 1px solid var(--border-control) }
 .result-tools { padding-bottom: .5rem }
 .repo-card .tool-actions { margin-top: .375rem }
 .repo-card .action { padding-inline: .5rem; min-height: 2rem; font-size: .75rem }
@@ -199,7 +199,7 @@ button:disabled { cursor: default; opacity: .6 }
   .selection-row > div:first-child { width: 100% }
   .collection-layout { grid-template-columns: minmax(0,1fr); gap: 1.5rem }
   .collection-nav { display: none }
-  .collection-select { display: block; width: 100%; padding: .875rem; background: var(--bg-surface); font-size: 1rem; border-radius: .5rem; border: 1px solid var(--border-strong) }
+  .collection-select { display: block; width: 100%; padding: .875rem; background: var(--bg-surface); font-size: 1rem; border-radius: .5rem; border: 1px solid var(--border-control) }
 }
 @media(max-width:767px) {
   .hero-layout { display: block; position: relative }
