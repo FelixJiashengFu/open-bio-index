@@ -69,7 +69,10 @@ function AppContent() {
   };
   // Only opt into a sample on a plain first visit. Leave the text field mounted if typing starts early.
   const sampleOnEntry = useRef(defaultView && !detail);
-  const { catalog, changelog, loading, error, reload, previewing } = useCatalog(sampleOnEntry.current);
+  const { catalog, changelog, changelogLoading, loading, error, reload, previewing } = useCatalog(
+    sampleOnEntry.current,
+    activeTab === 'weekly',
+  );
   const library = useLibrary(lang);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -432,6 +435,7 @@ function AppContent() {
               <main id="main-content" tabIndex={-1} className="relative flex-1 min-w-0">
                 <WeeklyView
                   changelog={changelog}
+                  loading={changelogLoading}
                   catalog={catalog}
                   lang={lang}
                   bilingualDesc={bilingualDesc}
