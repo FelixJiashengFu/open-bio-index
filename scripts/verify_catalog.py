@@ -159,6 +159,33 @@ def main() -> int:
     if size_mb > MAX_RAW_MB or gz_mb > MAX_GZIP_MB:
         fail(f"repos.json too large ({size_mb:.2f} MB raw / {gz_mb:.2f} MB gzip; limits {MAX_RAW_MB} / {MAX_GZIP_MB} MB)")
 
+    # 2a. Validate frequency-sorted topicsVocab dictionary & column 13 index bounds
+    topics_vocab = repos_data.get("topicsVocab")
+    vocab_ok = isinstance(topics_vocab, list) and len(topics_vocab) > 0 and all(isinstance(t, str) for t in topics_vocab)
+    if not vocab_ok:
+        fail("repos.json must include a non-empty string list topicsVocab")
+        topics_vocab = []
+    elif len(set(topics_vocab)) != len(topics_vocab):
+        fail("repos.json topicsVocab contains duplicate entries")
+    vocab_len = len(topics_vocab)
+    if vocab_len > 0:
+        bad_topic_err = None
+        for idx, r in enumerate(rows):
+            row_topics = r[13] if len(r) > 13 else None
+            if not isinstance(row_topics, list):
+                bad_topic_err = f"Row {idx} ({r[0]}) column 13 topics is not a list"
+                break
+            for ti in row_topics:
+                if not isinstance(ti, int) or isinstance(ti, bool) or ti < 0 or ti >= vocab_len:
+                    bad_topic_err = f"Row {idx} ({r[0]}) has invalid topicsVocab index: {ti!r} (vocab len={vocab_len})"
+                    break
+            if bad_topic_err:
+                break
+        if bad_topic_err:
+            fail(bad_topic_err)
+        else:
+            print(f"topicsVocab terms: {vocab_len:,} (all column 13 indices validated)")
+
     # 2b. Progressive Stage 1 shard (repos_top.json)
     top_raw_bytes = repos_top_path.read_bytes()
     top_raw_kb = len(top_raw_bytes) / 1024
@@ -170,6 +197,8 @@ def main() -> int:
             f"limits {MAX_TOP_RAW_KB:.0f} / {MAX_TOP_GZIP_KB:.0f} KiB)"
         )
     top_data = json.loads(top_raw_bytes.decode("utf-8"))
+    if "topicsVocab" in top_data:
+        fail("repos_top.json must stay self-contained without topicsVocab")
     top_rows = top_data.get("rows") or []
     top_fields = top_data.get("fields") or []
     desc_path = PUBLIC_DATA / "desc_zh.json"
@@ -180,7 +209,19 @@ def main() -> int:
         fail("repos_top.json contains outdated metadata or translations")
     if top_data.get("v") != 2 or top_fields != fields:
         fail(f"repos_top.json schema mismatch (v={top_data.get('v')}, fields={len(top_fields)})")
-    expected_top_rows = [r for r in rows if (int(r[8]) & 1) == 0][:TOP_SHARD_ROWS]
+    expected_top_rows = []
+    for r in rows:
+        if (int(r[8]) & 1) == 0:
+            decoded_row = list(r)
+            if vocab_len > 0:
+                decoded_row[13] = [
+                    topics_vocab[ti]
+                    for ti in r[13]
+                    if isinstance(ti, int) and not isinstance(ti, bool) and 0 <= ti < vocab_len
+                ]
+            expected_top_rows.append(decoded_row)
+            if len(expected_top_rows) >= TOP_SHARD_ROWS:
+                break
     if len(top_rows) != TOP_SHARD_ROWS:
         fail(f"Expected {TOP_SHARD_ROWS} non-archived rows in repos_top.json, got {len(top_rows)}")
     if any((int(r[8]) & 1) != 0 for r in top_rows):

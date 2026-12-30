@@ -59,7 +59,7 @@
     <td align="center" width="25%"><h3>80,000</h3><sub>已核验生物工具<br>56,512 个 GitHub · 23,488 个 GitHub 之外</sub></td>
     <td align="center" width="25%"><h3>12 × 29</h3><sub>有收录的平台<br>× 发现通道</sub></td>
     <td align="center" width="25%"><h3>34,098</h3><sub>活跃小众宝藏（&lt;60★）<br>来自 G = 0.8408 的长尾</sub></td>
-    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 检索延迟门槛<br>23.04 MB 列式索引（1.74×）</sub></td>
+    <td align="center" width="25%"><h3>&lt; 60 ms</h3><sub>CI 检索延迟门槛<br>20.55 MB 列式索引（1.85×）</sub></td>
   </tr>
 </table>
 
@@ -67,7 +67,7 @@
 |---|---|---|
 | **交互式浏览并筛选全部 80,000 个工具** | [**在线网页图谱**](https://felixjiashengfu.github.io/open-bio-index/)（`src/`） | 支持 `lang:`、`license:`、`platform:`、`stars:>`、`-排除词`；中英同义词（如 单细胞 ↔ single-cell）；14 大学科、12 个平台；洛伦兹曲线与可靠性分析；CSV/JSON 导出 |
 | **阅读 8 章数理与架构说明** | [`docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md`](docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md) | 从 29 位来源掩码、基尼系数 $`G=0.8408`$ 到 $`s^\star=2{,}153\star`$ 饱和点的推导，附 21 项核验 |
-| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.74×`），外加 453 条 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
+| **在代码中查询紧凑索引** | [`public/data/repos.json`](public/data/repos.json) · [`meta.json`](public/data/meta.json) | 21 列字典/位掩码结构（比键值 JSON 小 `1.85×`），外加 453 条 [`desc_zh.json`](public/data/desc_zh.json) 中文简介 |
 | **推荐遗漏的生物工具或本地同步** | [提交 Issue](https://github.com/FelixJiashengFu/open-bio-index/issues/new?template=submit-repo.yml) · [`scripts/sync_refresh.py`](scripts/sync_refresh.py) | 接受来自 12 个代码平台或注册表的推荐，并支持批量刷新 |
 
 三项工程保证：
@@ -206,7 +206,7 @@ G = \frac{\sum_{i=1}^{N}(2i - N - 1)\,s_{(i)}}{N\sum_{i=1}^{N} s_{(i)}} = 0.8408
 | [`scripts/merge_all_platforms.py`](scripts/merge_all_platforms.py) · [`normalizers.py`](scripts/normalizers.py) | 跨平台仓库名/DOI/主页去重，SPDX/语言/URL 规范化，生成 21 列 JSON |
 | [`scripts/verify_catalog.py`](scripts/verify_catalog.py) · [`verify_methodology.py`](scripts/verify_methodology.py) | 结构、规范度与基准门禁，以及 21 项数学、守恒与实证核验 |
 | [`scripts/gen_visuals.py`](scripts/gen_visuals.py) · [`render_docs.py`](scripts/render_docs.py) · [`check_math.mjs`](scripts/check_math.mjs) | 确定性中英文 SVG 图（`docs/assets/`）、从模板渲染 README、MathJax 与链接检查 |
-| [`data/`](data/) · [`public/data/`](public/data/) | 343 个 GitHub 种子、30 个非 GitHub 种子、588 个严格话题、`repos.json`（`23.04 MB`）、`meta.json`、`desc_zh.json`（`453` 条人工中文简介） |
+| [`data/`](data/) · [`public/data/`](public/data/) | 343 个 GitHub 种子、30 个非 GitHub 种子、588 个严格话题、`repos.json`（`20.55 MB`）、`meta.json`、`desc_zh.json`（`453` 条人工中文简介） |
 | [`src/`](src/) | React 19 + TypeScript + Tailwind v4 网页图谱（洞察视图、洛伦兹曲线与许可证分析、结构化与中英同义词检索）；WebGL2 玻璃控件来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)（MIT，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)） |
 | [`.github/workflows/`](.github/workflows/) | [`ci.yml`](.github/workflows/ci.yml)（Python、MathJax、SVG 与 Vite 校验）和 [`weekly-sync.yml`](.github/workflows/weekly-sync.yml)（每周一 `03:00 UTC` 同步并部署 Pages） |
 
