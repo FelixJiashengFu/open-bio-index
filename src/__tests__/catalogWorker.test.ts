@@ -172,4 +172,27 @@ describe('chunked catalog worker & fallback hydration', () => {
     expect(workerCtorSpy).not.toHaveBeenCalled();
     expect(catalog.repos.length).toBe(12);
   });
+
+  it('hydrates topicsVocab-encoded rows identically across sync, time-sliced, and worker context paths', async () => {
+    const { meta, raw, descZhMap } = makeFixture(25);
+    const vocab = ['genomics', 'dna', 'bioinformatics'];
+    const indexedRows = raw.rows.map((row) => {
+      const copy = [...row];
+      copy[13] = [0, 1];
+      return copy;
+    });
+    const indexedRaw = { ...raw, topicsVocab: vocab, rows: indexedRows };
+
+    const sync = hydrateCatalog(meta, indexedRaw, descZhMap);
+    const sliced = await hydrateCatalogTimeSliced(meta, indexedRaw, descZhMap);
+
+    const ctx = prepareHydrationContext(meta, indexedRaw.rows.length, descZhMap, indexedRaw.topicsVocab);
+    const recordText: string[] = new Array(indexedRaw.rows.length);
+    const workerRepos = indexedRaw.rows.map((r, i) => hydrateRow(ctx, r, i, recordText));
+
+    expect(sync.repos[0].topics).toEqual(['genomics', 'dna']);
+    expect('searchMetaLower' in sync.repos[0]).toBe(false);
+    expect(sliced.repos).toEqual(sync.repos);
+    expect(workerRepos).toEqual(sync.repos);
+  });
 });

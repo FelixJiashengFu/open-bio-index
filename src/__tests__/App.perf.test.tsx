@@ -27,6 +27,7 @@ vi.mock('../hooks/useCatalog', () => ({
   useCatalog: () => ({
     catalog: mockCatalog,
     changelog: null,
+    changelogLoading: false,
     loading: false,
     previewing: false,
     error: null,
