@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react';
 import { resolveNames } from '../data/library';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { SOURCE_LABELS } from '../i18n/translations';
 import type { RepoRecord } from '../types/catalog';
 import { compareParams } from '../hooks/useUrlFilters';
+import { BilingualDescription } from './BilingualDescription';
 import { Share, ToolActions, useSelection } from './ToolActions';
 import { metricLabel } from './MetricValue';
 
@@ -18,7 +20,7 @@ export function CompareView({ catalog, onInspect, onBrowse, onExport }: Props) {
   const zh = lang === 'zh';
   const tools = resolveNames(picked, catalog.repoByNameLower);
   const unknown = zh ? '未提供' : 'Unknown';
-  const rows: [string, (r: RepoRecord) => string][] = [
+  const rows: [string, (r: RepoRecord) => string, ((r: RepoRecord, value: string) => ReactNode)?][] = [
     [zh ? '平台' : 'Platform', r => zh ? r.platformNameZh : r.platformNameEn],
     [zh ? '编程语言' : 'Language', r => r.language],
     [zh ? '许可证' : 'License', r => r.license],
@@ -32,7 +34,20 @@ export function CompareView({ catalog, onInspect, onBrowse, onExport }: Props) {
       .map(d => zh ? d.name_zh : d.name_en).join(' · ')],
     [zh ? '收录来源' : 'Sources', r => catalog.meta.sources.filter((_, i) => (r.srcMask & (1 << i)) !== 0)
       .map(s => SOURCE_LABELS[s]?.[lang] || s).join(' · ')],
-    [zh ? '简介' : 'Description', r => zh ? catalog.descZhMap[r.fullNameLower] || r.desc : r.desc],
+    [
+      zh ? '简介' : 'Description',
+      r => zh ? catalog.descZhMap[r.fullNameLower] || r.desc : r.desc,
+      (_, text) => (
+        <BilingualDescription
+          fallbackDesc={text}
+          catalog={catalog}
+          lang={lang}
+          bilingualDesc={false}
+          primaryClassName="m-0"
+          emptyFallback={<span className="meta-line">{unknown}</span>}
+        />
+      ),
+    ],
   ];
   return (
     <>
@@ -66,9 +81,12 @@ export function CompareView({ catalog, onInspect, onBrowse, onExport }: Props) {
               </tr>
             </thead>
             <tbody>
-              {rows.map(([label, value]) => <tr key={label}>
+              {rows.map(([label, value, renderCell]) => <tr key={label}>
                 <th scope="row">{label}</th>
-                {tools.map(repo => <td key={repo.id}>{value(repo) || <span className="meta-line">{unknown}</span>}</td>)}
+                {tools.map(repo => {
+                  const text = value(repo);
+                  return <td key={repo.id}>{renderCell ? renderCell(repo, text) : (text || <span className="meta-line">{unknown}</span>)}</td>;
+                })}
               </tr>)}
             </tbody>
           </table>
