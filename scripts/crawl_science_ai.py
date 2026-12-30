@@ -23,6 +23,7 @@ labels them as citations for the `biotools` and `journals` platforms.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import os
 import re
@@ -411,42 +412,46 @@ def crawl_nfcore(mode: str) -> list[dict[str, Any]]:
 # 6. WorkflowHub
 # ---------------------------------------------------------------------------
 
+def _fetch_workflowhub_detail(wid: int) -> dict[str, Any] | None:
+    try:
+        d = http_get_json(f"https://workflowhub.eu/workflows/{wid}.json", min_interval=0.4, retries=1).get("data") or {}
+    except Exception:
+        return None
+    a = d.get("attributes") or {}
+    title = clean_html(a.get("title"), 140)
+    desc = clean_html(a.get("description"), 400)
+    if not title or len(desc) < 25:
+        return None
+    wclass = a.get("workflow_class") or {}
+    wtype = str(wclass.get("title") or wclass.get("key") or "") if isinstance(wclass, dict) else ""
+    src = str(a.get("source_link_url") or "")
+    return make_record(
+        rec_id=f"workflowhub:{wid}",
+        full_name=f"workflowhub:{title}",
+        platform="workflows",
+        source="workflowhub",
+        url=f"https://workflowhub.eu/workflows/{wid}",
+        github_url=_safe_gh(src),
+        description=desc,
+        language=wtype,
+        license_str=str(a.get("license") or ""),
+        topics=[str(t) for t in (a.get("tags") or [])][:8] + ["workflowhub"] + ([wtype.lower()] if wtype else []),
+        homepage=src,
+        release_tag=str(a.get("latest_version") or ""),
+        created_at=str(a.get("created_at") or ""),
+        pushed_at=str(a.get("updated_at") or ""),
+    )
+
+
 def crawl_workflowhub(mode: str) -> list[dict[str, Any]]:
     index = http_get_json("https://workflowhub.eu/workflows.json", timeout=90)
     ids = sorted((int(e["id"]) for e in (index.get("data") or []) if str(e.get("id", "")).isdigit()), reverse=True)
     if mode == "weekly":
         ids = ids[:120]
-    out = []
-    for wid in ids:
-        try:
-            d = http_get_json(f"https://workflowhub.eu/workflows/{wid}.json", min_interval=0.4, retries=1).get("data") or {}
-        except Exception:
-            continue
-        a = d.get("attributes") or {}
-        title = clean_html(a.get("title"), 140)
-        desc = clean_html(a.get("description"), 400)
-        if not title or len(desc) < 25:
-            continue
-        wclass = a.get("workflow_class") or {}
-        wtype = str(wclass.get("title") or wclass.get("key") or "") if isinstance(wclass, dict) else ""
-        src = str(a.get("source_link_url") or "")
-        out.append(make_record(
-            rec_id=f"workflowhub:{wid}",
-            full_name=f"workflowhub:{title}",
-            platform="workflows",
-            source="workflowhub",
-            url=f"https://workflowhub.eu/workflows/{wid}",
-            github_url=_safe_gh(src),
-            description=desc,
-            language=wtype,
-            license_str=str(a.get("license") or ""),
-            topics=[str(t) for t in (a.get("tags") or [])][:8] + ["workflowhub"] + ([wtype.lower()] if wtype else []),
-            homepage=src,
-            release_tag=str(a.get("latest_version") or ""),
-            created_at=str(a.get("created_at") or ""),
-            pushed_at=str(a.get("updated_at") or ""),
-        ))
-    return out
+    if not ids:
+        return []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, len(ids))) as pool:
+        return [rec for rec in pool.map(_fetch_workflowhub_detail, ids) if rec is not None]
 
 
 # ---------------------------------------------------------------------------

@@ -122,6 +122,29 @@ class CrawlScienceTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 csa.crawl_europepmc("weekly")
 
+    def test_workflowhub_concurrent_preserves_order_and_skips_failures(self):
+        def fake_get_json(url, **kwargs):
+            if url.endswith("/workflows.json"):
+                return {"data": [{"id": "10"}, {"id": "30"}, {"id": "20"}]}
+            if url.endswith("/workflows/20.json"):
+                raise RuntimeError("transient error")
+            wid = url.rsplit("/", 1)[-1].split(".")[0]
+            return {
+                "data": {
+                    "attributes": {
+                        "title": f"Workflow {wid}",
+                        "description": f"Reproducible bioinformatics workflow number {wid} for sequencing.",
+                        "workflow_class": {"title": "Nextflow"},
+                        "tags": ["rna-seq"],
+                        "license": "MIT",
+                    }
+                }
+            }
+
+        with mock.patch.object(csa, "http_get_json", side_effect=fake_get_json):
+            recs = csa.crawl_workflowhub("weekly")
+        self.assertEqual([r["id"] for r in recs], ["workflowhub:30", "workflowhub:10"])
+
 
 if __name__ == "__main__":
     unittest.main()
