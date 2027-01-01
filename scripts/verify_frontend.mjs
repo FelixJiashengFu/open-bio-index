@@ -329,9 +329,9 @@ if (platGitlabHits.length === 0 || platGitlabHits.some((r) => r.platformId !== '
   fail('Platform filter "gitlab" failed');
 }
 
-// 9. All 14 domains must have matches
-if (meta.domains.length !== 14) {
-  fail(`Expected 14 domains in meta.json, found ${meta.domains.length}`);
+// 9. All 15 domains must have matches
+if (meta.domains.length !== 15) {
+  fail(`Expected 15 domains in meta.json, found ${meta.domains.length}`);
 }
 let minDomainHits = Infinity;
 let minDomainId = '';
@@ -350,7 +350,7 @@ for (const dom of meta.domains) {
   }
 }
 console.log(
-  `  [all 14 domains] populated (smallest active domain: ${minDomainId} = ${minDomainHits.toLocaleString()} entries)`
+  `  [all 15 domains] populated (smallest active domain: ${minDomainId} = ${minDomainHits.toLocaleString()} entries)`
 );
 
 const maxLatency = Math.max(...latencies.map((l) => l.dt));
@@ -918,5 +918,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  'PASS: multi-platform hydration, flagship lookups, GitLab, Bioconductor, nf-core, BLAST+, Zenodo, Hugging Face, Beyond GitHub, bilingual search, 14 domains, and latency (<60ms) verified.'
+  'PASS: multi-platform hydration, flagship lookups, GitLab, Bioconductor, nf-core, BLAST+, Zenodo, Hugging Face, Beyond GitHub, bilingual search, 15 domains, and latency (<60ms) verified.'
 );

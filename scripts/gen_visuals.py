@@ -182,6 +182,7 @@ SHORT_DOMAINS = {
     "ml-ai-biology": "ML & AI for biology",
     "bioinfo-infrastructure": "Infrastructure & workflows",
     "general-education": "Education & lists",
+    "drug-discovery-cheminformatics": "Drug discovery & chem",
 }
 
 

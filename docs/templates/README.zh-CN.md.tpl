@@ -10,7 +10,7 @@
 <p>
   <a href="https://felixjiashengfu.github.io/open-bio-index/"><img alt="在线图谱 {{total}} 工具" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E5%9B%BE%E8%B0%B1-{{total_url}}%20%E5%B7%A5%E5%85%B7-7c3aed?style=flat-square"></a>
   <a href="#生态全景12-大代码与科研平台"><img alt="平台与通道" src="https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E5%B9%B3%E5%8F%B0-{{platforms_n}}%20%C2%B7%20{{sources_n}}%20%E9%80%9A%E9%81%93-0f766e?style=flat-square"></a>
-  <a href="#14-大生物学科"><img alt="学科与子方向" src="https://img.shields.io/badge/%E7%94%9F%E7%89%A9%E5%AD%A6%E7%A7%91-{{domains_n}}%20%C2%B7%20{{subs_n}}%20%E5%AD%90%E6%96%B9%E5%90%91-ea580c?style=flat-square"></a>
+  <a href="#15-大生物学科"><img alt="学科与子方向" src="https://img.shields.io/badge/%E7%94%9F%E7%89%A9%E5%AD%A6%E7%A7%91-{{domains_n}}%20%C2%B7%20{{subs_n}}%20%E5%AD%90%E6%96%B9%E5%90%91-ea580c?style=flat-square"></a>
   <a href="docs/METHODOLOGY_AND_ARCHITECTURE.zh-CN.md"><img alt="21 项数理核验" src="https://img.shields.io/badge/%E6%95%B0%E7%90%86%E6%A0%B8%E9%AA%8C-21%20%E9%A1%B9-15803d?style=flat-square"></a>
   <a href=".github/workflows/ci.yml"><img alt="CI 自动化验证" src="https://img.shields.io/badge/CI-Python%20%2B%20MathJax%20%2B%20Vite-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT 开源协议" src="https://img.shields.io/badge/%E5%8D%8F%E8%AE%AE-MIT-4f46e5?style=flat-square"></a>
@@ -24,7 +24,7 @@
   <a href="https://felixjiashengfu.github.io/open-bio-index/"><strong>▶ 在线网页图谱</strong></a> ·
   <a href="#项目简介">项目简介</a> ·
   <a href="#生态全景12-大代码与科研平台">生态全景</a> ·
-  <a href="#14-大生物学科">学科分类</a> ·
+  <a href="#15-大生物学科">学科分类</a> ·
   <a href="#数理模型与核心算法">数理与方法论</a> ·
   <a href="#系统架构与每周自动同步">架构与流水线</a> ·
   <a href="#快速开始与编程调用">快速开始</a> ·
@@ -118,7 +118,7 @@
 
 ---
 
-## 14 大生物学科
+## 15 大生物学科
 
 每条记录带有 {{domains_n}} 位学科位掩码（`domMask`）以及指向 {{subs_n}} 个子方向的索引列表（`subIdxs`）。全库 {{total}} 条记录共有 **{{dom_assign}}** 次学科归属，平均每个工具 **{{avg_doms}}** 个学科；香农熵 $`H = {{entropy}}\text{ bits}`$，达到 $`\log_2 {{domains_n}}`$ 的 **{{entropy_pct}}%**：
 
@@ -140,6 +140,7 @@
 | 12 | `ml-ai-biology` | 生物学中的机器学习与人工智能 · Machine Learning & AI for Biology | {{dom_ml_ai_biology_subs}} | **{{dom_ml_ai_biology}}** | `ESM`、`ProtTrans`、`Evo`、`scGPT`、`BioBERT`、`ProteinGym` |
 | 13 | `bioinfo-infrastructure` | 生物信息基础设施与工作流 · Bioinformatics Infrastructure & Workflows | {{dom_bioinfo_infrastructure_subs}} | **{{dom_bioinfo_infrastructure}}** | `Nextflow`、`Snakemake`、`Galaxy`、`Biopython`、`pysam`、`IGV` |
 | 14 | `general-education` | 通用生物、教学与资源导航 · General Biology, Education & Curated Lists | {{dom_general_education_subs}} | **{{dom_general_education}}** | `Opentrons`、`PyLabRobot`、教程、awesome 清单 |
+| 15 | `drug-discovery-cheminformatics` | 药物发现与化学信息学 · Drug Discovery & Cheminformatics | {{dom_drug_discovery_cheminformatics_subs}} | **{{dom_drug_discovery_cheminformatics}}** | `RDKit`、`AutoDock Vina`、`DiffDock`、`REINVENT4`、`OpenFF`、`AiZynthFinder` |
 
 <!-- /oci:sort-rows -->
 

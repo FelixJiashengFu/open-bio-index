@@ -3,7 +3,7 @@ Verification gate for the OpenBioIndex multi-platform catalog.
 
 Ensures:
   - Scale >= MIN_TOTAL verified entries & repos.json < 32 MB raw and < 12 MB gzip
-  - Valid v2 schema (21 fields, 12 platforms with >= 10 populated, 29 sources, 14 domains / 74 subfields)
+   - Valid v2 schema (21 fields, 12 platforms with >= 10 populated, 29 sources, 15 domains / 81 subfields)
   - All GitHub benchmark repos across every biology domain
   - Non-GitHub benchmarks (DESeq2 and limma on Bioconductor, BLAST+ academic, BUSCO on GitLab,
     Bowtie on SourceForge) plus per-platform volume floors
@@ -241,10 +241,10 @@ def main() -> int:
     if low:
         fail(f"Platforms below floor (count, floor): {low}")
 
-    # 4. 14 domains / 74 subfields coverage
+    # 4. 15 domains / 81 subfields coverage
     domains = meta.get("domains") or []
-    if len(domains) != len(DOMAINS) or len(DOMAINS) != 14:
-        fail(f"Expected 14 domains, got {len(domains)}")
+    if len(domains) != len(DOMAINS) or len(DOMAINS) != 15:
+        fail(f"Expected 15 domains, got {len(domains)}")
     n_subs = sum(len(d.get("subcategories") or []) for d in domains)
     if n_subs != len(SUBCATEGORY_LIST):
         fail(f"Expected {len(SUBCATEGORY_LIST)} subfields in meta, got {n_subs}")

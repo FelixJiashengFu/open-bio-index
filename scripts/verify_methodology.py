@@ -210,10 +210,10 @@ def main() -> int:
         (int(r[10]) != 0) and (0 <= int(r[9]) < len(DOMAINS)) and bool(int(r[10]) & (1 << int(r[9])))
         for r in rows
     )
-    all_dom_pop = all(d["count"] > 0 for d in meta["domains"]) and len(meta["domains"]) == len(DOMAINS) == 14
+    all_dom_pop = all(d["count"] > 0 for d in meta["domains"]) and len(meta["domains"]) == len(DOMAINS) == 15
     check(
         9,
-        "14-Domain non-empty & primary_dom ∈ mask",
+        "15-Domain non-empty & primary_dom ∈ mask",
         dom_ok and all_dom_pop,
         f"{len(DOMAINS)} domains active, min_domain={min(d['count'] for d in meta['domains'])}",
     )

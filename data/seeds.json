@@ -1282,32 +1282,32 @@
   {
     "repo": "forlilab/AutoDock-Vina",
     "domains": [
-      "structural-biology"
+      "drug-discovery-cheminformatics"
     ],
     "subcategories": [
-      "biomolecular-simulation"
+      "molecular-docking-screening"
     ],
-    "note": "Molecular docking program"
+    "note": "AutoDock Vina"
   },
   {
     "repo": "gnina/gnina",
     "domains": [
-      "structural-biology"
+      "drug-discovery-cheminformatics"
     ],
     "subcategories": [
-      "biomolecular-simulation"
+      "molecular-docking-screening"
     ],
-    "note": "Deep-learning docking"
+    "note": "A deep learning framework for molecular docking"
   },
   {
     "repo": "gcorso/DiffDock",
     "domains": [
-      "structural-biology"
+      "drug-discovery-cheminformatics"
     ],
     "subcategories": [
-      "biomolecular-simulation"
+      "molecular-docking-screening"
     ],
-    "note": "Diffusion docking"
+    "note": "Implementation of DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking"
   },
   {
     "repo": "schrodinger/pymol-open-source",
@@ -2372,12 +2372,12 @@
   {
     "repo": "deepchem/deepchem",
     "domains": [
-      "biomedical-genetics"
+      "drug-discovery-cheminformatics"
     ],
     "subcategories": [
-      "pharmacogenomics-drug"
+      "ai-drug-discovery"
     ],
-    "note": "Deep learning for drug discovery and biology"
+    "note": "Democratizing Deep-Learning for Drug Discovery, Quantum Chemistry, Materials Science and Biology"
   },
   {
     "repo": "napari/napari",
@@ -3428,5 +3428,1092 @@
       "general-computational"
     ],
     "note": "Molecular structures in pandas"
+  },
+  {
+    "repo": "rdkit/rdkit",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "The official sources for the RDKit library"
+  },
+  {
+    "repo": "cdk/cdk",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "The Chemistry Development Kit"
+  },
+  {
+    "repo": "rdkit/rdkit-js",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "A powerful cheminformatics and molecule rendering toolbelt for JavaScript, powered by RDKit ."
+  },
+  {
+    "repo": "partridgejiang/Kekule.js",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "A Javascript cheminformatics toolkit."
+  },
+  {
+    "repo": "wjm41/molplotly",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "add-on to plotly which show molecule images on mouseover!"
+  },
+  {
+    "repo": "cbouy/mols2grid",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Interactive molecule viewer for 2D structures"
+  },
+  {
+    "repo": "Mishima-syk/py4chemoinformatics",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Python for chemoinformatics"
+  },
+  {
+    "repo": "mojaie/MolecularGraph.jl",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Graph-based molecule modeling toolkit for cheminformatics"
+  },
+  {
+    "repo": "chemfiles/chemfiles",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Library for reading and writing chemistry files"
+  },
+  {
+    "repo": "UCLCheminformatics/ScaffoldGraph",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "ScaffoldGraph is an open-source cheminformatics library, built using RDKit and NetworkX, for the generation and analysis of scaffold networks and scaffold trees."
+  },
+  {
+    "repo": "mcs07/MolVS",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Molecule Validation and Standardization"
+  },
+  {
+    "repo": "pckroon/pysmiles",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "A lightweight python-only library for reading and writing SMILES strings"
+  },
+  {
+    "repo": "mcsorkun/ChemPlot",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "A python package for chemical space visualization."
+  },
+  {
+    "repo": "kuelumbus/rdkit-pypi",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "⚛️ RDKit Python Wheels on PyPI. 💻 pip install rdkit"
+  },
+  {
+    "repo": "Global-Chem/global-chem",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "chemical-databases-identification"
+    ],
+    "note": "A Knowledge Graph of Common Chemical Names to their Molecular Definition"
+  },
+  {
+    "repo": "chemplexity/molecules",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "chemical graph theory library for JavaScript"
+  },
+  {
+    "repo": "Mishima-syk/psikit",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "psi4+RDKit"
+  },
+  {
+    "repo": "mcocdawc/chemcoord",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "A python module for manipulating cartesian and internal coordinates."
+  },
+  {
+    "repo": "zotko/xyz2graph",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Convert an xyz file into a molecular graph and create a 3D visualisation of the graph."
+  },
+  {
+    "repo": "Steinbeck-Lab/cheminformatics-microservice",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "chemical-databases-identification"
+    ],
+    "note": "This set of essential and valuable microservices is designed to be accessed via API calls to support cheminformatics."
+  },
+  {
+    "repo": "jgassens/ChemDraft",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Free, open-source chemical drawing app for macOS, Windows and Linux. Draw molecules and reaction schemes, with plugins and AI-agent tools (MCP server, CLI, agent skill)"
+  },
+  {
+    "repo": "dewberryants/asciiMol",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Curses based ASCII molecule viewer for terminals."
+  },
+  {
+    "repo": "Acylation/obsidian-chem",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Chemistry support for Obsidian. Rendering SMILES strings into chemistry structures."
+  },
+  {
+    "repo": "openbabel/openbabel",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Open Babel is a chemical toolbox designed to speak the many languages of chemical data."
+  },
+  {
+    "repo": "epam/ketcher",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Web-based molecule sketcher"
+  },
+  {
+    "repo": "reymond-group/smilesDrawer",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "A small, highly performant JavaScript component for parsing and drawing SMILES strings. Released under the MIT license."
+  },
+  {
+    "repo": "datamol-io/datamol",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Molecular Processing Made Easy."
+  },
+  {
+    "repo": "epam/Indigo",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Universal cheminformatics toolkit, utilities and database search tools"
+  },
+  {
+    "repo": "MLCIL/scikit-fingerprints",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Scikit-learn compatible library for molecular fingerprints and chemoinformatics"
+  },
+  {
+    "repo": "oddt/oddt",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits",
+      "molecular-docking-screening"
+    ],
+    "note": "Open Drug Discovery Toolkit"
+  },
+  {
+    "repo": "forlilab/Meeko",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-docking-screening"
+    ],
+    "note": "Interface for AutoDock, molecule parameterization"
+  },
+  {
+    "repo": "mcs07/PubChemPy",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "chemical-databases-identification"
+    ],
+    "note": "Python wrapper for the PubChem PUG REST API."
+  },
+  {
+    "repo": "forlilab/AutoDock-GPU",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-docking-screening"
+    ],
+    "note": "AutoDock for GPUs and other accelerators"
+  },
+  {
+    "repo": "lightdock/lightdock",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-docking-screening"
+    ],
+    "note": "Protein-protein, protein-peptide and protein-DNA docking framework based on the GSO algorithm"
+  },
+  {
+    "repo": "chemprop/chemprop",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery",
+      "admet-qsar-toxicology"
+    ],
+    "note": "Message Passing Neural Networks for Molecule Property Prediction"
+  },
+  {
+    "repo": "DeepGraphLearning/torchdrug",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "A powerful and flexible machine learning platform for drug discovery"
+  },
+  {
+    "repo": "MolecularAI/REINVENT4",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "AI molecular design tool for de novo design, scaffold hopping, R-group replacement, linker design and molecule optimization."
+  },
+  {
+    "repo": "molecularsets/moses",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "Molecular Sets (MOSES): A Benchmarking Platform for Molecular Generation Models"
+  },
+  {
+    "repo": "AstraZeneca/chemicalx",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "A PyTorch and TorchDrug based deep learning library for drug pair scoring. (KDD 2022)"
+  },
+  {
+    "repo": "Mariewelt/OpenChem",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "OpenChem: Deep Learning toolkit for Computational Chemistry and Drug Design Research"
+  },
+  {
+    "repo": "awslabs/dgl-lifesci",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "Python package for graph neural networks in chemistry and biology"
+  },
+  {
+    "repo": "volkamerlab/teachopencadd",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "TeachOpenCADD: a teaching platform for computer-aided drug design (CADD) using open source packages and data"
+  },
+  {
+    "repo": "deepmodeling/Uni-Mol",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "Official Repository for the Uni-Mol Series Methods"
+  },
+  {
+    "repo": "experimental-design/bofire",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "Experimental design and (multi-objective) bayesian optimization."
+  },
+  {
+    "repo": "topazape/LSTM_Chem",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "Implementation of the paper - Generative Recurrent Networks for De Novo Drug Design."
+  },
+  {
+    "repo": "HFooladi/GNNs-For-Chemists",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "Implementations of different GNNs from scratch for chemists"
+  },
+  {
+    "repo": "molML/s4-for-de-novo-drug-design",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "The official codebase of the paper \"Chemical language modeling with structured state space sequence models\""
+  },
+  {
+    "repo": "cxhernandez/molencoder",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "Molecular AutoEncoder in PyTorch"
+  },
+  {
+    "repo": "Ishan-Kumar2/Molecular_VAE_Pytorch",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "PyTorch implementation of the paper \"Automatic Chemical Design Using a Data-Driven Continuous Representation of Molecules\""
+  },
+  {
+    "repo": "kochgroup/intro_pharma_ai",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "A collection of Jupyter Notebooks that are designed to teach life science students about deep learning."
+  },
+  {
+    "repo": "ecrl/padelpy",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "admet-qsar-toxicology"
+    ],
+    "note": "Python API for PaDEL-Descriptor molecular descriptor and fingerprint calculation"
+  },
+  {
+    "repo": "keiserlab/e3fp",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "admet-qsar-toxicology"
+    ],
+    "note": "3D molecular fingerprints"
+  },
+  {
+    "repo": "PaccMann/chemical_representation_learning_for_toxicity_prediction",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "admet-qsar-toxicology"
+    ],
+    "note": "Chemical representation learning paper in Digital Discovery"
+  },
+  {
+    "repo": "ersilia-os/zaira-chem-v1",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "admet-qsar-toxicology"
+    ],
+    "note": "Out-of-the-box automated machine learning for (Q)SAR models, predicting properties from chemical structures."
+  },
+  {
+    "repo": "AstraZeneca/kallisto",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "admet-qsar-toxicology"
+    ],
+    "note": "Efficiently calculate 3D-features for quantitative structure-activity relationship approaches."
+  },
+  {
+    "repo": "ToxMCP/toxmcp",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "admet-qsar-toxicology"
+    ],
+    "note": "Open-source MCP servers for computational toxicology, exposure assessment, PBPK modelling and next-generation risk assessment (NGRA). Developed by Ivo Djidrovski, founder of in4R."
+  },
+  {
+    "repo": "OlivierBeq/papyrus-scripts",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "chemical-databases-identification"
+    ],
+    "note": "Official Python toolkit for Papyrus, a large-scale curated bioactivity dataset (J. Cheminform. 2023). Download releases, filter, run similarity search, and train QSAR/PCM/DNN model"
+  },
+  {
+    "repo": "jeffrichardchemistry/pyADA",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "admet-qsar-toxicology"
+    ],
+    "note": "A cheminformatics package to perform Applicability Domain of molecular fingerprints based in similarity calculation."
+  },
+  {
+    "repo": "UnixJunkie/molenc",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "admet-qsar-toxicology"
+    ],
+    "note": "MolEnc: a molecular encoder using rdkit and OCaml."
+  },
+  {
+    "repo": "jeffrichardchemistry/pyCheckmol",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Application for detecting functional groups of a molecules."
+  },
+  {
+    "repo": "jeffrichardchemistry/pySiRC",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "retrosynthesis-reactions"
+    ],
+    "note": "Simple web application for prediction of reaction rate constant through machine learning models using molecular fingerprints."
+  },
+  {
+    "repo": "molecularmodelinglab/PhaKinPro",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "admet-qsar-toxicology"
+    ],
+    "note": "Pharmacokinetic property prediction with QSAR modeling"
+  },
+  {
+    "repo": "ashiwoku/QSAR-model",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "admet-qsar-toxicology"
+    ],
+    "note": "This repository contains a QSAR model that predicts the ability of a chemical compound to inhibit the gene associated with Alzheimer's, Beta-Secratese 1"
+  },
+  {
+    "repo": "chembl/chembl_webresource_client",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "chemical-databases-identification"
+    ],
+    "note": "Official Python client for accessing ChEMBL API"
+  },
+  {
+    "repo": "chembl/FPSim2",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "chemical-databases-identification"
+    ],
+    "note": "Simple package for fast molecular similarity searches"
+  },
+  {
+    "repo": "mcs07/CIRpy",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "chemical-databases-identification"
+    ],
+    "note": "Python wrapper for the NCI Chemical Identifier Resolver (CIR)"
+  },
+  {
+    "repo": "schrodinger/gpusimilarity",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "chemical-databases-identification"
+    ],
+    "note": "A Cuda/Thrust implementation of fingerprint similarity searching"
+  },
+  {
+    "repo": "learningmatter-mit/PatentChem",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "chemical-databases-identification"
+    ],
+    "note": "Downloads USPTO patents and finds molecules related to keyword queries"
+  },
+  {
+    "repo": "MolecularAI/aizynthfinder",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "retrosynthesis-reactions"
+    ],
+    "note": "A tool for retrosynthetic planning"
+  },
+  {
+    "repo": "reymond-group/RAscore",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "retrosynthesis-reactions"
+    ],
+    "note": "Retrosynthetic Accessibility (RA) score learned from computer aided synthesis planning"
+  },
+  {
+    "repo": "SongtaoLiu0823/FusionRetro",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "retrosynthesis-reactions"
+    ],
+    "note": "[ICML 2023] FusionRetro: Molecule Representation Fusion via In-Context Learning for Retrosynthetic Planning"
+  },
+  {
+    "repo": "LigandPro/hedgehog",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "retrosynthesis-reactions"
+    ],
+    "note": "Stage-based evaluation pipeline for generative molecular design: filters, retrosynthesis checks, docking, pose validation, reports, CLI/TUI."
+  },
+  {
+    "repo": "Alsace08/RetroDiff",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "retrosynthesis-reactions"
+    ],
+    "note": "[AISTATS 2025] Code and Data Repo for Paper \"RetroDiff: Retrosynthesis as Multi-stage Distribution Interpolation\""
+  },
+  {
+    "repo": "brsynth/rpreactor",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "retrosynthesis-reactions"
+    ],
+    "note": "A command-line and python package to handle biochemical reaction rules."
+  },
+  {
+    "repo": "brsynth/RRParser",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "retrosynthesis-reactions"
+    ],
+    "note": "Reaction rules parser"
+  },
+  {
+    "repo": "brsynth/rpScore",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "retrosynthesis-reactions"
+    ],
+    "note": "Computes a global score for a heterologous pathway. The score is calculated from a learning process based on reaction rules score, FBA and thermodynamics metrics, and the number of"
+  },
+  {
+    "repo": "kent-tokyo/renkin",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "retrosynthesis-reactions"
+    ],
+    "note": "Route audit for retrosynthesis: check routes from AiZynthFinder, Syntheseus, SynPlanner or RENKIN locally. Plus a portable Rust retrosynthesis engine."
+  },
+  {
+    "repo": "openforcefield/openff-toolkit",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "The Open Forcefield Toolkit provides implementations of the SMIRNOFF format, parameterization engine, and other tools. Documentation available at http://open-forcefield-toolkit.rea"
+  },
+  {
+    "repo": "OpenFreeEnergy/openfe",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "The Open Free Energy toolkit"
+  },
+  {
+    "repo": "crest-lab/crest",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "CREST - A program for the automated exploration of low-energy molecular chemical space."
+  },
+  {
+    "repo": "torchmd/torchmd",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "End-To-End Molecular Dynamics (MD) Engine using PyTorch"
+  },
+  {
+    "repo": "torchmd/torchmd-net",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "Training neural network potentials"
+  },
+  {
+    "repo": "jewettaij/moltemplate",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "A general cross-platform tool for preparing simulations of molecules and complex molecular assemblies"
+  },
+  {
+    "repo": "mosdef-hub/mbuild",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "A hierarchical, component based molecule builder"
+  },
+  {
+    "repo": "alchemistry/alchemlyb",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "the simple alchemistry library"
+  },
+  {
+    "repo": "Colvars/colvars",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "Collective variables library for molecular simulation and analysis programs"
+  },
+  {
+    "repo": "westpa/westpa",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "WESTPA: The Weighted Ensemble Simulation Toolkit with Parallelization and Analysis"
+  },
+  {
+    "repo": "proteneer/timemachine",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "Differentiate all the things!"
+  },
+  {
+    "repo": "stefanch/sGDML",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "sGDML - Reference implementation of the Symmetric Gradient Domain Machine Learning model"
+  },
+  {
+    "repo": "marrink-lab/vermouth-martinize",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "Describe and apply transformation on molecular structures and topologies"
+  },
+  {
+    "repo": "mosdef-hub/foyer",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "A package for atom-typing as well as applying and disseminating forcefields"
+  },
+  {
+    "repo": "mqcomplab/MDANCE",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "MDANCE: Hyper-efficient tools to process molecular dynamics simulations."
+  },
+  {
+    "repo": "torchmd/mdgrad",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "Pytorch differentiable molecular dynamics"
+  },
+  {
+    "repo": "general-molecular-simulations/so3lr",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "SO3LR Tauri: machine-learned force fields for reactive (bio)molecular simulations, from H to At"
+  },
+  {
+    "repo": "aai-research-lab/FastMDXplora",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "Software for automated molecular dynamics exploration"
+  },
+  {
+    "repo": "noegroup/ScoreMD",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "A framework for training energy-based diffusion models for sampling and energy estimation."
+  },
+  {
+    "repo": "Amber-MD/pytraj",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "Python interface of cpptraj"
+  },
+  {
+    "repo": "maabuu/posebusters",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery",
+      "molecular-docking-screening"
+    ],
+    "note": "Plausibility checks for generated molecule poses."
+  },
+  {
+    "repo": "EDAPINENUT/CBGBench",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "Official code repository of < CBGBench: Fill in the Blank of Protein-Molecule Complex Binding Graph >"
+  },
+  {
+    "repo": "MorganCThomas/MolScore",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery"
+    ],
+    "note": "An automated scoring function to facilitate and standardize the evaluation of goal-directed generative models for de novo molecular design"
+  },
+  {
+    "repo": "huankoh/PSICHIC",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-docking-screening",
+      "admet-qsar-toxicology"
+    ],
+    "note": "PSICHIC (pronounced Psychic) - PhySIcoCHemICal graph neural network for learning protein-ligand interaction fingerprints from sequence data"
+  },
+  {
+    "repo": "cch1999/posecheck",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "ai-drug-discovery",
+      "molecular-docking-screening"
+    ],
+    "note": "Pose checks for 3D Structure-based Drug Design methods"
+  },
+  {
+    "repo": "jensengroup/xyz2mol",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits"
+    ],
+    "note": "Converts an xyz file to an RDKit mol object"
+  },
+  {
+    "repo": "Autodesk/molecular-design-toolkit",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "cheminformatics-toolkits",
+      "molecular-simulation-forcefields"
+    ],
+    "note": "Notebook-integrated tools for molecular simulation and visualization"
+  },
+  {
+    "repo": "openforcefield/openff-interchange",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "A project (and object) for storing, manipulating, and converting molecular mechanics data."
+  },
+  {
+    "repo": "paduagroup/fftool",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields"
+    ],
+    "note": "Tool to build force field input files for molecular simulation"
+  },
+  {
+    "repo": "TheAlegreGroup/aqme",
+    "domains": [
+      "drug-discovery-cheminformatics"
+    ],
+    "subcategories": [
+      "molecular-simulation-forcefields",
+      "cheminformatics-toolkits"
+    ],
+    "note": "Automated Quantum Mechanical Environments (AQME) offers transparent and reproducible workflows available for Jupyter Notebooks and command lines, including: 1) RDKit- and CREST-bas"
+  },
+  {
+    "repo": "lmmentel/awesome-python-chemistry",
+    "domains": [
+      "general-education"
+    ],
+    "subcategories": [
+      "awesome-directories"
+    ],
+    "note": "A curated list of Python packages related to chemistry"
   }
 ]

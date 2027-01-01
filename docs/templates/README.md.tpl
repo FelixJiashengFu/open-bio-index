@@ -10,7 +10,7 @@
 <p>
   <a href="https://felixjiashengfu.github.io/open-bio-index/"><img alt="Live Web Atlas" src="https://img.shields.io/badge/live%20atlas-{{total_url}}%20tools-7c3aed?style=flat-square"></a>
   <a href="#ecosystem-panorama-12-platforms"><img alt="platforms and channels" src="https://img.shields.io/badge/platforms-{{platforms_n}}%20%C2%B7%20{{sources_n}}%20channels-0f766e?style=flat-square"></a>
-  <a href="#14-biology-domains"><img alt="domains and subfields" src="https://img.shields.io/badge/domains-{{domains_n}}%20%C2%B7%20{{subs_n}}%20subfields-ea580c?style=flat-square"></a>
+  <a href="#15-biology-domains"><img alt="domains and subfields" src="https://img.shields.io/badge/domains-{{domains_n}}%20%C2%B7%20{{subs_n}}%20subfields-ea580c?style=flat-square"></a>
   <a href="docs/METHODOLOGY_AND_ARCHITECTURE.md"><img alt="21 methodology checks" src="https://img.shields.io/badge/methodology-21%20checks-15803d?style=flat-square"></a>
   <a href=".github/workflows/ci.yml"><img alt="CI python math frontend" src="https://img.shields.io/badge/CI-python%20%2B%20math%20%2B%20vite-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-4f46e5?style=flat-square"></a>
@@ -24,7 +24,7 @@
   <a href="https://felixjiashengfu.github.io/open-bio-index/"><strong>▶ Live Web Atlas</strong></a> ·
   <a href="#what-this-is">What This Is</a> ·
   <a href="#ecosystem-panorama-12-platforms">Ecosystem</a> ·
-  <a href="#14-biology-domains">Domains</a> ·
+  <a href="#15-biology-domains">Domains</a> ·
   <a href="#mathematical--algorithmic-foundations">Methodology &amp; Math</a> ·
   <a href="#architecture--weekly-automation">Architecture</a> ·
   <a href="#quick-start--programmatic-usage">Quick Start</a> ·
@@ -118,7 +118,7 @@ CSV and JSON exports separate stars, citations and likes. The `metric` field ide
 
 ---
 
-## 14 Biology Domains
+## 15 Biology Domains
 
 Every entry carries a {{domains_n}}-bit domain bitmask (`domMask`) and a list of indices into the {{subs_n}} subfields (`subIdxs`). Across the {{total}} entries there are **{{dom_assign}}** domain assignments in total, or **{{avg_doms}} domains per tool**. The Shannon entropy is $`H = {{entropy}}\text{ bits}`$, which is **{{entropy_pct}}%** of $`\log_2 {{domains_n}}`$:
 
@@ -140,6 +140,7 @@ Every entry carries a {{domains_n}}-bit domain bitmask (`domMask`) and a list of
 | 12 | `ml-ai-biology` | Machine Learning & AI for Biology · 生物学中的机器学习与人工智能 | {{dom_ml_ai_biology_subs}} | **{{dom_ml_ai_biology}}** | `ESM`, `ProtTrans`, `Evo`, `scGPT`, `BioBERT`, `ProteinGym` |
 | 13 | `bioinfo-infrastructure` | Bioinformatics Infrastructure & Workflows · 生物信息基础设施与工作流 | {{dom_bioinfo_infrastructure_subs}} | **{{dom_bioinfo_infrastructure}}** | `Nextflow`, `Snakemake`, `Galaxy`, `Biopython`, `pysam`, `IGV` |
 | 14 | `general-education` | General Biology, Education & Curated Lists · 通用生物、教学与资源导航 | {{dom_general_education_subs}} | **{{dom_general_education}}** | `Opentrons`, `PyLabRobot`, tutorials, awesome lists |
+| 15 | `drug-discovery-cheminformatics` | Drug Discovery & Cheminformatics · 药物发现与化学信息学 | {{dom_drug_discovery_cheminformatics_subs}} | **{{dom_drug_discovery_cheminformatics}}** | `RDKit`, `AutoDock Vina`, `DiffDock`, `REINVENT4`, `OpenFF`, `AiZynthFinder` |
 
 <!-- /oci:sort-rows -->
 

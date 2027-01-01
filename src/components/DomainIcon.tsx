@@ -11,6 +11,7 @@ import {
   Leaf,
   Microscope,
   Network,
+  Pill,
   Sparkles,
   Workflow,
 } from 'lucide-react';
@@ -33,6 +34,7 @@ const ICON_MAP: Record<
   Sparkles,
   Workflow,
   BookOpen,
+  Pill,
 };
 
 export function DomainIcon({ name, className = 'w-4 h-4' }: { name: string; className?: string }) {
