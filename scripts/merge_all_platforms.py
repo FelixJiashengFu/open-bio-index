@@ -723,7 +723,7 @@ def cap_owner_floods(
 # budget those are trimmed first, weakest first. Seeds, curated lists, registry- and
 # paper-linked repos, peer-reviewed entries, non-GitHub entries and anything with real traction are
 # never trimmed.
-MAX_CATALOG_ENTRIES = int(os.environ.get("MAX_CATALOG_ENTRIES", "80000"))
+MAX_CATALOG_ENTRIES = int(os.environ.get("MAX_CATALOG_ENTRIES", "100000"))
 LONGTAIL_MAX_STARS = 9
 _BROAD_ONLY_MASK = SOURCE_BIT["topic"] | SOURCE_BIT["readme"]
 _ORG_BROAD_MASK = _BROAD_ONLY_MASK | SOURCE_BIT["org"]

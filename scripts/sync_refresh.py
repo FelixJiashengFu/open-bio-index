@@ -16,6 +16,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -82,11 +84,25 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="OpenBioIndex Fast Live GraphQL Refresh")
     parser.add_argument("--top-n", type=int, default=600, help="Top starred existing GitHub repos to re-hydrate")
     parser.add_argument("--lookback-days", type=int, default=8, help="Search window in days for pushed/created repos")
+    parser.add_argument(
+        "--deep",
+        action="store_true",
+        help="Scan every strict/qualified biology topic from data/sources_config.json instead of the 30 core topics",
+    )
+    parser.add_argument("--workers", type=int, default=4, help="Concurrent GitHub search workers in --deep mode")
+    parser.add_argument(
+        "--created-days",
+        type=int,
+        default=0,
+        help="Discover repos created within this many days (default: lookback in normal mode, 35 in --deep mode)",
+    )
     args = parser.parse_args()
 
     now = datetime.now(timezone.utc)
     today_str = now.strftime("%Y-%m-%d")
     since_date = (now - timedelta(days=args.lookback_days)).strftime("%Y-%m-%d")
+    created_days = args.created_days or (35 if args.deep else args.lookback_days)
+    created_since = (now - timedelta(days=created_days)).strftime("%Y-%m-%d")
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     STATE_DIR.mkdir(parents=True, exist_ok=True)
@@ -144,19 +160,86 @@ def main() -> int:
 
     # 4. Discover recently pushed / created biology repositories across core topics
     print(f"[Refresh] Searching newly active/created biology repos since {since_date}...")
-    for topic in CORE_ACTIVE_TOPICS:
+
+    def scan_topic(topic: str) -> tuple[str, int, int]:
         q = f"topic:{topic} pushed:>={since_date} fork:false archived:false sort:updated-desc"
         total_cnt, items, _ = cgc.run_graphql_search_all(client, q, max_pages=1)
         for item in items:
             state.add_repo(item, "topic")
-        print(f"  [Topic:{topic:<24}] matched={total_cnt:>4} fetched={len(items):>3} total_hydrated={len(state.repos)}")
+        return topic, int(total_cnt), len(items)
+
+    if args.deep:
+        strict_topics = list(cfg.get("strict_topics") or [])
+        core_set = set(CORE_ACTIVE_TOPICS)
+        extra_topics = [t for t in strict_topics if t not in core_set]
+        all_topics = CORE_ACTIVE_TOPICS + extra_topics
+        print(
+            f"  [Deep] {len(all_topics)} strict topics ({len(extra_topics)} beyond core) "
+            f"with {max(1, args.workers)} workers..."
+        )
+        done = 0
+        t0 = time.time()
+        with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+            for topic, matched, fetched in pool.map(scan_topic, extra_topics):
+                done += 1
+                if done % 25 == 0 or done == len(extra_topics):
+                    print(
+                        f"  [DeepTopic {done}/{len(extra_topics)}] last={topic} matched={matched} "
+                        f"fetched={fetched} total_hydrated={len(state.repos)} gql_rem={client.gql_remaining} "
+                        f"t={int(time.time() - t0)}s",
+                        flush=True,
+                    )
+
+        # Qualified search for broad ambiguous topics (genome assembly, evolution, brain, ...)
+        ambiguous = list(cfg.get("ambiguous_topics") or [])
+        if ambiguous:
+            print(f"  [Deep] {len(ambiguous)} qualified ambiguous topics...")
+
+            def scan_qualified(item: dict[str, Any]) -> tuple[str, int, int]:
+                t = str(item.get("topic") or "")
+                qual = cgc._cap_or_qualifier(str(item.get("qualifier") or ""), max_terms=6)
+                if not t or not qual:
+                    return t, 0, 0
+                q = f"topic:{t} ({qual}) pushed:>={since_date} fork:false archived:false sort:updated-desc"
+                total_cnt, items, _ = cgc.run_graphql_search_all(client, q, max_pages=1)
+                for item2 in items:
+                    state.add_repo(item2, "topic")
+                return t, int(total_cnt), len(items)
+
+            with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+                for t, matched, fetched in pool.map(scan_qualified, ambiguous):
+                    print(f"    [Qualified:{t:<20}] matched={matched:>4} fetched={fetched:>3}", flush=True)
+    else:
+        for topic in CORE_ACTIVE_TOPICS:
+            topic, total_cnt, fetched = scan_topic(topic)
+            print(
+                f"  [Topic:{topic:<24}] matched={total_cnt:>4} fetched={fetched:>3} "
+                f"total_hydrated={len(state.repos)}"
+            )
 
     # Also grab brand-new biology repos created since since_date across broad biology terms
-    for extra_q in (
-        f'"bioinformatics" OR "genomics" OR "single-cell" OR "proteomics" created:>={since_date} fork:false stars:>=1',
-        f'"neuroscience" OR "phylogenetics" OR "metagenomics" OR "ecology" created:>={since_date} fork:false stars:>=1',
-        f'user:FelixJiashengFu pushed:>={since_date} fork:false',
-    ):
+    discovery_queries = [
+        f'"bioinformatics" OR "genomics" OR "single-cell" OR "proteomics" created:>={created_since} fork:false stars:>=1',
+        f'"neuroscience" OR "phylogenetics" OR "metagenomics" OR "ecology" created:>={created_since} fork:false stars:>=1',
+    ]
+    if args.deep:
+        discovery_queries = [
+            f'"bioinformatics" OR "computational biology" OR "genomics" created:>={created_since} fork:false stars:>=1',
+            f'"single-cell" OR "scRNA-seq" OR "spatial transcriptomics" created:>={created_since} fork:false stars:>=1',
+            f'"proteomics" OR "metabolomics" OR "metagenomics" OR "microbiome" created:>={created_since} fork:false stars:>=1',
+            f'"phylogenetics" OR "evolutionary biology" OR "population genetics" OR "ecology" created:>={created_since} fork:false stars:>=1',
+            f'"structural biology" OR "protein design" OR "protein structure" OR "AlphaFold" created:>={created_since} fork:false stars:>=1',
+            f'"neuroscience" OR "neuroimaging" OR "electrophysiology" OR "connectomics" created:>={created_since} fork:false stars:>=1',
+            f'"bioimage analysis" OR "microscopy" OR "cell segmentation" OR "image analysis" created:>={created_since} fork:false stars:>=1',
+            f'"epidemiology" OR "clinical genomics" OR "biostatistics" OR "public health" created:>={created_since} fork:false stars:>=1',
+            f'"bioconductor" OR "bioconda" OR "nextflow" OR "snakemake" created:>={created_since} fork:false stars:>=1',
+            f'"drug discovery" OR "cheminformatics" OR "molecular dynamics" OR "docking" created:>={created_since} fork:false stars:>=1',
+            f'"antibody" OR "immunology" OR "immunoinformatics" OR "vaccine" created:>={created_since} fork:false stars:>=1',
+            f'"CRISPR" OR "gene editing" OR "synthetic biology" OR "cell biology" created:>={created_since} fork:false stars:>=1',
+        ]
+    discovery_queries.append(f'user:FelixJiashengFu pushed:>={since_date} fork:false')
+    print(f"[Refresh] {len(discovery_queries)} broad discovery queries (created:>={created_since})...")
+    for extra_q in discovery_queries:
         total_cnt, items, _ = cgc.run_graphql_search_all(client, extra_q, max_pages=1)
         for item in items:
             state.add_repo(item, "readme")

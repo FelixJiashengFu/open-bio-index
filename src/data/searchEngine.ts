@@ -300,7 +300,7 @@ function compareRecords(a: RepoRecord, b: RepoRecord, sort: CachedSortKey): numb
     return b.createdDateNum - a.createdDateNum || b.stars - a.stars;
   }
   if (sort === 'name') {
-    // Plain code-unit order: localeCompare costs about 100 ms on 80,000 names
+// Plain code-unit order: localeCompare costs about 100 ms on 100,000 names
     return a.fullNameLower < b.fullNameLower ? -1 : a.fullNameLower > b.fullNameLower ? 1 : 0;
   }
   return 0;
