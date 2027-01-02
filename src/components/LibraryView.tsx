@@ -1,6 +1,7 @@
 import { Trash2, Search } from 'lucide-react';
 import { resolveNames } from '../data/library';
 import type { LoadedCatalog } from '../data/loadCatalog';
+import { useResolvedRepos } from '../hooks/useResolvedRepos';
 import type { FilterState, RepoRecord } from '../types/catalog';
 import { readRoute } from '../hooks/useUrlFilters';
 import { ToolActions, useSelection } from './ToolActions';
@@ -17,7 +18,8 @@ export function LibraryView({ catalog, onInspect, onRun, onExport, onBrowse }: P
   const { lang, library } = useSelection();
   const zh = lang === 'zh';
   const { names, searches, toggleSaved, editNote, notes } = library;
-  const tools = resolveNames(names, catalog.repoByNameLower);
+  const { map: resolvedMap } = useResolvedRepos(catalog, names);
+  const tools = resolveNames(names, resolvedMap);
   return (
     <>
       <div className="view-heading">
@@ -55,7 +57,7 @@ export function LibraryView({ catalog, onInspect, onRun, onExport, onBrowse }: P
           <button type="button" className="action primary" onClick={onBrowse}>{zh ? '浏览工具库' : 'Browse catalog'}</button>
         </div>}
         {names.map(name => {
-          const repo = catalog.repoByNameLower.get(name);
+          const repo = resolvedMap.get(name);
           return (
             <article key={name} className="selection-row">
               <div className="grow min-w-0">

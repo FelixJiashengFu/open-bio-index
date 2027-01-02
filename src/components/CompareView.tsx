@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { resolveNames } from '../data/library';
 import type { LoadedCatalog } from '../data/loadCatalog';
+import { useResolvedRepos } from '../hooks/useResolvedRepos';
 import { SOURCE_LABELS } from '../i18n/translations';
 import type { RepoRecord } from '../types/catalog';
 import { compareParams } from '../hooks/useUrlFilters';
@@ -18,7 +19,8 @@ interface Props {
 export function CompareView({ catalog, onInspect, onBrowse, onExport }: Props) {
   const { picked, lang, setPicked } = useSelection();
   const zh = lang === 'zh';
-  const tools = resolveNames(picked, catalog.repoByNameLower);
+  const { map: resolvedMap, loading: resolving } = useResolvedRepos(catalog, picked);
+  const tools = resolveNames(picked, resolvedMap);
   const unknown = zh ? '未提供' : 'Unknown';
   const rows: [string, (r: RepoRecord) => string, ((r: RepoRecord, value: string) => ReactNode)?][] = [
     [zh ? '平台' : 'Platform', r => zh ? r.platformNameZh : r.platformNameEn],
@@ -63,7 +65,7 @@ export function CompareView({ catalog, onInspect, onBrowse, onExport }: Props) {
           <button type="button" className="action" onClick={() => onExport(tools, 'csv')}>{zh ? '导出对比 CSV' : 'Export CSV'}</button>
         </div>}
       </div>
-      {picked.filter(n => !catalog.repoByNameLower.has(n)).map(n =>
+      {!resolving && picked.filter(n => !resolvedMap.has(n)).map(n =>
         <p key={n} className="my-3 break-all">{n} · {zh ? '本期未收录' : 'Missing from this snapshot'}
           <button type="button" className="action" onClick={() => setPicked(picked.filter(x => x !== n))}>{zh ? '移除' : 'Remove'}</button>
         </p>)}
