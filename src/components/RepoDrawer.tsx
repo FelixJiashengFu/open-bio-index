@@ -1,5 +1,5 @@
 import { ToolActions, Share } from './ToolActions';
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, ExternalLink, Terminal, X } from 'lucide-react';
 import { modalPortal, useModalDialog } from '../hooks/useModalDialog';
 import { MetricCounter, metricLabel } from './MetricValue';
@@ -45,10 +45,44 @@ export function RepoDrawer({
     closeBtnRef.current?.focus({ preventScroll: true });
   }, [repo?.fullName]);
 
-  const similar = useMemo(
-    () => (repo && !isHydratingFull ? findSimilarRepos(catalog, repo, 6) : []),
-    [catalog, repo, isHydratingFull]
-  );
+  const [workerSimilar, setWorkerSimilar] = useState<{
+    catalog: LoadedCatalog;
+    fullNameLower: string;
+    repos: RepoRecord[];
+  } | null>(null);
+
+  useEffect(() => {
+    if (!repo || isHydratingFull || !catalog.workerClient) return;
+    let cancelled = false;
+    const targetName = repo.fullNameLower;
+    catalog.workerClient
+      .findSimilar(targetName, 6)
+      .then((repos) => {
+        if (!cancelled) {
+          setWorkerSimilar({ catalog, fullNameLower: targetName, repos });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setWorkerSimilar({ catalog, fullNameLower: targetName, repos: [] });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [catalog, repo, isHydratingFull]);
+
+  const similar = useMemo(() => {
+    if (!repo || isHydratingFull) return [];
+    if (catalog.workerClient) {
+      return workerSimilar &&
+        workerSimilar.catalog === catalog &&
+        workerSimilar.fullNameLower === repo.fullNameLower
+        ? workerSimilar.repos
+        : [];
+    }
+    return findSimilarRepos(catalog, repo, 6);
+  }, [catalog, repo, isHydratingFull, workerSimilar]);
 
   if (!repo) return null;
 

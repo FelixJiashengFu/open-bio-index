@@ -1,8 +1,9 @@
 import { ArrowRight, Columns2 } from 'lucide-react';
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import groups from '../data/collections.json';
 import type { LoadedCatalog } from '../data/loadCatalog';
 import { MAX_COMPARE, resolveNames } from '../data/library';
+import { useResolvedRepos } from '../hooks/useResolvedRepos';
 import type { RepoRecord } from '../types/catalog';
 import { Share, ToolActions, useSelection } from './ToolActions';
 
@@ -19,7 +20,9 @@ export function Collections({ catalog, collection, onSelect, onInspect, onCompar
   const heading = useRef<HTMLHeadingElement>(null);
   const zh = lang === 'zh';
   const group = groups.find(g => g.id === collection) ?? groups[0];
-  const tools = resolveNames(group.items.map(item => item.name), catalog.repoByNameLower);
+  const itemNames = useMemo(() => group.items.map(item => item.name), [group]);
+  const { map: resolvedMap, loading: resolving } = useResolvedRepos(catalog, itemNames);
+  const tools = resolveNames(itemNames, resolvedMap);
   const select = (id: string) => {
     onSelect(id);
     requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
@@ -76,7 +79,7 @@ export function Collections({ catalog, collection, onSelect, onInspect, onCompar
               </article>
             );
           })}
-          {tools.length < group.items.length && <p role="status">{zh ? '本期索引缺少部分条目。' : 'Some tools are missing from this snapshot.'}</p>}
+          {!resolving && tools.length < group.items.length && <p role="status">{zh ? '本期索引缺少部分条目。' : 'Some tools are missing from this snapshot.'}</p>}
         </section>
       </div>
     </>
